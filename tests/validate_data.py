@@ -1,0 +1,70 @@
+import json
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "products.json"
+
+required = {"id", "name", "brand", "category", "variant", "status", "verdict", "offers", "history", "notes"}
+allowed_verdicts = {"BUY", "WAIT", "SKIP"}
+allowed_stores = {
+    "Amazon.in", "Flipkart", "Reliance Digital", "Croma", "Vijay Sales",
+    "Tata Neu", "boAt Official Store", "Stuffcool Official Store",
+    "Apple Official Store", "Bose Official Store", "Noise Official Store",
+    "Amazfit Official Store", "Realme Official Store",
+    "Motorola Official Store", "OnePlus Official Store", "Xiaomi Official Store",
+    "Ambrane Official Store", "Portronics Official Store",
+    "Fastrack Official Store", "Titan Official Store", "URBN Official Store",
+}
+allowed_hosts = {
+    "amazon.in", "flipkart.com", "reliancedigital.in", "croma.com",
+    "vijaysales.com", "tataneu.com", "boat-lifestyle.com", "stuffcool.com",
+    "mi.com", "samsung.com", "apple.com", "oneplus.in", "nothing.tech",
+    "realme.com", "store.google.com", "apple.com", "bose.in", "boseindia.com", "gonoise.com",
+    "amazfit.com", "in.amazfit.com", "buy.realme.com", "motorola.in",
+    "ambraneindia.com", "portronics.com", "fastrack.in", "titan.co.in",
+    "urbnworld.com",
+}
+
+payload = json.loads(DATA.read_text(encoding="utf-8"))
+products = payload["products"]
+ids = [product["id"] for product in products]
+assert len(ids) == len(set(ids)), "Duplicate product IDs found"
+assert len(products) >= 20, "Prototype should contain at least 20 seed products"
+
+verified = 0
+offer_urls = []
+for product in products:
+    missing = required - product.keys()
+    assert not missing, f"{product.get('id')} missing fields: {sorted(missing)}"
+    assert product["verdict"] in allowed_verdicts, f"Invalid verdict for {product['id']}"
+    assert isinstance(product["offers"], list), f"Offers must be a list for {product['id']}"
+    assert isinstance(product["history"], list), f"History must be a list for {product['id']}"
+    if product["offers"]:
+        verified += 1
+        assert product["status"] == "Verified", f"{product['id']} has offers but is not Verified"
+    for offer in product["offers"]:
+        for field in ("store", "seller", "url", "listed_price", "stock", "verified_at", "warranty", "mrp"):
+            assert offer.get(field), f"Offer for {product['id']} missing {field}"
+        assert offer["store"] in allowed_stores, f"Store not allowlisted for {product['id']}: {offer['store']}"
+        host = urlparse(offer["url"]).netloc.lower().removeprefix("www.")
+        assert host in allowed_hosts, f"URL host not allowlisted for {product['id']}: {host}"
+        assert offer["url"].startswith("https://"), f"Offer URL must be https for {product['id']}"
+        assert isinstance(offer["listed_price"], (int, float)) and offer["listed_price"] > 0
+        assert offer["mrp"] >= offer["listed_price"], f"MRP below listed price for {product['id']}"
+        datetime.fromisoformat(offer["verified_at"])
+        offer_urls.append(offer["url"])
+    for point in product["history"]:
+        assert point.get("date") and point.get("price") and point.get("store"), \
+            f"History point incomplete for {product['id']}"
+
+assert len(offer_urls) == len(set(offer_urls)), "Duplicate offer URLs found"
+imaged = 0
+for product in products:
+    if product["offers"]:
+        assert product.get("image"), f"Verified product missing image: {product['id']}"
+        assert (ROOT / product["image"]).exists(), f"Image file missing for {product['id']}"
+        assert product.get("image_source", {}).get("source_page_url"), f"Image source missing for {product['id']}"
+        imaged += 1
+print(f"OK: {len(products)} products, {verified} verified, {imaged} with exact-variant images, unique IDs/URLs, allowlisted stores, valid verdicts and offer schema")
