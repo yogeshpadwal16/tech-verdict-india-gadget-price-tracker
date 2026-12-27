@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -60,11 +61,21 @@ for product in products:
             f"History point incomplete for {product['id']}"
 
 assert len(offer_urls) == len(set(offer_urls)), "Duplicate offer URLs found"
+# Binary images are not in the public repo (text-only publish): locally the
+# image file must exist; in CI the image must be inlined in index.html.
+embedded = set()
+published = ROOT / "index.html"
+if published.exists():
+    m = re.search(r"window\.__IMAGES__=(\{.*?\});</script>", published.read_text(encoding="utf-8"), re.S)
+    if m:
+        try: embedded = set(json.loads(m.group(1)))
+        except Exception: embedded = set()
 imaged = 0
 for product in products:
     if product["offers"]:
         assert product.get("image"), f"Verified product missing image: {product['id']}"
-        assert (ROOT / product["image"]).exists(), f"Image file missing for {product['id']}"
+        assert (ROOT / product["image"]).exists() or product["id"] in embedded, \
+            f"Image missing (no file, not inlined) for {product['id']}"
         assert product.get("image_source", {}).get("source_page_url"), f"Image source missing for {product['id']}"
         imaged += 1
 print(f"OK: {len(products)} products, {verified} verified, {imaged} with exact-variant images, unique IDs/URLs, allowlisted stores, valid verdicts and offer schema")
