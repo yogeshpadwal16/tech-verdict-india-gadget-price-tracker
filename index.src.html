@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Verdict India Gadget Price Tracker</title>
+  <meta name="description" content="Trusted India prices for smartphones, gadgets and accessories — effective price, offer breakup, price history and BUY / WAIT / SKIP verdict.">
+  <meta name="theme-color" content="#101827">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/">
+  <meta property="og:title" content="Tech Verdict India Gadget Price Tracker">
+  <meta property="og:description" content="Not the cheapest price. The real effective price — verified from big stores and official brand stores only.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/">
+  <meta property="og:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/docs/og.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Tech Verdict India logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tech Verdict India Gadget Price Tracker">
+  <meta name="twitter:description" content="Not the cheapest price. The real effective price — verified from big stores and official brand stores only.">
+  <meta name="twitter:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/docs/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Tech Verdict India Gadget Price Tracker",
+    "url": "https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/",
+    "description": "Trusted India prices for smartphones, gadgets and accessories — effective price, offer breakup, price history and BUY / WAIT / SKIP verdict.",
+    "inLanguage": "en-IN",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tech Verdict India",
+      "logo": "https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/docs/og.png"
+    }
+  }
+  </script>
+  <link rel="icon" href="assets/logo-web.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#products">Skip to products</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Tech Verdict India Gadget Price Tracker home">
+      <img src="assets/logo-web.png" alt="Tech Verdict India logo">
+      <span><strong>Tech Verdict India</strong><small>Gadget Price Tracker</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#products">Products</a>
+      <a href="#drops">Price drops</a>
+      <a href="#calculator">Effective price</a>
+      <a href="#trust">Trust rules</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" id="watchlist-top" class="icon-button" aria-label="Show watchlist">Watchlist <span id="watchlist-count" class="count-pill">0</span></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle dark mode" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Smartphones • Gadgets • Accessories</p>
+        <h1>Not the cheapest price.<br><span>The real effective price.</span></h1>
+        <p class="lead">Bank offers, exchange, EMI, seller, warranty and price history — everything separate, clear and verified. No verdict on a fake discount.</p>
+        <label class="hero-search">
+          <span class="sr-only">Search products</span>
+          <input id="hero-search" type="search" placeholder="Search phone, earbuds, charger…" autocomplete="off">
+        </label>
+        <div id="category-chips" class="chips" aria-label="Product categories"></div>
+      </div>
+      <aside class="hero-card" aria-label="Tracker status">
+        <p class="status-label">Verified prices</p>
+        <strong id="verified-count">170</strong>
+        <span id="catalog-line">181 catalog products</span>
+        <div id="category-bars" class="category-bars"></div>
+        <p class="hero-note" id="last-updated">Last verified 27 Dec 2026</p>
+        <p class="hero-note">Big stores and official brand stores only. Exact variant before comparison. Best price shown first, every store listed in details.</p>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="Tracker summary">
+      <article><strong id="stat-verified">170</strong><span>verified price offers</span></article>
+      <article><strong id="stat-stores">7</strong><span>trusted stores</span></article>
+      <article><strong id="stat-brands">32</strong><span>brands tracked</span></article>
+      <article><strong id="stat-pending">11</strong><span>pending, no price shown</span></article>
+    </section>
+
+    <section id="drops" class="section drops-section" aria-labelledby="drops-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Price movement</p>
+          <h2 id="drops-title">Recent drops</h2>
+        </div>
+        <p>Computed only from real verified records: the latest record against the previous record for the same product. When the store differs, it is a lower price found at another store — not proof the first store cut its price. Both stores and dates are always shown.</p>
+      </div>
+      <div id="watchlist-drops" class="watchlist-drops" aria-live="polite"></div>
+      <div id="recent-drops" class="drops-list"></div>
+      <div class="drops-actions">
+        <button type="button" id="drops-view-all" class="button small" hidden>View all recent drops</button>
+        <p class="alerts-note">Watchlist alerts work on this device only: star a product and its best in-stock price is saved in this browser. When you visit again, any drop below the saved price is shown here. No email or push alert is sent.</p>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2>Verified prices</h2>
+        </div>
+        <p>Every price shows its store and verification date. A price that is not re-verified keeps its old date — it is never dressed up as today's.</p>
+      </div>
+
+      <div class="toolbar" aria-label="Product filters">
+        <label>Search
+          <input id="search" type="search" placeholder="Name, brand, variant, store..." autocomplete="off">
+        </label>
+        <label>Category
+          <select id="category"><option value="All">All categories</option></select>
+        </label>
+        <label>Brand
+          <select id="brand"><option value="All">All brands</option></select>
+        </label>
+        <label>Store
+          <select id="store"><option value="All">All stores</option></select>
+        </label>
+        <label>Price
+          <select id="price-range">
+            <option value="All">All prices</option>
+            <option value="0-2000">Under ₹2,000</option>
+            <option value="2000-10000">₹2,000 – ₹10,000</option>
+            <option value="10000-30000">₹10,000 – ₹30,000</option>
+            <option value="30000-60000">₹30,000 – ₹60,000</option>
+            <option value="60000-99999999">Above ₹60,000</option>
+          </select>
+        </label>
+        <label>Verdict
+          <select id="verdict-filter">
+            <option value="All">All verdicts</option>
+            <option value="BUY">BUY only</option>
+            <option value="WAIT">WAIT only</option>
+            <option value="SKIP">SKIP only</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="discount">MRP discount</option>
+            <option value="newest">Recently verified</option>
+            <option value="name">Name A–Z</option>
+            <option value="verdict">Verdict score</option>
+            <option value="drop">Biggest recent drop</option>
+          </select>
+        </label>
+        <div class="toolbar-toggles">
+          <button type="button" id="verified-only" class="toggle" aria-pressed="true">Verified only</button>
+          <button type="button" id="watchlist-only" class="toggle" aria-pressed="false">Watchlist</button>
+          <button type="button" id="drops-only" class="toggle" aria-pressed="false">Recent drops</button>
+          <button type="button" id="clear-filters" class="toggle quiet">Clear filters</button>
+        </div>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite">Loading verified prices…</p>
+      <div id="grid" class="grid" aria-live="polite" aria-busy="true">
+        <p class="sr-only" role="status">Loading verified prices…</p>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+      </div>
+      <div id="empty" class="empty" hidden>
+        <strong>No product matches these filters.</strong>
+        <span>Try a different search, or clear the filters to see every verified price again.</span>
+        <button type="button" id="empty-clear" class="button small">Clear all filters</button>
+      </div>
+      <div class="load-more-wrap">
+        <button type="button" id="load-more" class="button primary" hidden>Load more products</button>
+      </div>
+    </section>
+
+    <section id="calculator" class="section calculator-wrap">
+      <div>
+        <p class="eyebrow">Offer breakup</p>
+        <h2>Effective price calculator</h2>
+        <p>When a store says “₹X after offers”, enter every condition separately. Exchange value is not available to everyone, and any extra no-cost EMI cost must be added too.</p>
+        <p class="calc-note">Tip: open any product and its detail view loads the listed price into a mini calculator for that exact product.</p>
+      </div>
+      <form id="calc-form" class="calculator">
+        <label>Listed price (₹)<input name="listed" type="number" min="0" step="1" placeholder="e.g. 74999" required></label>
+        <label>Bank/card discount (₹)<input name="bank" type="number" min="0" step="1" value="0"></label>
+        <label>Coupon discount (₹)<input name="coupon" type="number" min="0" step="1" value="0"></label>
+        <label>Exchange value (₹)<input name="exchange" type="number" min="0" step="1" value="0"></label>
+        <label>Delivery charge (₹)<input name="delivery" type="number" min="0" step="1" value="0"></label>
+        <label>EMI extra cost (₹)<input name="emi" type="number" min="0" step="1" value="0"></label>
+        <output id="calc-output">Enter the listed price and the effective price will appear here.</output>
+      </form>
+    </section>
+
+    <section id="trust" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Trust first</p>
+          <h2>Our rules</h2>
+        </div>
+        <p id="trust-summary">Prices come only from big stores and official brand stores, with the actual seller named on marketplaces.</p>
+      </div>
+      <div class="rules">
+        <article><h3>Exact variant</h3><p>If RAM, storage, colour, size or connectivity differs, there is no comparison.</p></article>
+        <article><h3>Offer breakup</h3><p>Bank, coupon, exchange, EMI and delivery are shown separately. No single “after offers” number.</p></article>
+        <article><h3>Seller + warranty</h3><p>No BUY verdict without an authorized seller, India warranty and GST invoice check.</p></article>
+        <article><h3>Honest stale date</h3><p>An old price is never shown as today's. If it is not re-verified, its date stays visible.</p></article>
+      </div>
+      <div class="store-coverage">
+        <h3>Store coverage</h3>
+        <div id="store-list" class="store-list"></div>
+        <p class="hero-note">Single-store prices stay at WAIT. A BUY verdict needs a second trusted-store comparison and price history, not just a big MRP discount.</p>
+        <p class="hero-note"><strong>Affiliate disclosure:</strong> this tracker currently has no affiliate links and earns nothing from the store links shown. If affiliate links are ever added, they will be labelled as such and will never decide a verdict, a price, or which store is shown first.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <strong>Tech Verdict India</strong>
+      <span>Technology. Decoded. Verified. Verdict.</span>
+    </div>
+    <p class="footer-disclosure">No affiliate links currently — store links earn us nothing. If that ever changes, affiliate links will be labelled and will never decide a verdict. Every price shows its store and verification date; an old price keeps its old date.</p>
+  </footer>
+
+  <div id="compare-tray" class="compare-tray" hidden>
+    <span id="compare-label"></span>
+    <button type="button" id="compare-open" class="button primary small">Compare</button>
+    <button type="button" id="compare-clear" class="button small">Clear</button>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button id="close-detail" aria-label="Close product details">×</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <dialog id="compare-dialog" aria-labelledby="compare-title">
+    <button id="close-compare" aria-label="Close comparison">×</button>
+    <div id="compare-body"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
