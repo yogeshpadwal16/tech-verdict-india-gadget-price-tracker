@@ -415,6 +415,12 @@ body:has(#compare-tray:not([hidden])) { padding-bottom: 96px; }
 html[data-theme="dark"] .card-media, html[data-theme="dark"] .detail-media,
 html[data-theme="dark"] .compare-table img { background: #e8ebf0; }
 
+/* Image containment v2: explicit heights (percentage max-height inside a
+   centred grid resolves against content height and still cropped). */
+.card-media img { width: 100%; height: 152px; max-width: none; max-height: none; object-fit: contain; }
+.detail-media img { width: 100%; height: 280px; max-width: none; max-height: none; object-fit: contain; }
+.compare-table img { width: 110px; height: 90px; object-fit: contain; }
+
 </style>
 </head>
 <body>
