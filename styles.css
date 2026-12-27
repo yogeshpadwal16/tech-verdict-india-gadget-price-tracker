@@ -363,3 +363,15 @@ dialog h3 { margin: 26px 0 10px; font-size: 1.12rem; letter-spacing: -.01em; }
   .drop-saving { order: 2; }
   .drop-row .button { order: 3; }
 }
+
+/* Visual QA fixes 2026-12-28: images fully contained, sticky dialog close,
+   compare tray never covers page end, softer photo backdrop in dark mode. */
+.card-media img, .detail-media img, .compare-table img {
+  width: auto; height: auto; max-width: calc(100% - 20px); max-height: calc(100% - 20px);
+  object-fit: contain; padding: 0;
+}
+.compare-table img { max-width: 110px; max-height: 90px; }
+#close-detail, #close-compare { position: sticky; top: 0; z-index: 5; }
+body:has(#compare-tray:not([hidden])) { padding-bottom: 96px; }
+html[data-theme="dark"] .card-media, html[data-theme="dark"] .detail-media,
+html[data-theme="dark"] .compare-table img { background: #e8ebf0; }
