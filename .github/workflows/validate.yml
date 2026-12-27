@@ -1,0 +1,34 @@
+name: Validate
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate data (schema, allowlisted stores, images)
+        run: python3 tests/validate_data.py
+
+      - name: Unit tests (price extraction, history, dry-run; no network)
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Staleness report
+        run: python3 scripts/stale_report.py

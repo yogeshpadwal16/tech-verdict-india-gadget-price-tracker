@@ -1,0 +1,92 @@
+name: Daily price refresh
+
+# 05:45 UTC = 11:15 IST. GitHub cron can start late; that is fine, the
+# verified_at timestamps written by the script are the honest check time.
+# Scheduled workflows only run from the default branch.
+"on":
+  schedule:
+    - cron: "45 5 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Check at most N offers (blank = all)"
+        required: false
+        type: string
+      only_store:
+        description: "Only this store, exact name (blank = all stores)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Script first: verifies what it confidently can from structured
+      # data. Anything blocked/ambiguous keeps its honest stale date and
+      # lands in the report for manual verification -- never carried
+      # forward as freshly verified.
+      - name: Refresh prices (apply)
+        env:
+          LIMIT: ${{ inputs.limit }}
+          ONLY_STORE: ${{ inputs.only_store }}
+        run: |
+          args=(--apply)
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          if [ -n "$ONLY_STORE" ]; then args+=(--only-store "$ONLY_STORE"); fi
+          python3 scripts/refresh_prices.py "${args[@]}"
+
+      - name: Validate data after refresh
+        run: python3 tests/validate_data.py
+
+      - name: Staleness report
+        run: python3 scripts/stale_report.py
+
+      - name: Upload refresh report (manual-verification list)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-report-${{ github.run_id }}
+          path: scripts/last-refresh-report.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Rebuild standalone site
+        run: |
+          python3 scripts/build_standalone.py
+          cp dist/index.html index.html
+
+      - name: Commit only if data changed
+        run: |
+          if git diff --quiet -- data/products.json index.html; then
+            echo "No verified changes; nothing to commit. Stale dates stay honest."
+            exit 0
+          fi
+          summary="$(python3 - <<'PY'
+          import json
+          report = json.load(open("scripts/last-refresh-report.json"))
+          s = report["summary"]
+          print(f"{s['verified']} verified, {s['changed']} price change(s), "
+                f"{s['failed']} could not be verified (stale dates kept)")
+          PY
+          )"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/products.json index.html
+          git commit -m "Daily price refresh $(TZ=Asia/Kolkata date +%F): $summary"
+          git push
