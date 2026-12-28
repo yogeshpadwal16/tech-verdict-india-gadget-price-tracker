@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T13:30:00+05:30",
+ "generated_at": "2026-12-28T13:34:00+05:30",
  "products": [
   {
    "id": "ambrane-charge-70",
@@ -4238,6 +4238,11 @@
      "date": "2026-12-27",
      "price": 82690,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 84990,
+     "store": "Croma"
     }
    ],
    "id": "apple-iphone-16",
@@ -4255,7 +4260,7 @@
      "mrp": 89900,
      "stock": "In stock",
      "warranty": "12 months",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "No bank/coupon/exchange discount included in listed price."
     },
     {
@@ -4352,7 +4357,7 @@
      "mrp": 99900,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -4377,6 +4382,11 @@
      "date": "2026-12-27",
      "price": 92490,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 99900,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -4407,7 +4417,7 @@
      "mrp": 149900,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -4432,6 +4442,11 @@
      "date": "2026-12-27",
      "price": 132990,
      "store": "Croma"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 136990,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -4678,11 +4693,11 @@
      "store": "Reliance Digital",
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/google-pixel-11-256-gb-12-gb-ram-pistachio-mobile-phone-msq5wg-10405906",
-     "listed_price": 89999,
+     "listed_price": 82999,
      "mrp": 89999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -4707,6 +4722,11 @@
      "date": "2026-12-27",
      "price": 89999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 82999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -4733,6 +4753,11 @@
      "date": "2026-12-27",
      "price": 119999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 112999,
+     "store": "Reliance Digital"
     }
    ],
    "id": "google-pixel-11-pro",
@@ -4750,7 +4775,7 @@
      "mrp": 119999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:28:00+05:30",
      "offer_notes": "Charging cable in box; adapter not listed. No bank/coupon/exchange discount included."
     },
     {
@@ -4792,7 +4817,7 @@
      "mrp": 134999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -4817,6 +4842,11 @@
      "date": "2026-12-27",
      "price": 134999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 134999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -4847,7 +4877,7 @@
      "mrp": 44999,
      "stock": "In stock",
      "warranty": "1 year handset; 6 months accessories",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:28:00+05:30",
      "offer_notes": "Marketplace seller; authorized-seller and GST-invoice status still need confirmation. Delivery shown by 29 Dec without a set location."
     },
     {
@@ -4872,6 +4902,11 @@
      "date": "2026-12-27",
      "price": 24999,
      "store": "Motorola Official Store"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 27999,
+     "store": "Flipkart"
     }
    ],
    "notes": [
@@ -4937,6 +4972,11 @@
      "date": "2026-12-27",
      "price": 44999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 44999,
+     "store": "Reliance Digital"
     }
    ],
    "id": "nothing-phone-4a",
@@ -4954,7 +4994,7 @@
      "mrp": 59999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Case and data cable listed in box; charger not listed. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -4993,10 +5033,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/nothing-phone-4a-pro-5g-128-gb-8-gb-ram-black-mobile-phone-mmncz0-9983736",
      "listed_price": 54999,
-     "mrp": 54999,
+     "mrp": 69999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -5021,6 +5061,11 @@
      "date": "2026-12-27",
      "price": 54999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 54999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -5048,10 +5093,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/nothing-phone-4b-128-gb-8-gb-ram-black-mobile-phone-mrj5mp-10305138",
      "listed_price": 39999,
-     "mrp": 39999,
+     "mrp": 54999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -5076,6 +5121,11 @@
      "date": "2026-12-27",
      "price": 39999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 39999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -5417,10 +5467,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/oppo-f33-pro-5g-128-gb-8-gb-ram-misty-forest-mobile-phone-mo15q5-10019334",
      "listed_price": 39999,
-     "mrp": 39999,
+     "mrp": 49999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -5445,6 +5495,11 @@
      "date": "2026-12-27",
      "price": 39999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 39999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -5530,7 +5585,7 @@
      "mrp": 79999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -5555,6 +5610,11 @@
      "date": "2026-12-27",
      "price": 49999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 49999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -5582,10 +5642,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/oppo-find-x10-5g-256-gb-12-gb-ram-glow-coral-mobile-phone-mvi2tm-10791097",
      "listed_price": 139999,
-     "mrp": 139999,
+     "mrp": 179999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -5610,6 +5670,11 @@
      "date": "2026-12-27",
      "price": 139999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 139999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -6094,6 +6159,11 @@
      "date": "2026-12-26",
      "price": 69999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 69999,
+     "store": "Reliance Digital"
     }
    ],
    "id": "oneplus-13",
@@ -6111,7 +6181,7 @@
      "mrp": 72999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "SUPERVOOC adapter listed in box. No bank/coupon/exchange discount included."
     }
    ],
@@ -6178,10 +6248,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/oneplus-15r-5g-256-gb-12-gb-ram-mint-breeze-mobile-phone-mj9u7y-9695990",
      "listed_price": 59999,
-     "mrp": 59999,
+     "mrp": 61999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -6206,6 +6276,11 @@
      "date": "2026-12-27",
      "price": 64999,
      "store": "Flipkart"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 59999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -6342,11 +6417,11 @@
      "store": "Reliance Digital",
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/oneplus-nord-6-5g-256-gb-8-gb-ram-pitch-black-mobile-phone-moiium-10047669",
-     "listed_price": 46997,
-     "mrp": 48999,
+     "listed_price": 48999,
+     "mrp": 52999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -6371,6 +6446,11 @@
      "date": "2026-12-27",
      "price": 46999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 48999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -6452,11 +6532,11 @@
      "store": "Croma",
      "seller": "Infiniti Retail Ltd. (Croma)",
      "url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994",
-     "listed_price": 30999,
+     "listed_price": 32999,
      "mrp": 33999,
      "stock": "In stock",
      "warranty": "12 months",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -6481,6 +6561,11 @@
      "date": "2026-12-27",
      "price": 32999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 32999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -6547,10 +6632,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/poco-c85-5g-128-gb-8-gb-ram-green-mobile-phone-mj70to-9691639",
      "listed_price": 19499,
-     "mrp": 19499,
+     "mrp": 24999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -6575,6 +6660,11 @@
      "date": "2026-12-27",
      "price": 19499,
      "store": "Flipkart"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 19499,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -6715,7 +6805,7 @@
      "mrp": 22999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -6740,6 +6830,11 @@
      "date": "2026-12-27",
      "price": 26999,
      "store": "Flipkart"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 22999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -6935,7 +7030,7 @@
      "mrp": 41999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "60W SUPERVOOC adapter listed in box. No bank/coupon/exchange discount included."
     },
     {
@@ -6960,6 +7055,11 @@
      "date": "2026-12-27",
      "price": 39499,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 39499,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -7207,10 +7307,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/realme-p4-power-5g-128-gb-8-gb-ram-trans-silver-mobile-phone-mtjw71-10570173",
      "listed_price": 32999,
-     "mrp": 32999,
+     "mrp": 50999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:34:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -7235,6 +7335,11 @@
      "date": "2026-12-27",
      "price": 31999,
      "store": "Realme Official Store"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 32999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -7482,10 +7587,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/redmi-17c-5g-128-gb-6-gb-ram-purple-dawn-mobile-phone-mvaudk-10783997",
      "listed_price": 24999,
-     "mrp": 24999,
+     "mrp": 44999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:34:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -7510,6 +7615,11 @@
      "date": "2026-12-27",
      "price": 23499,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 24999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -7591,6 +7701,11 @@
      "date": "2026-12-27",
      "price": 33999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 33999,
+     "store": "Croma"
     }
    ],
    "id": "redmi-note-17",
@@ -7606,9 +7721,9 @@
      "url": "https://www.croma.com/redmi-note-17-5g-8gb-ram-128gb-dark-night-/p/324933",
      "listed_price": 33999,
      "mrp": 44999,
-     "stock": "In stock",
+     "stock": "Check pincode availability",
      "warranty": "12 months",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Adapter, case and pre-applied screen protector listed in box. No bank/coupon/exchange discount included."
     },
     {
@@ -7647,10 +7762,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/redmi-note-17-pro-5g-256-gb-8-gb-ram-blue-mobile-phone-mumhmn-10644349",
      "listed_price": 43999,
-     "mrp": 43999,
+     "mrp": 54999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:34:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -7675,6 +7790,11 @@
      "date": "2026-12-27",
      "price": 43999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 43999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -7870,7 +7990,7 @@
      "mrp": 65999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:34:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -7895,6 +8015,11 @@
      "date": "2026-12-27",
      "price": 64999,
      "store": "Croma"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 65999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -8035,13 +8160,18 @@
      "mrp": 32499,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:34:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     }
    ],
    "history": [
     {
      "date": "2026-12-26",
+     "price": 32499,
+     "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-28",
      "price": 32499,
      "store": "Reliance Digital"
     }
@@ -8242,6 +8372,11 @@
      "date": "2026-12-27",
      "price": 74999,
      "store": "Croma"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 76999,
+     "store": "Reliance Digital"
     }
    ],
    "id": "samsung-galaxy-s25",
@@ -8259,7 +8394,7 @@
      "mrp": 84999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "No bank/coupon/exchange discount included in listed price."
     },
     {
@@ -8353,10 +8488,10 @@
      "seller": "Reliance Retail Ltd.",
      "url": "https://www.reliancedigital.in/product/samsung-galaxy-s26-5g-256-gb-12-gb-ram-with-ai-phone-photo-assist-creative-studio-4300-mah-battery-cobalt-violet-mobile-phone-mm3col-9959780",
      "listed_price": 97999,
-     "mrp": 102999,
+     "mrp": 117999,
      "stock": "In stock",
      "warranty": "Brand warranty — confirm duration on store page",
-     "verified_at": "2026-12-26T16:43:00+05:30",
+     "verified_at": "2026-12-28T13:34:00+05:30",
      "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
     },
     {
@@ -8381,6 +8516,11 @@
      "date": "2026-12-27",
      "price": 97999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 97999,
+     "store": "Reliance Digital"
     }
    ],
    "notes": [
@@ -8996,6 +9136,11 @@
      "date": "2026-12-27",
      "price": 62999,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 62999,
+     "store": "Reliance Digital"
     }
    ],
    "id": "vivo-v80",
@@ -9013,7 +9158,7 @@
      "mrp": 75999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Charger and case listed in box. No bank/coupon/exchange discount included."
     },
     {
@@ -9349,6 +9494,11 @@
      "date": "2026-12-27",
      "price": 37500,
      "store": "Flipkart"
+    },
+    {
+     "date": "2026-12-28",
+     "price": 39999,
+     "store": "Reliance Digital"
     }
    ],
    "id": "iqoo-z11",
@@ -9366,7 +9516,7 @@
      "mrp": 49999,
      "stock": "In stock",
      "warranty": "1 year",
-     "verified_at": "2026-12-26T14:51:00+05:30",
+     "verified_at": "2026-12-28T13:29:00+05:30",
      "offer_notes": "Charger and case listed in box. No bank/coupon/exchange discount included."
     },
     {
