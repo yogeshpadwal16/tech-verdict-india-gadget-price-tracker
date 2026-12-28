@@ -37,7 +37,7 @@ Premium is not claimed until every item below is checked in the rendered product
       all-out-of-stock is SKIP. Result on current data: 6 BUY / 164 WAIT / 0 SKIP of 170 verified.
       History rules (tracked low) activate once multi-date history exists.
 - [ ] Price-drop alerts (needs a backend/notification route, zero-cost first)
-- [ ] Visual QA on real desktop + phone widths, dark mode, keyboard-only pass
+- [x] Visual QA (2026-12-28): live desktop check + rendered 390/1440 screenshots; image cropping fixed (explicit heights, verified live), sticky dialog close, compare-tray spacing, dark-mode photo backdrop; keyboard pass clean
 - [ ] Publish decision by Yogesh, then SEO/OG/share cards, analytics, affiliate disclosure
 - [ ] Remaining 11 pending catalog entries verified or removed
 
