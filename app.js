@@ -163,11 +163,16 @@ function verdictFor(product) {
   return { verdict: buy ? 'BUY' : 'WAIT', score, reasons };
 }
 
+function calendarDaysAgo(iso) {
+  const then = new Date(`${String(iso).slice(0, 10)}T00:00:00`);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((today - then) / 86400000);
+}
 function freshness(offer) {
   if (!offer) return { label: '', cls: '' };
-  const verified = new Date(offer.verified_at);
-  const now = new Date();
-  const days = Math.floor((now - verified) / 86400000);
+  const verified = new Date(`${String(offer.verified_at).slice(0, 10)}T00:00:00`);
+  const days = calendarDaysAgo(offer.verified_at);
   const dateLabel = verified.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   if (days <= 0) return { label: `Verified today • ${dateLabel}`, cls: 'today' };
   if (days === 1) return { label: `Verified yesterday • ${dateLabel}`, cls: '' };
@@ -206,7 +211,10 @@ function filteredProducts() {
     if (storeSelect.value !== 'All' && !product.offers.some((item) => item.store === storeSelect.value)) return false;
     if (verdictSelect && verdictSelect.value !== 'All' && verdictFor(product).verdict !== verdictSelect.value) return false;
     if (priceRange.value !== 'All' && (!offer || offer.listed_price < minPrice || offer.listed_price > maxPrice)) return false;
-    if (query && !`${product.name} ${product.brand} ${product.category} ${product.variant} ${product.offers.map((item) => item.store).join(' ')}`.toLowerCase().includes(query)) return false;
+    if (query) {
+      const haystack = `${product.name} ${product.brand} ${product.category} ${product.variant} ${product.offers.map((item) => item.store).join(' ')}`.toLowerCase();
+      if (!query.split(/\s+/).every((token) => haystack.includes(token))) return false;
+    }
     return true;
   });
   const by = {
@@ -750,9 +758,12 @@ function calculate() {
   const exchange = Number(data.get('exchange') || 0);
   const delivery = Number(data.get('delivery') || 0);
   const emi = Number(data.get('emi') || 0);
-  const effective = Math.max(0, listed - bank - coupon - exchange + delivery + emi);
+  const rawEffective = listed - bank - coupon - exchange + delivery + emi;
+  const effective = Math.max(0, rawEffective);
   const withoutExchange = Math.max(0, listed - bank - coupon + delivery + emi);
-  calcOutput.innerHTML = `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. This price is real only if every offer condition is met.`;
+  calcOutput.innerHTML = rawEffective < 0
+    ? `<strong>${money(0)}</strong>Your discounts add up to more than the listed price — check the bank, coupon and exchange amounts. Without exchange: <b>${money(withoutExchange)}</b>.`
+    : `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. This price is real only if every offer condition is met.`;
 }
 calcForm.addEventListener('input', calculate);
 
@@ -771,7 +782,7 @@ function renderSummary(data) {
   document.querySelector('#stat-multi').textContent =
     verified.filter((product) => new Set(product.offers.map((offer) => offer.store)).size >= 2).length;
   if (latest) {
-    const days = Math.floor((Date.now() - latest) / 86400000);
+    const days = calendarDaysAgo(latest.toISOString());
     const when = days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
     const pill = document.querySelector('#last-updated');
     pill.innerHTML = `<span class="fresh-dot" aria-hidden="true"></span>Prices last verified ${when} · ${latest.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;

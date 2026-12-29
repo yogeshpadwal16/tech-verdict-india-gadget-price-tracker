@@ -1769,6 +1769,100 @@ button:disabled, .button[aria-disabled="true"], .chip:disabled, .toggle:disabled
 .card-actions { grid-template-columns: 1.22fr .84fr 1fr; }
 .card-actions button { font-size: .83rem; letter-spacing: -.02em; padding: 0 3px; }
 
+/* ===== v7 — Full UI/UX audit fixes + visual polish (2026-12-30) ===== */
+/* Alignment: header/footer share the 1240 content column at every width */
+.topbar{padding-left:max(var(--edge),calc((100% - 1240px)/2));padding-right:max(var(--edge),calc((100% - 1240px)/2))}
+footer{margin-left:max(var(--edge),calc((100% - 1240px)/2));margin-right:max(var(--edge),calc((100% - 1240px)/2))}
+/* Nav dead zone 961-1180: brand/actions were overlapped by pill.
+   Panel + bottom pill take over earlier, nothing clips. */
+@media(max-width:1180px){
+  .topbar{grid-template-columns:auto minmax(0,1fr) auto}
+  .topbar .menu-toggle{display:inline-grid}
+  #primary-nav{display:none;position:absolute;top:calc(100% + 8px);left:var(--edge);right:var(--edge);
+    flex-direction:column;align-items:stretch;gap:4px;padding:10px;border-radius:26px;justify-self:stretch;background:var(--surface)}
+  #primary-nav.open{display:flex}
+  .nav-item{flex-wrap:wrap}
+  #primary-nav .nav-item>a{flex:1 1 auto;min-height:48px;font-size:1rem}
+  .nav-arrow{width:44px;height:48px;margin-right:4px}
+  .submenu{position:static;flex:1 1 100%;min-width:0;margin:2px 6px 8px;padding:6px;border-radius:18px;box-shadow:none;transform:none;display:none;opacity:1;visibility:visible;pointer-events:auto;background:var(--surface-2,var(--surface))}
+  .submenu::before{display:none}
+  .nav-item.has-sub:hover .submenu,.nav-item.has-sub:focus-within .submenu{display:none;transform:none}
+  .nav-item.has-sub.open .submenu{display:block}
+  #primary-nav .submenu a{min-height:46px;white-space:normal}
+  .nav-item:has(>a.active){background:transparent;box-shadow:none}
+  #primary-nav .nav-item>a.active{background:var(--anchor);color:var(--on-anchor);border-radius:999px 0 0 999px}
+  .nav-item:has(>a.active) .nav-arrow{background:var(--anchor);color:var(--gold-light);border-radius:0 999px 999px 0;margin-right:0;padding-right:8px}
+  html[data-theme="dark"] #primary-nav .nav-item>a.active{background:var(--gold);color:#1a140a}
+  html[data-theme="dark"] .nav-item:has(>a.active) .nav-arrow{background:var(--gold);color:#1a140a}
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  body:has(#compare-tray:not([hidden])){padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+  .bottom-nav{display:flex;position:fixed;z-index:40;left:50%;transform:translateX(-50%);
+    bottom:calc(12px + env(safe-area-inset-bottom));gap:2px;padding:6px;border-radius:999px;
+    max-width:calc(100% - 20px)}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px;
+    padding:8px 10px 7px;border-radius:999px;color:var(--muted);text-decoration:none;
+    white-space:nowrap;font-size:.68rem;font-weight:750;line-height:1.1}
+  .bottom-nav a svg{width:21px;height:21px}
+  .bottom-nav a.active{background:var(--anchor);color:var(--gold-light)}
+  html[data-theme="dark"] .bottom-nav a.active{background:var(--gold);color:#1a140a}
+  .compare-tray{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+/* Stats never overflow (320px scrollWidth was 361) */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats article{min-width:0}
+.stat-text{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.stats article{padding:16px 14px;gap:10px}.stat-icon{width:38px;height:38px;flex:none}.stats strong{font-size:1.3rem}}
+/* Hero polish: chips scroll with fade hint, stage caption never clipped */
+.hero .chips{mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:36px}
+.stage-main figcaption{left:14px;right:auto;top:14px;bottom:auto}
+@media(max-width:640px){
+  .hero{padding:34px 22px 30px}
+  .hero-stage{min-height:270px}
+  .lead{font-size:1rem;line-height:1.65}
+  .hero-trust{gap:7px;font-size:.86rem}
+  .search-btn{padding:0 20px}
+  .hero-search input{padding-left:46px}
+}
+/* 320-400 header + bottom nav fit */
+@media(max-width:400px){
+  .brand{gap:7px;min-width:0}
+  .brand img{width:34px;height:34px}
+  .brand strong{font-size:.84rem;white-space:nowrap}
+  .brand small{font-size:.48rem;white-space:nowrap}
+  .topbar{gap:6px;padding-left:14px;padding-right:14px}
+  .topbar .icon-button{width:38px;height:38px;min-height:38px}
+  .bottom-nav{width:calc(100% - 16px);max-width:calc(100% - 16px)}
+  .bottom-nav a{flex:1 1 0;min-width:0;padding:8px 2px 7px;font-size:.6rem}
+  .bottom-nav a span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+/* Touch targets + premium press for text buttons/links */
+.drop-name{min-height:38px;display:inline-flex;align-items:center;gap:8px;padding:4px 2px;text-align:left}
+.compare-open-detail{min-height:38px;display:inline-flex;align-items:center;padding:4px 2px}
+.about-rules a,.hero-note a{padding:2px 1px}
+.toolbar select,.toolbar input{min-height:50px}
+.toggle{min-height:44px}
+.chip{min-height:44px}
+/* Footer: compact, no empty half; nav pills two-up on desktop */
+footer{padding-top:40px;padding-bottom:40px;align-items:start}
+.footer-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.footer-nav a{min-height:48px;justify-content:center;text-align:center}
+@media(max-width:640px){.footer-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Dialogs: close stays reachable, compare label column sticky */
+#close-detail,#close-compare{position:sticky;top:0;z-index:3;float:right;min-height:44px}
+.compare-wrap{overflow-x:auto}
+.compare-table th[scope="row"]{position:sticky;left:0;background:var(--surface);z-index:1}
+/* Section rhythm + empty state polish */
+.section{padding:64px 0}
+.section-head h2{letter-spacing:-.02em}
+.empty{padding:56px 28px;text-align:center}
+.empty .button{margin-top:18px}
+.card-actions button{min-height:44px}
+.details-button,.ghost-button{min-height:44px}
+@media(prefers-reduced-motion:reduce){.hero .chips{mask-image:none}}
+.stage-main figcaption{display:none}
+.section{scroll-margin-top:96px}
+
 </style>
 </head>
 <body>
@@ -1850,7 +1944,7 @@ button:disabled, .button[aria-disabled="true"], .chip:disabled, .toggle:disabled
         <label class="hero-search">
           <span class="sr-only">Search products</span>
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <input id="hero-search" type="search" placeholder="Search phone, earbuds, charger…" autocomplete="off">
+          <input id="hero-search" type="search" placeholder="Search…" autocomplete="off">
         </label>
         <button type="button" id="hero-search-btn" class="search-btn">Search</button>
       </div>
@@ -2088,11 +2182,11 @@ button:disabled, .button[aria-disabled="true"], .chip:disabled, .toggle:disabled
   <nav class="bottom-nav" aria-label="Mobile">
     <a href="#products" data-nav="products" class="active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
-      <span>All products</span>
+      <span>Products</span>
     </a>
     <a href="#drops" data-nav="drops">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6.5 6 6 4-4 7 7"/><path d="M20.5 10v5.5h-5.5"/></svg>
-      <span>Price drops</span>
+      <span>Drops</span>
     </a>
     <a href="#calculator" data-nav="calculator">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/></svg>
@@ -2291,11 +2385,16 @@ function verdictFor(product) {
   return { verdict: buy ? 'BUY' : 'WAIT', score, reasons };
 }
 
+function calendarDaysAgo(iso) {
+  const then = new Date(`${String(iso).slice(0, 10)}T00:00:00`);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((today - then) / 86400000);
+}
 function freshness(offer) {
   if (!offer) return { label: '', cls: '' };
-  const verified = new Date(offer.verified_at);
-  const now = new Date();
-  const days = Math.floor((now - verified) / 86400000);
+  const verified = new Date(`${String(offer.verified_at).slice(0, 10)}T00:00:00`);
+  const days = calendarDaysAgo(offer.verified_at);
   const dateLabel = verified.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   if (days <= 0) return { label: `Verified today • ${dateLabel}`, cls: 'today' };
   if (days === 1) return { label: `Verified yesterday • ${dateLabel}`, cls: '' };
@@ -2334,7 +2433,10 @@ function filteredProducts() {
     if (storeSelect.value !== 'All' && !product.offers.some((item) => item.store === storeSelect.value)) return false;
     if (verdictSelect && verdictSelect.value !== 'All' && verdictFor(product).verdict !== verdictSelect.value) return false;
     if (priceRange.value !== 'All' && (!offer || offer.listed_price < minPrice || offer.listed_price > maxPrice)) return false;
-    if (query && !`${product.name} ${product.brand} ${product.category} ${product.variant} ${product.offers.map((item) => item.store).join(' ')}`.toLowerCase().includes(query)) return false;
+    if (query) {
+      const haystack = `${product.name} ${product.brand} ${product.category} ${product.variant} ${product.offers.map((item) => item.store).join(' ')}`.toLowerCase();
+      if (!query.split(/\s+/).every((token) => haystack.includes(token))) return false;
+    }
     return true;
   });
   const by = {
@@ -2878,9 +2980,12 @@ function calculate() {
   const exchange = Number(data.get('exchange') || 0);
   const delivery = Number(data.get('delivery') || 0);
   const emi = Number(data.get('emi') || 0);
-  const effective = Math.max(0, listed - bank - coupon - exchange + delivery + emi);
+  const rawEffective = listed - bank - coupon - exchange + delivery + emi;
+  const effective = Math.max(0, rawEffective);
   const withoutExchange = Math.max(0, listed - bank - coupon + delivery + emi);
-  calcOutput.innerHTML = `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. This price is real only if every offer condition is met.`;
+  calcOutput.innerHTML = rawEffective < 0
+    ? `<strong>${money(0)}</strong>Your discounts add up to more than the listed price — check the bank, coupon and exchange amounts. Without exchange: <b>${money(withoutExchange)}</b>.`
+    : `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. This price is real only if every offer condition is met.`;
 }
 calcForm.addEventListener('input', calculate);
 
@@ -2899,7 +3004,7 @@ function renderSummary(data) {
   document.querySelector('#stat-multi').textContent =
     verified.filter((product) => new Set(product.offers.map((offer) => offer.store)).size >= 2).length;
   if (latest) {
-    const days = Math.floor((Date.now() - latest) / 86400000);
+    const days = calendarDaysAgo(latest.toISOString());
     const when = days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
     const pill = document.querySelector('#last-updated');
     pill.innerHTML = `<span class="fresh-dot" aria-hidden="true"></span>Prices last verified ${when} · ${latest.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
