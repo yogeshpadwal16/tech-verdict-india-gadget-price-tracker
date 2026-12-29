@@ -2017,6 +2017,259 @@ html[data-theme="dark"] .compare-table img{background:radial-gradient(200px 140p
   .price-block{padding-top:16px}
 }
 
+/* =========================================================================
+   v10 — Premium typography rhythm (2026-12-30)
+   One type scale, one spacing rhythm. Sizes were scattered across nine
+   layers (.72/.78/.84/.88/.9/.92/.94/.98rem labels, 67px h2 nearly
+   rivalling the 99px display, section-head copy floating against the
+   eyebrow, card title/meta reserves leaving a dead band). This layer
+   only sets type + spacing — no colour, layout structure, data or logic.
+   Scale (16px root): display 92 / h2 56 / stat 36 / price 24 /
+   card-title 19 / lead 19 / body 16 / body-sm 15 / meta 14 /
+   small 13 / label 12 / micro-label 11. Line-heights: display 1.0,
+   headings 1.06-1.3, body 1.6-1.7, labels 1.4. Letter-spacing:
+   display/headings -0.015em, body 0, uppercase labels +0.14-0.22em.
+   Spacing: 4px base steps (8/12/16/20/24/32/40), sections 88/56,
+   card interior 6/10/18/20. Column stays 1240px everywhere.
+   ========================================================================= */
+:root{
+  --fs-display:clamp(3.25rem,6vw,5.75rem);
+  --fs-h2:clamp(2.5rem,4.2vw,3.5rem);
+  --fs-h3:1.375rem;
+  --fs-stat:2.25rem;
+  --fs-price:1.5rem; /* 24px: worst row ₹1,64,999+MRP+off fits 248px card */
+  --fs-card-title:1.1875rem;
+  --fs-lead:clamp(1.0625rem,1.5vw,1.1875rem);
+  --fs-body:1rem;
+  --fs-body-sm:.9375rem;
+  --fs-meta:.875rem;
+  --fs-small:.8125rem;
+  --fs-label:.75rem;
+  --fs-micro:.6875rem;
+  --lh-display:1;
+  --lh-heading:1.06;
+  --lh-title:1.3;
+  --lh-body:1.65;
+  --lh-meta:1.55;
+}
+body{font-size:var(--fs-body);line-height:1.6;letter-spacing:0}
+h1,h2{text-wrap:balance}
+.lead,.section-head>p,.rules p,.footer-disclosure,.alerts-note,
+.calculator-wrap p,.hero-note{text-wrap:pretty}
+
+/* --- Header: brand + pill menubar on the scale, no overlap --- */
+.topbar{min-height:68px;padding-top:8px;padding-bottom:8px}
+.brand strong{font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em}
+.brand small{margin-top:3px;font-size:.625rem;line-height:1.3;letter-spacing:.16em}
+#primary-nav{font-size:var(--fs-body-sm);letter-spacing:.005em}
+#primary-nav .nav-item>a{min-height:42px;padding:9px 6px 9px 16px;line-height:1.3}
+#primary-nav .nav-item:not(.has-sub)>a{padding-right:16px}
+.submenu{min-width:256px;padding:8px}
+#primary-nav .submenu a{min-height:44px;padding:10px 14px;font-size:var(--fs-body-sm);line-height:1.4}
+
+/* --- Hero --- */
+.hero{padding:clamp(48px,5vw,72px)}
+.hero .eyebrow{margin:0 0 18px;font-size:var(--fs-label);line-height:1.4;letter-spacing:.22em}
+.hero h1{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:-.015em}
+.hero .lead{margin-top:24px;max-width:52ch;font-size:var(--fs-lead);line-height:1.62}
+.hero-search-wrap{margin-top:32px}
+.hero-search input{font-size:1.0625rem;line-height:1.4}
+.search-btn{font-size:var(--fs-body);letter-spacing:.01em}
+.hero-trust{margin-top:20px;gap:10px 24px;font-size:var(--fs-body-sm);line-height:1.5}
+.hero .chips{margin-top:24px;gap:10px}
+.chip{padding:0 18px;font-size:var(--fs-body-sm);line-height:1.3;letter-spacing:.005em}
+.stage-card figcaption{font-size:var(--fs-label);line-height:1.35;letter-spacing:.1em}
+.stage-verdict span{font-size:var(--fs-micro);line-height:1.4;letter-spacing:.16em}
+.stage-verdict strong{font-size:var(--fs-body);line-height:1.35;letter-spacing:.03em}
+
+/* --- Stats / freshness / category strip --- */
+.stats{margin-top:28px;gap:16px}
+.stats article{padding:24px;gap:16px}
+.stat-text{gap:3px}
+.stats strong{font-size:var(--fs-stat);line-height:1.05;letter-spacing:-.025em}
+.stats .stat-text>span{font-size:var(--fs-meta);line-height:1.4}
+.freshness-line{margin-top:20px;gap:10px 16px}
+.freshness-pill{padding:9px 16px;font-size:var(--fs-meta);line-height:1.4}
+.catalog-note{font-size:var(--fs-body-sm);line-height:1.5}
+.category-strip{margin-top:24px;padding:22px 26px;gap:18px 32px}
+.category-bar{gap:6px 12px;font-size:var(--fs-meta);line-height:1.4}
+.category-bar b{font-size:var(--fs-body-sm)}
+
+/* --- Sections --- */
+.section{padding:clamp(56px,7vw,88px) 0}
+.drops-section{padding-top:clamp(56px,7vw,88px)}
+.section-head{align-items:start;gap:24px 48px;margin-bottom:36px}
+.section-head .eyebrow{margin:0 0 14px;font-size:var(--fs-label);line-height:1.4;letter-spacing:.2em}
+h2{font-size:var(--fs-h2);line-height:var(--lh-heading);letter-spacing:-.015em}
+.section-head>p{max-width:48ch;padding-top:6px;font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* --- Drops --- */
+.drops-rows{gap:12px}
+.drop-row{padding:18px 20px;gap:16px}
+.drop-main{gap:4px}
+.drop-name{font-size:1.0625rem;line-height:1.35;letter-spacing:-.01em}
+.drop-open{font-size:var(--fs-small)}
+.drop-meta{font-size:var(--fs-body-sm);line-height:var(--lh-meta)}
+.drop-saving{padding:8px 14px;font-size:var(--fs-meta);line-height:1.35}
+.watch-alert{padding:22px 24px;margin-bottom:20px}
+.watch-alert h3{margin:0 0 8px;font-size:var(--fs-h3);line-height:1.25}
+.drops-empty{padding:20px 22px;font-size:var(--fs-body-sm);line-height:var(--lh-body)}
+.drops-actions{margin-top:20px;gap:16px 20px}
+.alerts-note{max-width:68ch;font-size:var(--fs-body-sm);line-height:var(--lh-body)}
+.drop-line{margin-top:10px;padding:10px 12px;font-size:var(--fs-small);line-height:1.5}
+
+/* --- Toolbar / result count --- */
+.toolbar{padding:22px;gap:16px;margin-bottom:20px}
+.toolbar label,.calculator label,.mini-calc label{gap:8px;font-size:var(--fs-label);line-height:1.4;letter-spacing:.08em;text-transform:uppercase}
+.toolbar input,.toolbar select,.calculator input,.mini-calc input{
+  font-size:var(--fs-body);line-height:1.4;letter-spacing:0;text-transform:none}
+.toolbar-toggles{gap:10px;margin-top:4px}
+.toggle{padding:0 18px;font-size:var(--fs-body-sm);line-height:1.3}
+.result-count{margin:0 0 20px;font-size:var(--fs-body-sm);line-height:1.5}
+.filters-toggle{font-size:var(--fs-body)}
+
+/* --- Product cards --- */
+.grid{gap:22px}
+.card{padding:16px}
+.badge{padding:7px 12px;font-size:var(--fs-label);line-height:1.35;letter-spacing:.07em}
+.card-category{margin:18px 6px 6px;font-size:var(--fs-micro);line-height:1.4;letter-spacing:.14em}
+.card h3{margin:0 6px 6px;font-size:var(--fs-card-title);line-height:var(--lh-title);
+  letter-spacing:-.01em;min-height:0}
+.card .meta{margin:0 6px;font-size:var(--fs-meta);line-height:1.5;min-height:0}
+/* No reserved title/meta lines: the flex auto-margin above the price
+   block keeps price/store/date/actions aligned across a row, and the
+   spare space reads as one breathing gap before the price instead of
+   two dead bands inside the text block. */
+.price-block{margin:0 6px;padding-top:18px}
+.price-row{gap:4px 6px}
+.price{font-size:var(--fs-price);line-height:1.1;letter-spacing:-.02em}
+.mrp{font-size:var(--fs-small);line-height:1.3}
+.off{font-size:var(--fs-label);line-height:1.3}
+.price-sub{margin-top:10px;gap:8px;font-size:var(--fs-meta);line-height:1.5}
+.store-line{gap:8px;font-size:var(--fs-meta)}
+.fresh-pill{padding:5px 11px;font-size:var(--fs-small);line-height:1.4}
+.card-actions{margin:20px 6px 0;padding-top:18px;gap:10px}
+.card-actions button{font-size:var(--fs-body-sm);line-height:1.25;letter-spacing:.01em}
+.card-actions .details-button{font-size:var(--fs-body-sm)}
+.empty{padding:56px 28px;gap:12px}
+.empty strong{font-size:1.125rem;line-height:1.35}
+.empty span{font-size:var(--fs-body-sm);line-height:var(--lh-body)}
+.load-more-wrap{margin-top:32px}
+.button{font-size:var(--fs-body-sm);line-height:1.3;letter-spacing:.01em}
+
+/* --- Calculator --- */
+.calculator-wrap{gap:clamp(32px,5vw,64px)}
+.calculator-wrap .eyebrow{margin:0 0 14px;color:var(--gold-strong);font-size:var(--fs-label);letter-spacing:.2em}
+.calculator-wrap h2{margin-bottom:18px}
+.calculator-wrap p{margin:0 0 16px;font-size:var(--fs-body);line-height:1.7}
+.calculator-wrap .calc-note{font-size:var(--fs-body-sm)}
+.calculator{padding:28px;gap:18px}
+.calculator output{padding:22px;font-size:var(--fs-body-sm);line-height:1.6}
+.calculator output strong{margin-bottom:4px;font-size:var(--fs-stat);line-height:1.1;letter-spacing:-.02em}
+
+/* --- Trust / about rules + store coverage --- */
+.rules{gap:18px}
+.rules article{padding:26px}
+.rules .rule-num{margin-bottom:18px;font-size:var(--fs-body-sm)}
+.rules h3{margin:0 0 10px;font-size:var(--fs-h3);line-height:1.25;letter-spacing:-.01em}
+.rules p{font-size:var(--fs-body-sm);line-height:var(--lh-body)}
+.store-coverage{margin-top:22px;padding:26px}
+.store-coverage h3{margin:0 0 16px;font-size:var(--fs-h3);line-height:1.25}
+.store-list{gap:10px}
+.store-pill{padding:9px 16px;font-size:var(--fs-meta);line-height:1.4}
+.hero-note{margin-top:16px;font-size:var(--fs-body-sm);line-height:var(--lh-body)}
+
+/* --- Footer --- */
+footer{padding:44px 48px;gap:24px 48px}
+.footer-brand strong{font-size:1.0625rem;line-height:1.3;letter-spacing:-.01em}
+.footer-brand small{font-size:var(--fs-small);line-height:1.45;letter-spacing:.02em}
+.social-row{margin-top:18px;gap:10px}
+.footer-nav{gap:10px}
+.footer-nav a{font-size:var(--fs-body-sm);line-height:1.35;letter-spacing:.01em}
+.footer-disclosure{font-size:var(--fs-meta);line-height:1.7}
+
+/* --- Dialogs / compare / history --- */
+dialog{padding:32px}
+dialog .eyebrow{margin:0 0 10px;font-size:var(--fs-label);line-height:1.4;letter-spacing:.18em}
+dialog h2{font-size:1.75rem;line-height:1.2;letter-spacing:-.015em}
+dialog h3{margin:28px 0 12px;font-size:1.125rem;line-height:1.3;letter-spacing:-.01em}
+.detail-meta{font-size:var(--fs-body-sm);line-height:var(--lh-body)}
+dialog ul{font-size:var(--fs-body-sm);line-height:1.7}
+.verdict-banner{margin:20px 0 8px;padding:20px 22px;gap:6px 16px}
+.verdict-word{font-size:1.875rem;line-height:1.05}
+.verdict-score{font-size:var(--fs-body-sm)}
+.verdict-reasons li{margin:5px 0;line-height:1.6}
+.offer-card{padding:20px;margin:16px 0}
+.offer-card .price{font-size:var(--fs-price)}
+.best-pill{padding:6px 12px;font-size:var(--fs-label);letter-spacing:.07em}
+.offer-grid{gap:8px 20px;margin-top:12px;font-size:var(--fs-body-sm);line-height:var(--lh-meta)}
+.detail-actions{gap:10px;margin:20px 0}
+.mini-calc{gap:14px;margin:16px 0}
+.mini-calc output{padding:18px;font-size:var(--fs-body-sm);line-height:1.6}
+.mini-calc output strong{font-size:1.5rem;line-height:1.15}
+.history-panel{padding:16px 18px 10px;margin:12px 0 16px}
+.history-note{font-size:var(--fs-small);line-height:1.55}
+.history-row{gap:6px 16px;padding:12px 4px;font-size:var(--fs-body-sm);line-height:1.5}
+.history-low{font-size:var(--fs-micro);padding:3px 9px}
+.history-diff{font-size:var(--fs-meta)}
+.compare-table{font-size:var(--fs-body-sm);line-height:1.5}
+.compare-table th,.compare-table td{padding:14px 12px}
+.compare-table th{font-size:var(--fs-label);letter-spacing:.08em}
+.compare-price{font-size:1.25rem;line-height:1.2;letter-spacing:-.015em}
+.compare-tray{font-size:var(--fs-body-sm);line-height:1.4}
+.bottom-nav a{font-size:var(--fs-micro);line-height:1.25;letter-spacing:.02em}
+
+/* --- Tablet --- */
+@media(max-width:1100px){
+  .section-head{gap:20px 36px}
+  .stats article{padding:22px}
+}
+@media(max-width:960px){
+  #primary-nav .nav-item>a{font-size:var(--fs-body);padding:10px 6px 10px 16px}
+  #primary-nav .submenu a{font-size:var(--fs-body-sm)}
+  footer{padding:36px 32px}
+}
+/* --- Mobile --- */
+@media(max-width:640px){
+  .brand strong{font-size:1rem}
+  .brand small{font-size:.5625rem;letter-spacing:.14em}
+  .hero{padding:36px 22px 30px}
+  .hero .eyebrow{margin-bottom:14px;font-size:var(--fs-micro);letter-spacing:.18em}
+  .hero h1{font-size:clamp(2.75rem,12.5vw,3.4rem);line-height:1.02}
+  .hero .lead{margin-top:18px;font-size:var(--fs-body);line-height:1.62}
+  .hero-search-wrap{margin-top:26px}
+  .hero-trust{margin-top:18px;gap:8px;font-size:var(--fs-meta)}
+  .hero .chips{margin-top:20px}
+  .chip{padding:0 16px;font-size:var(--fs-meta)}
+  .stats{margin-top:22px;gap:12px}
+  .stats article{padding:18px;gap:12px}
+  .stats strong{font-size:1.625rem}
+  .stats .stat-text>span{font-size:var(--fs-small);line-height:1.4}
+  .category-strip{padding:18px 20px;gap:16px 20px}
+  .section{padding:52px 0}
+  .drops-section{padding-top:52px}
+  .section-head{margin-bottom:24px}
+  .section-head .eyebrow{margin-bottom:10px}
+  h2{font-size:clamp(2.25rem,9vw,2.75rem)}
+  .section-head>p{margin-top:14px;padding-top:0;font-size:var(--fs-body-sm)}
+  .drop-row{padding:16px;gap:14px}
+  .drop-name{font-size:var(--fs-body)}
+  .drop-meta{font-size:var(--fs-meta)}
+  .toolbar{padding:18px;gap:14px}
+  .grid{gap:18px}
+  .card h3{font-size:1.125rem;min-height:0}
+  .card .meta{min-height:0}
+  .price-block{padding-top:16px}
+  .calculator{padding:22px;gap:16px}
+  .calculator-wrap p{font-size:var(--fs-body-sm)}
+  .rules article{padding:22px}
+  .store-coverage{padding:22px}
+  footer{padding:32px 24px;gap:20px}
+  dialog{padding:24px 20px}
+  dialog h2{font-size:1.5rem}
+  .offer-grid{gap:8px 16px}
+}
+
 </style>
 </head>
 <body>
