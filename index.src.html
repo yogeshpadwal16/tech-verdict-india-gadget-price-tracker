@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js');</script>
   <title>Tech Verdict India Gadget Price Tracker</title>
   <meta name="description" content="Trusted India prices for smartphones, gadgets and accessories — effective price, offer breakup, price history and BUY / WAIT / SKIP verdict.">
   <meta name="theme-color" content="#f6f1e7">
@@ -46,14 +47,62 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="Tech Verdict India Gadget Price Tracker home">
       <img src="assets/logo-web.png" alt="Tech Verdict India logo">
-      <span><strong>Tech Verdict India</strong><small>Gadget Price Tracker</small></span>
+      <span><strong>Tech Verdict <span class="brand-accent">India</span></strong><small>Gadget Price Tracker</small></span>
     </a>
     <nav id="primary-nav" aria-label="Primary">
-      <a href="#products">All products</a>
-      <a href="#drops">Price drops</a>
-      <a href="#calculator">Price calculator</a>
-      <a href="#trust">Trust rules</a>
-      <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC tracker <span aria-hidden="true">↗</span></a>
+      <div class="nav-item has-sub">
+        <a href="#products" data-nav="products" class="active">All products</a><button type="button" class="nav-arrow" aria-expanded="false" aria-haspopup="true" aria-controls="sub-products" aria-label="All products submenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="submenu" id="sub-products" role="menu" aria-label="All products">
+          <a role="menuitem" href="#products" data-action="category" data-value="All">All categories</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Smartphones">Smartphones</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Earbuds &amp; Headphones">Earbuds &amp; Headphones</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Smartwatches">Smartwatches</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Chargers &amp; Power Banks">Chargers &amp; Power Banks</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="TVs">TVs</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Tablets">Tablets</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Speakers">Speakers</a>
+          <a role="menuitem" href="#products" data-action="category" data-value="Gadgets &amp; Accessories">Gadgets &amp; Accessories</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#drops" data-nav="drops">Price drops</a><button type="button" class="nav-arrow" aria-expanded="false" aria-haspopup="true" aria-controls="sub-drops" aria-label="Price drops submenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="submenu" id="sub-drops" role="menu" aria-label="Price drops">
+          <a role="menuitem" href="#products" data-action="drops-biggest">Biggest recent drops</a>
+          <a role="menuitem" href="#products" data-action="drops-category" data-value="Smartphones">Smartphone drops</a>
+          <a role="menuitem" href="#products" data-action="drops-category" data-value="Earbuds &amp; Headphones">Audio drops</a>
+          <a role="menuitem" href="#drops" data-action="drops-all">All recent drops</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#calculator" data-nav="calculator">Calculator</a><button type="button" class="nav-arrow" aria-expanded="false" aria-haspopup="true" aria-controls="sub-calculator" aria-label="Price calculator submenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="submenu" id="sub-calculator" role="menu" aria-label="Price calculator">
+          <a role="menuitem" href="#calculator" data-action="calc" data-value="listed">Effective price</a>
+          <a role="menuitem" href="#calculator" data-action="calc" data-value="bank">Bank / card offers</a>
+          <a role="menuitem" href="#calculator" data-action="calc" data-value="exchange">Exchange value</a>
+          <a role="menuitem" href="#calculator" data-action="calc" data-value="emi">EMI extra cost</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#trust" data-nav="trust">Trust rules</a><button type="button" class="nav-arrow" aria-expanded="false" aria-haspopup="true" aria-controls="sub-trust" aria-label="Trust rules submenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="submenu" id="sub-trust" role="menu" aria-label="Trust rules">
+          <a role="menuitem" href="#trust">Our rules</a>
+          <a role="menuitem" href="#store-coverage">Store coverage</a>
+          <a role="menuitem" href="#how-verdicts">How verdicts work</a>
+          <a role="menuitem" href="#affiliate-disclosure">Affiliate disclosure</a>
+        </div>
+      </div>
+      <div class="nav-item has-sub">
+        <a href="#about" data-nav="about">About</a><button type="button" class="nav-arrow" aria-expanded="false" aria-haspopup="true" aria-controls="sub-about" aria-label="About submenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="submenu" id="sub-about" role="menu" aria-label="About">
+          <a role="menuitem" href="#about">About us</a>
+          <a role="menuitem" href="#how-we-verify">How we verify prices</a>
+          <a role="menuitem" href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">Sister PC tracker</a>
+          <a role="menuitem" href="#about-socials">Follow Tech Verdict India</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC tracker <span aria-hidden="true">↗</span></a>
+      </div>
     </nav>
     <div class="topbar-actions">
       <button type="button" id="watchlist-top" class="icon-button" aria-label="Show my watchlist"><span aria-hidden="true">★</span> <span class="btn-word">Watchlist</span> <span id="watchlist-count" class="count-pill">0</span></button>
@@ -65,38 +114,56 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Smartphones • Gadgets • Accessories</p>
-        <h1>Not the cheapest price.<br><span>The real effective price.</span></h1>
-        <p class="lead">Bank offers, exchange, EMI, seller, warranty and price history — everything separate, clear and verified. No verdict on a fake discount.</p>
+      <p class="eyebrow">Gadget Price Tracker · India</p>
+      <h1>Gadget prices,<br><span>decoded.</span></h1>
+      <p class="lead">Not the cheapest price — the <b>real effective price</b>. Bank offers, exchange, EMI, seller, warranty and price history, everything separate and verified — one clear <b>BUY / WAIT / SKIP</b> verdict.</p>
+      <div class="hero-search-wrap">
         <label class="hero-search">
           <span class="sr-only">Search products</span>
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <input id="hero-search" type="search" placeholder="Search phone, earbuds, charger…" autocomplete="off">
         </label>
-        <p class="search-hint">Typing filters the catalog below. Or tap a category:</p>
-        <div id="category-chips" class="chips" aria-label="Product categories"></div>
-        <ul class="hero-trust">
-          <li>Big stores &amp; official brand stores only</li>
-          <li>Seller named on every price</li>
-          <li>Verification date on every price</li>
-        </ul>
+        <button type="button" id="hero-search-btn" class="search-btn">Search</button>
       </div>
-      <aside class="hero-card" aria-label="Tracker status">
-        <p class="status-label">Products with a verified price</p>
-        <strong id="verified-count">—</strong>
-        <span id="catalog-line">Loading catalog…</span>
-        <div id="category-bars" class="category-bars"></div>
-        <p class="freshness-pill" id="last-updated"><span class="fresh-dot" aria-hidden="true"></span>Checking verification dates…</p>
-        <p class="hero-note">Big stores and official brand stores only. Exact variant before comparison. Best price shown first, every store listed in details.</p>
-      </aside>
+      <ul class="hero-trust">
+        <li>Big stores &amp; official brand stores only</li>
+        <li>Seller named on every price</li>
+        <li>Verification date on every price</li>
+      </ul>
+      <div id="category-chips" class="chips" aria-label="Product categories"></div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="stage-ring"></div>
+        <figure class="stage-card stage-main"><img src="assets/products/apple-iphone-16.webp" alt=""><figcaption>Smartphones</figcaption></figure>
+        <figure class="stage-card stage-watch"><img src="assets/products/amazfit-balance-2.webp" alt=""><figcaption>Smartwatches</figcaption></figure>
+        <figure class="stage-card stage-buds"><img src="assets/products/apple-airpods-4-anc.webp" alt=""><figcaption>Earbuds</figcaption></figure>
+        <div class="stage-verdict"><span>One clear verdict</span><strong>BUY · WAIT · SKIP</strong></div>
+      </div>
     </section>
 
     <section class="stats" aria-label="Tracker summary">
-      <article><strong id="stat-verified">—</strong><span>verified price offers</span></article>
-      <article><strong id="stat-stores">—</strong><span>trusted stores checked</span></article>
-      <article><strong id="stat-brands">—</strong><span>brands tracked</span></article>
-      <article><strong id="stat-multi">—</strong><span>products priced at 2+ stores</span></article>
+      <article>
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.9 21.1 11.4a2 2 0 0 1 0 2.8l-6.9 6.9a2 2 0 0 1-2.8 0L2.9 12.6A2 2 0 0 1 2.3 11.2V4a1.7 1.7 0 0 1 1.7-1.7h7.2a2 2 0 0 1 1.4.6Z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+        <span class="stat-text"><strong id="stat-verified">—</strong><span>verified price offers</span></span>
+      </article>
+      <article>
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5a3 3 0 0 0 6 0 3 3 0 0 0 5 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M9.5 20v-5h5v5"/></svg></span>
+        <span class="stat-text"><strong id="stat-stores">—</strong><span>trusted stores checked</span></span>
+      </article>
+      <article>
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 17 8.5 4.5 8.5-4.5"/></svg></span>
+        <span class="stat-text"><strong id="stat-brands">—</strong><span>brands tracked</span></span>
+      </article>
+      <article>
+        <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18"/><path d="M3 8h5M3 16h5M16 8h5M16 16h5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/></svg></span>
+        <span class="stat-text"><strong id="stat-multi">—</strong><span>products priced at 2+ stores</span></span>
+      </article>
     </section>
+    <p class="freshness-line">
+      <span class="freshness-pill" id="last-updated"><span class="fresh-dot" aria-hidden="true"></span>Checking verification dates…</span>
+      <span class="catalog-note"><strong id="verified-count">—</strong> <span id="catalog-line">products with a verified price</span> · best price first, every store in details</span>
+    </p>
+    <div id="category-bars" class="category-bars category-strip" aria-label="Verified products by category"></div>
 
     <section id="drops" class="section drops-section" aria-labelledby="drops-title">
       <div class="section-head">
@@ -123,7 +190,11 @@
         <p>Every price shows its store and verification date. A price that is not re-verified keeps its old date — it is never dressed up as today's.</p>
       </div>
 
-      <div class="toolbar" aria-label="Product filters">
+      <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters-panel" aria-label="Show filters">
+        <span class="filters-toggle-label">Filters <span id="filters-badge" class="count-pill filters-badge" hidden>0</span></span>
+        <span class="filters-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="toolbar" id="filters-panel" aria-label="Product filters">
         <label>Search
           <input id="search" type="search" placeholder="Name, brand, variant, store..." autocomplete="off">
         </label>
@@ -224,16 +295,31 @@
         <p id="trust-summary">Prices come only from big stores and official brand stores, with the actual seller named on marketplaces.</p>
       </div>
       <div class="rules">
-        <article><h3>Exact variant</h3><p>If RAM, storage, colour, size or connectivity differs, there is no comparison.</p></article>
-        <article><h3>Offer breakup</h3><p>Bank, coupon, exchange, EMI and delivery are shown separately. No single “after offers” number.</p></article>
-        <article><h3>Seller + warranty</h3><p>No BUY verdict without an authorized seller, India warranty and GST invoice check.</p></article>
-        <article><h3>Honest stale date</h3><p>An old price is never shown as today's. If it is not re-verified, its date stays visible.</p></article>
+        <article><span class="rule-num" aria-hidden="true">01</span><h3>Exact variant</h3><p>If RAM, storage, colour, size or connectivity differs, there is no comparison.</p></article>
+        <article><span class="rule-num" aria-hidden="true">02</span><h3>Offer breakup</h3><p>Bank, coupon, exchange, EMI and delivery are shown separately. No single “after offers” number.</p></article>
+        <article><span class="rule-num" aria-hidden="true">03</span><h3>Seller + warranty</h3><p>No BUY verdict without an authorized seller, India warranty and GST invoice check.</p></article>
+        <article><span class="rule-num" aria-hidden="true">04</span><h3>Honest stale date</h3><p>An old price is never shown as today's. If it is not re-verified, its date stays visible.</p></article>
       </div>
-      <div class="store-coverage">
+      <div class="store-coverage" id="store-coverage">
         <h3>Store coverage</h3>
         <div id="store-list" class="store-list"></div>
-        <p class="hero-note">Single-store prices stay at WAIT. A BUY verdict needs a second trusted-store comparison and price history, not just a big MRP discount.</p>
-        <p class="hero-note"><strong>Affiliate disclosure:</strong> this tracker currently has no affiliate links and earns nothing from the store links shown. If affiliate links are ever added, they will be labelled as such and will never decide a verdict, a price, or which store is shown first.</p>
+        <p class="hero-note" id="how-verdicts">Single-store prices stay at WAIT. A BUY verdict needs a second trusted-store comparison and price history, not just a big MRP discount.</p>
+        <p class="hero-note" id="affiliate-disclosure"><strong>Affiliate disclosure:</strong> this tracker currently has no affiliate links and earns nothing from the store links shown. If affiliate links are ever added, they will be labelled as such and will never decide a verdict, a price, or which store is shown first.</p>
+      </div>
+    </section>
+    <section id="about" class="section about-section" aria-labelledby="about-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">About Tech Verdict India</h2>
+        </div>
+        <p>Tech Verdict India helps people in India buy gadgets with confidence: real effective prices from big stores and official brand stores only, every price with its store, seller and verification date, and one clear BUY / WAIT / SKIP verdict.</p>
+      </div>
+      <div class="rules about-rules">
+        <article><span class="rule-num" aria-hidden="true">01</span><h3>Who we are</h3><p>An independent Indian tech publication. No store pays for placement, and no verdict is for sale.</p></article>
+        <article id="how-we-verify"><span class="rule-num" aria-hidden="true">02</span><h3>How we verify prices</h3><p>Exact variant, named seller, India warranty and GST invoice are checked before a price is published. A price that is not re-verified keeps its old date — it is never dressed up as today's.</p></article>
+        <article><span class="rule-num" aria-hidden="true">03</span><h3>Sister PC tracker</h3><p>Building a PC instead? Our <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC Price Tracker</a> covers parts from audited Indian stores with the same rules.</p></article>
+        <article id="about-socials"><span class="rule-num" aria-hidden="true">04</span><h3>Follow us</h3><p>Daily tech launches, leaks and India pricing with a clear verdict on <a href="https://x.com/TechVerdictIN" target="_blank" rel="noopener">X</a>, <a href="https://www.instagram.com/techverdict.india/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.threads.com/@techverdict.india" target="_blank" rel="noopener">Threads</a> and <a href="https://www.youtube.com/@TechVerdictIndia" target="_blank" rel="noopener">YouTube</a>.</p></article>
       </div>
     </section>
   </main>
@@ -262,12 +348,36 @@
     <nav class="footer-nav" aria-label="Footer">
       <a href="#products">All products</a>
       <a href="#drops">Price drops</a>
-      <a href="#calculator">Price calculator</a>
+      <a href="#calculator">Calculator</a>
       <a href="#trust">Trust rules</a>
+      <a href="#about">About</a>
       <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC Price Tracker ↗</a>
     </nav>
     <p class="footer-disclosure">No affiliate links currently — store links earn us nothing. If that ever changes, affiliate links will be labelled and will never decide a verdict. Every price shows its store and verification date; an old price keeps its old date.</p>
   </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile">
+    <a href="#products" data-nav="products" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+      <span>All products</span>
+    </a>
+    <a href="#drops" data-nav="drops">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6.5 6 6 4-4 7 7"/><path d="M20.5 10v5.5h-5.5"/></svg>
+      <span>Price drops</span>
+    </a>
+    <a href="#calculator" data-nav="calculator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/></svg>
+      <span>Calculator</span>
+    </a>
+    <a href="#trust" data-nav="trust">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.8 7 9.8 4-2 7-5.2 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg>
+      <span>Trust</span>
+    </a>
+    <a href="#about" data-nav="about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.6-3.4 4.3-5 7.5-5s5.9 1.6 7.5 5"/></svg>
+      <span>About</span>
+    </a>
+  </nav>
 
   <div id="compare-tray" class="compare-tray" hidden>
     <span id="compare-label"></span>

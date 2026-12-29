@@ -11,6 +11,9 @@ const sortSelect = document.querySelector('#sort');
 const verifiedOnly = document.querySelector('#verified-only');
 const watchlistOnly = document.querySelector('#watchlist-only');
 const dropsOnly = document.querySelector('#drops-only');
+const filtersToggle = document.querySelector('#filters-toggle');
+const filtersPanel = document.querySelector('#filters-panel');
+const filtersBadge = document.querySelector('#filters-badge');
 const resultCount = document.querySelector('#result-count');
 const loadMore = document.querySelector('#load-more');
 const dialog = document.querySelector('#detail');
@@ -272,12 +275,39 @@ function cardHtml(product) {
     </article>`;
 }
 
+// Active filters = controls moved away from their defaults in a way that
+// changes which products show. Sort is ordering, not filtering, so it is
+// not counted. "Verified prices only" is on by default, so switching it
+// off counts; the other two toggles count when switched on.
+function activeFilterCount() {
+  let count = 0;
+  if (search.value.trim()) count += 1;
+  [category, brand, storeSelect, priceRange, verdictSelect]
+    .forEach((control) => { if (control && control.value !== 'All') count += 1; });
+  if (verifiedOnly.getAttribute('aria-pressed') !== 'true') count += 1;
+  if (watchlistOnly.getAttribute('aria-pressed') === 'true') count += 1;
+  if (dropsOnly && dropsOnly.getAttribute('aria-pressed') === 'true') count += 1;
+  return count;
+}
+
+let filtersOpen = true;
+function updateFiltersBadge() {
+  if (!filtersToggle || !filtersBadge) return;
+  const count = activeFilterCount();
+  filtersBadge.textContent = count;
+  filtersBadge.hidden = count === 0;
+  filtersToggle.setAttribute('aria-label',
+    `${filtersOpen ? 'Hide' : 'Show'} filters${count ? `, ${count} active` : ''}`);
+}
+
 function render(resetLimit = false) {
   if (resetLimit) visibleLimit = PAGE_SIZE;
+  updateFiltersBadge();
   const visible = filteredProducts();
   const shown = visible.slice(0, visibleLimit);
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = shown.map(cardHtml).join('');
+  observeReveals(grid.querySelectorAll('.card'));
   empty.hidden = visible.length !== 0;
   resultCount.textContent = visible.length
     ? `Showing ${shown.length} of ${visible.length} products${visible.length === products.length ? ' in the catalog' : ' matching your filters'}`
@@ -546,6 +576,7 @@ function renderDrops() {
   if (!recent.length) {
     recentBox.innerHTML = '<p class="drops-empty">No product has a latest verified record below its previous record yet. As daily verification builds history, real drops will appear here.</p>';
     if (viewAll) viewAll.hidden = true;
+    observeReveals(document.querySelectorAll('#watchlist-drops .drop-row'));
     return;
   }
   recentBox.innerHTML = `<ul class="drops-rows">${recent.slice(0, 6).map(({ product, drop }) => `
@@ -561,6 +592,7 @@ function renderDrops() {
     viewAll.hidden = recent.length <= 6;
     viewAll.textContent = `View all ${recent.length} recent drops`;
   }
+  observeReveals(document.querySelectorAll('#recent-drops .drop-row, #watchlist-drops .drop-row'));
 }
 
 function toggleCompare(id) {
@@ -680,6 +712,30 @@ if (menuToggle && primaryNav) {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
 }
 
+// Mobile filters: collapsed by default at <=760px so products are visible
+// without scrolling past the whole toolbar; desktop always shows the panel
+// (the toggle button itself is hidden there). Crossing the breakpoint
+// resets to that layout's default. The badge stays visible while collapsed
+// so an active filter is never hidden silently.
+if (filtersToggle && filtersPanel) {
+  const filtersMq = window.matchMedia('(max-width: 760px)');
+  const syncFiltersPanel = () => {
+    filtersPanel.classList.toggle('filters-open', filtersOpen);
+    filtersToggle.setAttribute('aria-expanded', String(filtersOpen));
+    updateFiltersBadge();
+  };
+  filtersOpen = !filtersMq.matches;
+  syncFiltersPanel();
+  filtersToggle.addEventListener('click', () => {
+    filtersOpen = !filtersOpen;
+    syncFiltersPanel();
+  });
+  filtersMq.addEventListener('change', (event) => {
+    filtersOpen = !event.matches;
+    syncFiltersPanel();
+  });
+}
+
 const calcForm = document.querySelector('#calc-form');
 const calcOutput = document.querySelector('#calc-output');
 function calculate() {
@@ -747,7 +803,17 @@ function renderSummary(data) {
   })).sort((a, b) => b.count - a.count);
   document.querySelector('#store-list').innerHTML = storeCounts
     .map((item) => `<span class="store-pill">${esc(item.name)} <span>${item.count} prices</span></span>`).join('');
-  if (data.status_note) document.querySelector('#trust-summary').textContent = data.status_note;
+  // Trust summary counts are computed from the data itself so they can
+  // never go stale against the stats above (status_note is only a fallback).
+  const multiCount = verified.filter((product) => new Set(product.offers.map((offer) => offer.store)).size >= 2).length;
+  const singleCount = verified.length - multiCount;
+  const todayCount = allOffers.filter((offer) => offer.verified_at && offer.verified_at.slice(0, 10) === todayIso()).length;
+  document.querySelector('#trust-summary').textContent =
+    `${verified.length} verified products, ${allOffers.length} verified price offers across ${stores.length} stores; ` +
+    `${multiCount} products have a second trusted-store price; ${singleCount} remain honestly single-store ` +
+    `where no exact-variant second-store price could be page-verified. ` +
+    `${todayCount} offers verified today; older offers keep honest stale dates until re-verified. ` +
+    `Listed prices exclude bank, coupon, exchange and multi-buy discounts.`;
 }
 
 (window.__PRODUCTS__ ? Promise.resolve(window.__PRODUCTS__) : fetch('data/products.json').then((response) => {
@@ -815,3 +881,140 @@ function renderSummary(data) {
     const retry = document.querySelector('#retry-load');
     if (retry) retry.addEventListener('click', () => location.reload());
   });
+
+// --- Premium redesign v3 (2026-12-29): motion + navigation polish only.
+// No data, verdict, filter or watchlist logic above is changed by this block.
+
+// Sequenced fade-up reveal: elements start hidden (.reveal), the observer
+// adds .in with a per-element stagger delay (--d), and the classes are
+// removed once the transition ends so hover transforms work normally.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const revealObserver = 'IntersectionObserver' in window && !reducedMotion.matches
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealObserver.unobserve(entry.target);
+        entry.target.classList.add('in');
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+  : null;
+
+function observeReveals(elements) {
+  if (!revealObserver) return; // reduced motion / no IO: content just shows
+  [...elements].forEach((element, index) => {
+    if (element.classList.contains('reveal')) return;
+    element.style.setProperty('--d', `${Math.min(index % 8, 7) * 0.07}s`);
+    element.classList.add('reveal');
+    element.addEventListener('transitionend', function cleanup(event) {
+      if (event.propertyName !== 'transform') return;
+      element.classList.remove('reveal', 'in');
+      element.style.removeProperty('--d');
+      element.removeEventListener('transitionend', cleanup);
+    });
+    revealObserver.observe(element);
+  });
+}
+
+// Static blocks reveal in sequence too (stats, section heads, rules, ...).
+observeReveals(document.querySelectorAll('.stats article'));
+observeReveals(document.querySelectorAll('.section-head, .calculator, .store-coverage, .category-strip, .freshness-line'));
+observeReveals(document.querySelectorAll('.rules article'));
+
+// Hero Search button / Enter: typing already filters live; this takes the
+// visitor to the (filtered) catalog.
+const heroSearchBtn = document.querySelector('#hero-search-btn');
+function goToProducts() {
+  document.querySelector('#products').scrollIntoView({
+    behavior: reducedMotion.matches ? 'auto' : 'smooth',
+  });
+}
+if (heroSearchBtn) heroSearchBtn.addEventListener('click', goToProducts);
+heroSearch.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') { event.preventDefault(); goToProducts(); }
+});
+
+// Scrollspy: active underline in the top nav, active pill in the mobile
+// bottom nav — same data-nav key drives both.
+const navLinks = document.querySelectorAll('[data-nav]');
+function setActiveNav(key) {
+  navLinks.forEach((link) => link.classList.toggle('active', link.dataset.nav === key));
+}
+navLinks.forEach((link) => link.addEventListener('click', () => setActiveNav(link.dataset.nav)));
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) setActiveNav(entry.target.id);
+    });
+  }, { rootMargin: '-38% 0px -55% 0px' });
+  ['products', 'drops', 'calculator', 'trust', 'about'].forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) spy.observe(section);
+  });
+}
+
+// --- v5 pill menubar submenus (2026-12-29) ---
+// Hover/focus opens on desktop (CSS); the down-arrow toggles for touch and
+// keyboard. aria-expanded mirrors state; outside click / Escape closes.
+(function initSubmenus() {
+  const items = document.querySelectorAll('.nav-item.has-sub');
+  if (!items.length) return;
+  const closeAll = (except) => items.forEach((item) => {
+    if (item === except) return;
+    item.classList.remove('open');
+    item.querySelector('.nav-arrow')?.setAttribute('aria-expanded', 'false');
+  });
+  items.forEach((item) => {
+    const arrow = item.querySelector('.nav-arrow');
+    if (!arrow) return;
+    arrow.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = item.classList.toggle('open');
+      arrow.setAttribute('aria-expanded', String(open));
+      if (open) closeAll(item);
+    });
+    item.addEventListener('mouseenter', () => arrow.setAttribute('aria-expanded', 'true'));
+    item.addEventListener('mouseleave', () => {
+      if (!item.classList.contains('open')) arrow.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.nav-item.has-sub')) closeAll(null);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openItem = document.querySelector('.nav-item.has-sub.open');
+    closeAll(null);
+    openItem?.querySelector('.nav-arrow')?.focus();
+  });
+
+  // Submenu actions reuse the existing filters/sort/calculator — no new logic.
+  const scrollTo = (selector) => document.querySelector(selector)?.scrollIntoView({
+    behavior: reducedMotion.matches ? 'auto' : 'smooth',
+  });
+  document.querySelectorAll('.submenu a[data-action]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const { action, value } = link.dataset;
+      closeAll(null);
+      link.blur();
+      if (action === 'category' || action === 'drops-category') {
+        event.preventDefault();
+        if (category) category.value = value;
+        if (dropsOnly) dropsOnly.setAttribute('aria-pressed', action === 'drops-category' ? 'true' : 'false');
+        if (action === 'drops-category' && sortSelect) sortSelect.value = 'drop';
+        render(true);
+        scrollTo('#products');
+      } else if (action === 'drops-biggest') {
+        event.preventDefault();
+        if (dropsOnly) dropsOnly.setAttribute('aria-pressed', 'true');
+        if (sortSelect) sortSelect.value = 'drop';
+        render(true);
+        scrollTo('#products');
+      } else if (action === 'drops-all') {
+        document.querySelector('#drops-view-all')?.click();
+      } else if (action === 'calc') {
+        const field = document.querySelector(`#calc-form [name="${value}"]`);
+        if (field) setTimeout(() => field.focus({ preventScroll: true }), reducedMotion.matches ? 0 : 650);
+      }
+    });
+  });
+})();
