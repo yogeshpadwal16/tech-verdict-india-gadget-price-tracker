@@ -1974,6 +1974,49 @@ html[data-theme="dark"] .compare-table img{background:radial-gradient(200px 140p
 .stage-card{background:radial-gradient(420px 300px at 50% 0%,#fffdf6,#f0e1bc)}
 .stage-card img{mix-blend-mode:multiply}
 
+/* ===== v9 — Premium card declutter (2026-12-30) =====
+   Secondary lines (other-store prices, single-store note, latest-record
+   drop line, full detailed variant, long stock text) moved to the detail
+   dialog. Card keeps: image, category, name, short variant, price +
+   MRP/off, verdict badge, best store + short stock, verified date,
+   View details / Watch / Compare. More air, equal heights per row:
+   title and variant reserve two lines each and the price block is
+   pushed to the card foot, so price/store/date/actions align across
+   a row whatever the name length. White-bg well + menubar untouched. */
+.grid{align-items:stretch;gap:22px}
+.card{height:100%;padding:16px}
+.card-category{margin-top:20px;margin-bottom:6px}
+.card h3{min-height:2.7em;margin-bottom:8px}
+.card .meta{
+  min-height:3em;line-height:1.5;font-size:.9rem;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.price-block{padding-top:20px}
+.price-row{flex-wrap:nowrap}
+.price-row .mrp,.price-row .off{white-space:nowrap}
+.price-sub{margin-top:12px;gap:10px}
+.store-line{flex-wrap:nowrap;white-space:nowrap;font-size:.88rem}
+.store-line b{overflow:hidden;text-overflow:ellipsis}
+.fresh-pill{white-space:nowrap}
+.card-actions{margin-top:22px}
+@media(max-width:640px){
+  .grid{gap:18px}
+  .card-category{margin-top:18px}
+}
+/* v9 fit: price + MRP + off must sit on one line inside the card */
+.price{font-size:1.68rem}
+.price-row{gap:4px 8px}
+.mrp{font-size:.92rem}
+.off{font-size:.84rem}
+.card-category,.card h3,.card .meta,.card .price-block,.card .card-actions{margin-left:6px;margin-right:6px}
+.price{font-size:1.6rem}
+/* Single-column mobile needs no reserved lines — tighter, still airy */
+@media(max-width:640px){
+  .card h3{min-height:0}
+  .card .meta{min-height:0}
+  .price-block{padding-top:16px}
+}
+
 </style>
 </head>
 <body>
@@ -2569,18 +2612,39 @@ function filteredProducts() {
   return list.sort(by[sortSelect.value] || by.featured);
 }
 
+// Card declutter (v9): cards carry essentials only. Secondary lines —
+// other-store prices ("Also ₹X at Y" / "Only one trusted store tracked
+// so far"), the latest-record drop line and the full detailed variant —
+// live in the detail dialog (Store prices list, verdict reasons, Price
+// history, full Variant line), so nothing is lost, just moved.
+function shortVariant(variant) {
+  const parts = String(variant || '').split(/\s*[•,]\s*/).filter(Boolean);
+  let out = '';
+  for (const part of parts) {
+    if (/^model\b/i.test(part)) break; // model codes are detail-dialog material
+    const next = out ? `${out} · ${part}` : part;
+    if (out && next.length > 46) break;
+    out = next;
+  }
+  return out || String(variant || '');
+}
+// Short stock label for the card; the full stock text stays in details.
+function shortStock(offer) {
+  const state = stockState(offer);
+  if (state === 'out') return 'Out of stock';
+  if (state === 'check' || /not available/i.test(offer.stock)) return 'Check pincode';
+  if (/^in stock/i.test(offer.stock)) return 'In stock';
+  if (/available to order/i.test(offer.stock)) return 'Available to order';
+  return 'Listed';
+}
+
 function cardHtml(product) {
   const offer = bestOffer(product);
   const fresh = freshness(offer);
   const off = discountPct(offer);
-  const drop = recentDrop(product);
   const watched = watchlist.has(product.id);
   const compared = compareSet.has(product.id);
   const verdict = verdictFor(product);
-  const others = offer
-    ? product.offers.filter((item) => item !== offer)
-        .sort((a, b) => a.listed_price - b.listed_price)
-    : [];
   const stockCls = offer ? stockState(offer) : '';
   return `
     <article class="card">
@@ -2590,19 +2654,17 @@ function cardHtml(product) {
       </div>
       <p class="card-category">${esc(product.category)}</p>
       <h3>${esc(product.name)}</h3>
-      <div class="meta">${esc(product.variant)}</div>
+      <div class="meta" title="${esc(product.variant)}">${esc(shortVariant(product.variant))}</div>
       <div class="price-block">
         ${offer ? `
           <div class="price-row">
             <span class="price">${money(offer.listed_price)}</span>
-            ${off ? `<span class="mrp">${money(offer.mrp)}</span><span class="off">${off}% off MRP</span>` : ''}
+            ${off ? `<span class="mrp">${money(offer.mrp)}</span><span class="off">${off}% off</span>` : ''}
           </div>
           <div class="price-sub">
-            <span class="store-line"><span class="stock-dot ${stockCls}" aria-hidden="true"></span>Best at <b>${esc(offer.store)}</b> · ${esc(offer.stock)}</span>
+            <span class="store-line"><span class="stock-dot ${stockCls}" aria-hidden="true"></span>Best at <b>${esc(offer.store)}</b> · ${esc(shortStock(offer))}</span>
             <span class="fresh-pill ${fresh.cls}">${esc(fresh.label)}</span>
-            ${others.length ? `<span class="also-line">Also ${money(others[0].listed_price)} at ${esc(others[0].store)}${others.length > 1 ? ` · +${others.length - 1} more store${others.length > 2 ? 's' : ''} in details` : ''}</span>` : '<span class="also-line">Only one trusted store tracked so far</span>'}
           </div>
-          ${drop ? `<div class="drop-line">Latest record −${money(drop.amount)}: ${money(drop.prev.price)} ${esc(drop.prev.store)} (${esc(fmtDate(drop.prev.date))}) → ${money(drop.latest.price)} ${esc(drop.latest.store)} (${esc(fmtDate(drop.latest.date))})</div>` : ''}
         ` : `
           <div class="pending-price">Price verification pending</div>
           <div class="price-sub">${esc(product.status)} • No unverified price shown</div>
