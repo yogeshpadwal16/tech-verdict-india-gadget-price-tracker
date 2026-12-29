@@ -48,11 +48,11 @@ stock and verification date on every price, and one clear
 
 ## Honest counts (29 Dec 2026)
 
-- **253 verified products · 417 verified price offers · 20 trusted stores**
+- **253 verified products · 444 verified price offers · 20 trusted stores**
 - Smartphones 100 · Earbuds & Headphones 50 · Smartwatches 32 ·
   Chargers & Power Banks 32 · TVs 14 · Tablets 10 · Speakers 9 ·
   Gadgets & Accessories 6
-- **164 products have a second trusted-store price; 89 remain honestly
+- **191 products have a second trusted-store price; 62 remain honestly
   single-store** where no exact-variant second-store price could be
   page-verified (some colours/variants are single-store only; prices that
   could not be read on the store product page were dropped, not guessed)
@@ -122,10 +122,10 @@ rebuilds it.
 
 ## Roadmap
 
-- [x] 253 verified products, exact-variant images, second-store prices for 164
+- [x] 253 verified products, exact-variant images, second-store prices for 191
 - [x] Verdict engine, price history, drops, watchlist, compare, dark mode
 - [x] Daily refresh (Actions + manual verification), data + functional tests
-- [ ] Second-store coverage for the remaining 89 single-store products
+- [ ] Second-store coverage for the remaining 62 single-store products
 - [ ] Multi-date history depth (builds daily from publish)
 - [ ] Email/push price-drop alerts (needs a backend; on-device alerts live)
 - [ ] Amazon.in offers (blocked during checks so far — honestly zero today)
