@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T19:55:00+05:30",
+ "generated_at": "2026-12-30T02:51:54+05:30",
  "products": [
   {
    "id": "ambrane-charge-70",
@@ -1101,6 +1101,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Vijay Sales",
+     "seller": "Vijay Sales",
+     "url": "https://www.vijaysales.com/p/242889/samsung-wireless-powerbank-10000mah-25w-super-fast-charging-7-5w-wireless-charging-dual-usb-c-ports-recycled-material-design-grey",
+     "listed_price": 2799,
+     "mrp": 3999,
+     "stock": "In stock (page shows 'In stock', express delivery, pickup available; a generic 'Pre-Book Now' button also appears in page template)",
+     "warranty": "Brand Warranty shown; duration not shown in page text",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -1113,6 +1124,11 @@
      "date": "2026-12-29",
      "price": 3399,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 2799,
+     "store": "Vijay Sales"
     }
    ],
    "notes": [
@@ -1363,6 +1379,17 @@
      "warranty": "1 year",
      "verified_at": "2026-12-29T19:06:46+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Croma (Infiniti Retail Ltd.)",
+     "url": "https://www.croma.com/urbn-ultra-volt-20000-mah-65w-fast-charging-power-bank-2-type-c-port-12-layer-circuit-protection-grey-/p/321857",
+     "listed_price": 3499,
+     "mrp": 3999,
+     "stock": "In stock (standard delivery by 2027-01-04, store pickup shown; Croma snippet crawled 1 day before 2026-12-30, page opened 2026-12-30)",
+     "warranty": "12 months carry-in (1 Year Warranty)",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -1375,6 +1402,11 @@
      "date": "2026-12-29",
      "price": 3499,
      "store": "URBN Official Store"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 3499,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -2282,6 +2314,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Flipkart",
+     "seller": "BTPLD",
+     "url": "https://www.flipkart.com/cmf-nothing-buds-2-plus-50db-hybrid-anc-hi-res-ldac-spatial-audio-6hd-mic-61-5hrs-bluetooth/p/itme41c40e044f5a?pid=ACCHBK3PCNCY8QJR&marketplace=FLIPKART",
+     "listed_price": 3299,
+     "mrp": 3999,
+     "stock": "InStock (Flipkart page opened 2026-12-30: ₹3,299, InStock; pid ACCHBK3PCNCY8QJR is the Light Grey variant)",
+     "warranty": "1 Year Warranty",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -2294,6 +2337,11 @@
      "date": "2026-12-29",
      "price": 3299,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 3299,
+     "store": "Flipkart"
     }
    ],
    "notes": [
@@ -3245,6 +3293,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Vijay Sales",
+     "seller": "Vijay Sales",
+     "url": "https://www.vijaysales.com/p/P254429/254430/oneplus-nord-buds-4-pro-tws-earbuds-55db-anc-hi-res-lhdc-5-0-54h-battery-bt-6-0-low-latency-radiant-gray",
+     "listed_price": 4599,
+     "mrp": 4999,
+     "stock": "In stock (page opened 2026-12-30 shows 'In stock', pickup available; generic 'Pre-Book Now' button also in template — confirm at checkout)",
+     "warranty": "Brand Warranty shown; duration not shown in page text",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -3257,6 +3316,11 @@
      "date": "2026-12-29",
      "price": 4699,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 4599,
+     "store": "Vijay Sales"
     }
    ],
    "notes": [
@@ -3349,6 +3413,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Vijay Sales",
+     "seller": "Vijay Sales",
+     "url": "https://www.vijaysales.com/p/P255580/255580/realme-buds-air-8-tws-earbuds-55db-anc-dual-dynamic-drivers-58h-playtime-bt-5-4-ip55-master-grey",
+     "listed_price": 3899,
+     "mrp": 5299,
+     "stock": "In stock (page opened 2026-12-30 shows 'In stock', pickup available; generic 'Pre-Book Now' button also in template)",
+     "warranty": "Brand Warranty shown; duration not shown in page text",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -3361,6 +3436,11 @@
      "date": "2026-12-29",
      "price": 3999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 3899,
+     "store": "Vijay Sales"
     }
    ],
    "notes": [
@@ -3557,6 +3637,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Croma (Infiniti Retail Ltd.)",
+     "url": "https://www.croma.com/samsung-galaxy-buds3-fe-sm-r420nzkainu-tws-earbuds-with-active-noise-cancellation-ip54-water-dust-resistant-ambient-sound-black-/p/319041",
+     "listed_price": 12999,
+     "mrp": 14999,
+     "stock": "In stock (Croma category crawl 1 day before 2026-12-30 lists Black ₹12,999; product snippet: Standard Delivery Available)",
+     "warranty": "6 Months carry-in as shown by Croma — FLAG: Reliance lists 1 Year for same model; warranty conflict to resolve before publishing",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -3569,6 +3660,11 @@
      "date": "2026-12-29",
      "price": 12999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 12999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -4750,6 +4846,17 @@
      "warranty": "1 year",
      "verified_at": "2026-12-27T13:05:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd. (Croma)",
+     "url": "https://www.croma.com/amazon-fire-tv-stick-4k-ultra-hd-streaming-device-with-alexa-voice-search-dolby-atmos-wi-fi-6-black-/p/313719",
+     "listed_price": 5999,
+     "mrp": 6999,
+     "stock": "In stock (standard home delivery by 31 December 2026 shown on Croma listing)",
+     "warranty": "12 Months carry-in",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -4757,6 +4864,11 @@
      "date": "2026-12-27",
      "price": 6499,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 5999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -4903,6 +5015,17 @@
      "warranty": "2 years (24 months carry-in, as listed by Croma for AC0951/63)",
      "verified_at": "2026-12-29T19:06:29+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd. (Croma)",
+     "url": "https://www.croma.com/philips-pureprotect-mini-900-series-smart-air-purifier-with-voice-commands-3-stage-hepa-filtration-charcoal-grey-/p/326255",
+     "listed_price": 12990,
+     "mrp": 14995,
+     "stock": "In stock (standard delivery by 31 December 2026 shown on Croma listing)",
+     "warranty": "24 Months carry-in",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -4915,6 +5038,11 @@
      "date": "2026-12-29",
      "price": 12998,
      "store": "Vijay Sales"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 12990,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -11408,6 +11536,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Vijay Sales",
+     "seller": "Vijay Sales",
+     "url": "https://www.vijaysales.com/p/P245263/245265/apple-watch-series-11-gps-42mm-space-grey-aluminium-case-with-black-sport-band-m-l-strap-size-bands-fits-150a-200mm-wrists",
+     "listed_price": 43590,
+     "mrp": 46900,
+     "stock": "In stock",
+     "warranty": "1 Year brand warranty",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -11420,6 +11559,11 @@
      "date": "2026-12-29",
      "price": 39999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 43590,
+     "store": "Vijay Sales"
     }
    ],
    "notes": [
@@ -12145,6 +12289,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd.",
+     "url": "https://www.croma.com/noise-colorfit-elevate-smartwatch-with-bluetooth-calling-46-99mm-tft-lcd-display-ip68-water-dust-resistance-jet-black-strap-/p/325105",
+     "listed_price": 1499,
+     "mrp": 6999,
+     "stock": "Check pincode availability",
+     "warranty": "Brand warranty — confirm duration on store page",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -12157,6 +12312,11 @@
      "date": "2026-12-29",
      "price": 999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 1499,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -12189,6 +12349,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Noise Official Store",
+     "seller": "Nexxbase Marketing Pvt. Ltd.",
+     "url": "https://www.gonoise.com/products/noise-colorfit-icon-arc-smartwatch?variant=41919087312983",
+     "listed_price": 1299,
+     "mrp": 5999,
+     "stock": "In stock",
+     "warranty": "1 Year",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -12201,6 +12372,11 @@
      "date": "2026-12-29",
      "price": 1299,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 1299,
+     "store": "Noise Official Store"
     }
    ],
    "notes": [
@@ -12723,6 +12899,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Titan Official Store",
+     "seller": "Titan Company Limited",
+     "url": "https://www.titan.co.in/product/titan-celestor-with-3.6-cm-amoled-display-466*466-resolution-piezoelectric-functioning-crown-gps-altimeter-barometer-90206ap01.html?lang=en_IN&plp=true&searchTerm=Celestor%20strap",
+     "listed_price": 9995,
+     "mrp": 9995,
+     "stock": "In stock",
+     "warranty": "1 Year",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -12735,6 +12922,11 @@
      "date": "2026-12-29",
      "price": 9995,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 9995,
+     "store": "Titan Official Store"
     }
    ],
    "notes": [
@@ -12767,6 +12959,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "boAt Official Store",
+     "seller": "Imagine Marketing Ltd. (boAt)",
+     "url": "https://www.boat-lifestyle.com/products/lunar-discovery-neo-bluetooth-calling-smartwatch?variant=42309230002274",
+     "listed_price": 1299,
+     "mrp": 6999,
+     "stock": "In stock",
+     "warranty": "12 months + 3 months extended (website/app purchase)",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -12779,6 +12982,11 @@
      "date": "2026-12-29",
      "price": 1499,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 1299,
+     "store": "boAt Official Store"
     }
    ],
    "notes": [
@@ -12876,6 +13084,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "boAt Official Store",
+     "seller": "Imagine Marketing Ltd. (boAt)",
+     "url": "https://www.boat-lifestyle.com/products/wave-call-3-bluetooth-calling-smartwatch?variant=42170719567970",
+     "listed_price": 1399,
+     "mrp": 8999,
+     "stock": "In stock",
+     "warranty": "12 months + 3 months extended (website/app purchase)",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -12888,6 +13107,11 @@
      "date": "2026-12-29",
      "price": 1499,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 1399,
+     "store": "boAt Official Store"
     }
    ],
    "notes": [
@@ -13045,6 +13269,17 @@
      "warranty": "1 Year",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd.",
+     "url": "https://www.croma.com/jbl-charge-6-45w-portable-bluetooth-speaker-ip68-water-resistant-ai-sound-boost-stereo-channel-black-/p/319916",
+     "listed_price": 22999,
+     "mrp": 26999,
+     "stock": "Check pincode availability",
+     "warranty": "1 Year",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -13057,6 +13292,11 @@
      "date": "2026-12-29",
      "price": 19999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 22999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -13089,6 +13329,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd.",
+     "url": "https://www.croma.com/jbl-flip-7-35w-rms-portable-bluetooth-speaker-ip68-waterproof-ai-sound-boost-2-0-channel-black-/p/317786",
+     "listed_price": 12999,
+     "mrp": 18999,
+     "stock": "Check pincode availability",
+     "warranty": "Brand warranty — confirm duration on store page",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -13101,6 +13352,11 @@
      "date": "2026-12-29",
      "price": 11999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 12999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -13357,6 +13613,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd.",
+     "url": "https://www.croma.com/boat-stone-208-5w-portable-bluetooth-speaker-8-hours-music-playtime-raging-black-/p/318484",
+     "listed_price": 1099,
+     "mrp": 5490,
+     "stock": "Check pincode availability",
+     "warranty": "Brand warranty — confirm duration on store page",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -13369,6 +13636,11 @@
      "date": "2026-12-29",
      "price": 1099,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 1099,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -13401,6 +13673,17 @@
      "warranty": "Brand warranty — confirm duration on store page",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
+    },
+    {
+     "store": "boAt Official Store",
+     "seller": "Imagine Marketing Ltd. (boAt)",
+     "url": "https://www.boat-lifestyle.com/products/stone-352?variant=39736365645922",
+     "listed_price": 1499,
+     "mrp": 3490,
+     "stock": "In stock",
+     "warranty": "12 months + 3 months extended (website/app purchase)",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -13413,6 +13696,11 @@
      "date": "2026-12-29",
      "price": 1699,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 1499,
+     "store": "boAt Official Store"
     }
    ],
    "notes": [
@@ -13910,6 +14198,17 @@
      "warranty": "1 Year brand warranty",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
+    },
+    {
+     "store": "Amazon.in",
+     "seller": "DAWNTECH ELECTRONICS PRIVATE LIMITED",
+     "url": "https://www.amazon.in/dp/B0F7X5FC43",
+     "listed_price": 66990,
+     "mrp": 99900,
+     "stock": "In stock",
+     "warranty": "1 Year",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -13922,6 +14221,11 @@
      "date": "2026-12-29",
      "price": 66990,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 66990,
+     "store": "Amazon.in"
     }
    ],
    "notes": [
@@ -13954,6 +14258,17 @@
      "warranty": "1 Year brand warranty",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
+    },
+    {
+     "store": "Amazon.in",
+     "seller": "DAWNTECH ELECTRONICS PRIVATE LIMITED",
+     "url": "https://www.amazon.in/dp/B0F7X29WXX",
+     "listed_price": 50990,
+     "mrp": 59900,
+     "stock": "In stock",
+     "warranty": "1 Year",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -13966,6 +14281,11 @@
      "date": "2026-12-29",
      "price": 50990,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 50990,
+     "store": "Amazon.in"
     }
    ],
    "notes": [
@@ -14118,6 +14438,17 @@
      "warranty": "1 Year brand warranty",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
+    },
+    {
+     "store": "Croma",
+     "seller": "Infiniti Retail Ltd.",
+     "url": "https://www.croma.com/xiaomi-x-series-140-cm-55-inch-4k-ultra-hd-led-smart-google-tv-with-dolby-vision-2025-model-/p/315465",
+     "listed_price": 37999,
+     "mrp": 48999,
+     "stock": "Check pincode availability",
+     "warranty": "1 Year",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -14130,6 +14461,11 @@
      "date": "2026-12-29",
      "price": 37999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 37999,
+     "store": "Croma"
     }
    ],
    "notes": [
@@ -14522,6 +14858,17 @@
      "warranty": "1 Year brand warranty",
      "verified_at": "2026-12-29T19:55:00+05:30",
      "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
+    },
+    {
+     "store": "Xiaomi Official Store",
+     "seller": "Xiaomi Technology India Private Limited",
+     "url": "https://www.mi.com/in/product/redmi-pad-2-pro-5g/buy/?gid=4224100928",
+     "listed_price": 30999,
+     "mrp": 33999,
+     "stock": "In stock",
+     "warranty": "Brand warranty — confirm duration on store page",
+     "verified_at": "2026-12-30T02:51:54+05:30",
+     "offer_notes": "Second-store comparison added 30 Dec 2026. Exact variant/colour and seller checked on the store listing; listed price excludes bank, coupon, exchange and multi-buy discounts."
     }
    ],
    "history": [
@@ -14534,6 +14881,11 @@
      "date": "2026-12-29",
      "price": 29999,
      "store": "Reliance Digital"
+    },
+    {
+     "date": "2026-12-30",
+     "price": 30999,
+     "store": "Xiaomi Official Store"
     }
    ],
    "notes": [
