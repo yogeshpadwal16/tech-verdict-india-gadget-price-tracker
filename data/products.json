@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:12:23+05:30",
+  "generated_at": "2026-12-29T19:30:26+05:30",
   "products": [
     {
       "id": "ambrane-charge-70",
@@ -18,7 +18,7 @@
           "mrp": 4999,
           "stock": "In stock",
           "warranty": "6 months + 30 days extended on website purchase (registration)",
-          "verified_at": "2026-12-29T19:05:58+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -62,7 +62,7 @@
           "mrp": 2499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:54:43+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -73,7 +73,7 @@
           "mrp": 2699,
           "stock": "Out of stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-29T19:02:15+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Blue selected on page 20000mAh 22.5W, live page verified, out of stock. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -127,7 +127,7 @@
           "mrp": 2190,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:54:49+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -138,7 +138,7 @@
           "mrp": 2190,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -152,6 +152,11 @@
           "date": "2026-12-27",
           "price": 1790,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1799,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -187,7 +192,7 @@
           "mrp": 5800,
           "stock": "In stock",
           "warranty": "1 year (Apple India limited warranty)",
-          "verified_at": "2026-12-29T19:06:01+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -231,7 +236,7 @@
           "mrp": 4500,
           "stock": "In stock",
           "warranty": "1 year (Apple India limited warranty)",
-          "verified_at": "2026-12-29T19:06:07+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -242,7 +247,7 @@
           "mrp": 4500,
           "stock": "In stock",
           "warranty": "Not stated on Reliance Digital page (listed as 0 Months); Apple 1-year limited warranty via Apple India",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. White 1 m MagSafe charger, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -256,6 +261,11 @@
           "date": "2026-12-27",
           "price": 3590,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -291,7 +301,7 @@
           "mrp": 1900,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -302,7 +312,7 @@
           "mrp": 1900,
           "stock": "In stock",
           "warranty": "1 year (Apple India limited warranty)",
-          "verified_at": "2026-12-29T19:06:14+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. White 60W 1 m USB-C cable MW493ZM/A, live page verified. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -316,6 +326,11 @@
           "date": "2026-12-27",
           "price": 1790,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1749,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -352,7 +367,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:04+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -417,7 +432,7 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -428,7 +443,7 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:08+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -442,6 +457,11 @@
           "date": "2026-12-27",
           "price": 3449,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3499,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -477,7 +497,7 @@
           "mrp": 1499,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -488,7 +508,7 @@
           "mrp": 1499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:41+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -502,6 +522,11 @@
           "date": "2026-12-27",
           "price": 1299,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 899,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -537,7 +562,7 @@
           "mrp": 2500,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:16+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -597,7 +622,7 @@
           "mrp": 4999,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-29T19:06:36+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -641,7 +666,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -652,7 +677,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-29T19:04:07+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Black 22.5W built-in cables verified, live page verified. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -671,6 +696,11 @@
           "date": "2026-12-29",
           "price": 1699,
           "store": "Portronics Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1809,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -701,7 +731,7 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-29T19:06:40+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -745,7 +775,7 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -775,6 +805,11 @@
           "date": "2026-12-29",
           "price": 2499,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -805,7 +840,7 @@
           "mrp": 1699,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -816,7 +851,7 @@
           "mrp": 1699,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:00:56+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -830,6 +865,11 @@
           "date": "2026-12-27",
           "price": 999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 749,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -865,13 +905,18 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 2299,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 2299,
           "store": "Reliance Digital"
         }
@@ -905,13 +950,18 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 3499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 3499,
           "store": "Reliance Digital"
         }
@@ -944,13 +994,18 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 2799,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 2799,
           "store": "Reliance Digital"
         }
@@ -983,13 +1038,18 @@
           "mrp": 5199,
           "stock": "In stock",
           "warranty": "6 months carry-in (as listed by Croma for EP-P5400BBEGIN)",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4999,
           "store": "Reliance Digital"
         }
@@ -1023,13 +1083,18 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 3399,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 3399,
           "store": "Reliance Digital"
         }
@@ -1062,7 +1127,7 @@
           "mrp": 4990,
           "stock": "In stock",
           "warranty": "6 months, extendable to 12 months on registration",
-          "verified_at": "2026-12-29T18:55:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -1106,7 +1171,7 @@
           "mrp": 2499,
           "stock": "Out of stock",
           "warranty": "6 months, extendable to 12 months on registration",
-          "verified_at": "2026-12-29T18:55:26+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1117,7 +1182,7 @@
           "mrp": 2499,
           "stock": "In stock",
           "warranty": "6 Months",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -1131,6 +1196,11 @@
           "date": "2026-12-27",
           "price": 2099,
           "store": "Stuffcool Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -1166,7 +1236,7 @@
           "mrp": 4299,
           "stock": "In stock",
           "warranty": "6 months, extendable to 12 months on registration",
-          "verified_at": "2026-12-29T19:06:43+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -1210,7 +1280,7 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1240,6 +1310,11 @@
           "date": "2026-12-29",
           "price": 1299,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1299,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -1270,7 +1345,7 @@
           "mrp": 4999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-29T19:06:46+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -1314,7 +1389,7 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "6 months",
-          "verified_at": "2026-12-27T10:25:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1344,6 +1419,11 @@
           "date": "2026-12-29",
           "price": 1999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -1374,7 +1454,7 @@
           "mrp": 2499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:29+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1434,7 +1514,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:10+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1494,7 +1574,7 @@
           "mrp": 2499,
           "stock": "In stock",
           "warranty": "12 months + 3 months extended on official store purchase",
-          "verified_at": "2026-12-29T18:54:55+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1559,7 +1639,7 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "12 months + 3 months extended on official store purchase",
-          "verified_at": "2026-12-29T19:06:21+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -1692,7 +1772,7 @@
           "mrp": 17900,
           "stock": "In stock",
           "warranty": "1 year (Apple India limited warranty)",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. AirPods 4 with ANC, USB-C wireless charging case, White. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -1736,7 +1816,7 @@
           "mrp": 14900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1747,7 +1827,7 @@
           "mrp": 14900,
           "stock": "Available to order",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:39+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -1766,6 +1846,11 @@
           "date": "2026-12-29",
           "price": 14900,
           "store": "Apple Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 13900,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -1796,7 +1881,7 @@
           "mrp": 67900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1807,7 +1892,7 @@
           "mrp": 74900,
           "stock": "Available to order",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:42+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -1826,6 +1911,11 @@
           "date": "2026-12-29",
           "price": 74900,
           "store": "Apple Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 67900,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -1856,13 +1946,18 @@
           "mrp": 22900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:04:02+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Exact USB-C MagSafe case variant, White. Page JSON-LD price 22900 INR, InStock, crawled 2026-12-27. MRP/warranty/seller legal name not shown in fetched page text; bank/coupon offers excluded. MRP not shown on store page; no discount claimed."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 22900,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 22900,
           "store": "Reliance Digital"
         }
@@ -1894,7 +1989,7 @@
           "mrp": 25900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1905,7 +2000,7 @@
           "mrp": 27900,
           "stock": "Available to order",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:47+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -1959,7 +2054,7 @@
           "mrp": 32900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:53:40+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -1970,7 +2065,7 @@
           "mrp": 32900,
           "stock": "In stock",
           "warranty": "1-year exclusive warranty",
-          "verified_at": "2026-12-29T18:56:41+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2024,7 +2119,7 @@
           "mrp": 49900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:53:47+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2035,7 +2130,7 @@
           "mrp": 49900,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2047,6 +2142,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 37900,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 37900,
           "store": "Reliance Digital"
         },
@@ -2084,7 +2184,7 @@
           "mrp": 4299,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2114,6 +2214,11 @@
           "date": "2026-12-29",
           "price": 4299,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 4299,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -2144,13 +2249,18 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 3299,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 3299,
           "store": "Reliance Digital"
         }
@@ -2183,7 +2293,7 @@
           "mrp": 17999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2208,6 +2318,11 @@
           "date": "2026-12-27",
           "price": 17999,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 17999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -2238,7 +2353,7 @@
           "mrp": 4999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2249,13 +2364,18 @@
           "mrp": 4999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Black. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 2999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 2999,
           "store": "Reliance Digital"
         },
@@ -2293,7 +2413,7 @@
           "mrp": 7999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2304,7 +2424,7 @@
           "mrp": 10999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:20+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2318,6 +2438,11 @@
           "date": "2026-12-27",
           "price": 6999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 7999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -2353,7 +2478,7 @@
           "mrp": 11999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:53:53+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2413,7 +2538,7 @@
           "mrp": 9999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2424,13 +2549,18 @@
           "mrp": 9999,
           "stock": "Out of stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Turquoise (Turquoise Blue colourway), out of stock at check. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4499,
           "store": "Reliance Digital"
         },
@@ -2468,7 +2598,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2479,7 +2609,7 @@
           "mrp": 3999,
           "stock": "Out of stock",
           "warranty": "1 year manufacturing warranty",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Marine Grey, out of stock at check. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2493,6 +2623,11 @@
           "date": "2026-12-29",
           "price": 1999,
           "store": "Noise Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 2499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -2523,7 +2658,7 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2534,7 +2669,7 @@
           "mrp": 3499,
           "stock": "Out of stock",
           "warranty": "1 year manufacturing warranty",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Jet Black, out of stock at check. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2548,6 +2683,11 @@
           "date": "2026-12-29",
           "price": 999,
           "store": "Noise Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -2578,7 +2718,7 @@
           "mrp": 1799,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2589,7 +2729,7 @@
           "mrp": 1799,
           "stock": "In stock",
           "warranty": "1-year manufacturer warranty",
-          "verified_at": "2026-12-29T18:57:26+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2608,6 +2748,11 @@
           "date": "2026-12-29",
           "price": 1599,
           "store": "Noise Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1599,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -2638,7 +2783,7 @@
           "mrp": 9999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:53:59+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2649,7 +2794,7 @@
           "mrp": 9999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2661,6 +2806,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 8999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 8999,
           "store": "Reliance Digital"
         },
@@ -2709,7 +2859,7 @@
           "mrp": 9999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2721,6 +2871,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 7999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 7999,
           "store": "Reliance Digital"
         }
@@ -2753,13 +2908,18 @@
           "mrp": 6499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:04:02+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Splendid Blue E509A. Page shows Rs 5,099, MRP Rs 6,499, JSON-LD InStock, crawled 2026-12-27. Warranty not shown in fetched text."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 5099,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 5099,
           "store": "Reliance Digital"
         }
@@ -2802,7 +2962,7 @@
           "mrp": 13999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -2814,6 +2974,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 12999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 12999,
           "store": "Reliance Digital"
         }
@@ -2846,7 +3011,7 @@
           "mrp": 3699,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:54:06+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2911,7 +3076,7 @@
           "mrp": 1999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2922,13 +3087,18 @@
           "mrp": 1999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Aura Blue. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1999,
           "store": "Reliance Digital"
         },
@@ -2966,7 +3136,7 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -2991,6 +3161,11 @@
           "date": "2026-12-27",
           "price": 3499,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3021,13 +3196,18 @@
           "mrp": 4999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4699,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4699,
           "store": "Reliance Digital"
         }
@@ -3060,7 +3240,7 @@
           "mrp": 5499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3085,6 +3265,11 @@
           "date": "2026-12-27",
           "price": 5499,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3115,13 +3300,18 @@
           "mrp": 5299,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 3999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 3999,
           "store": "Reliance Digital"
         }
@@ -3154,7 +3344,7 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3184,6 +3374,11 @@
           "date": "2026-12-29",
           "price": 6999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 6999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3214,13 +3409,18 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 2399,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 2399,
           "store": "Reliance Digital"
         }
@@ -3253,7 +3453,7 @@
           "mrp": 9999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -3297,13 +3497,18 @@
           "mrp": 14999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 12999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 12999,
           "store": "Reliance Digital"
         }
@@ -3337,6 +3542,11 @@
           "date": "2026-12-29",
           "price": 16899,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 17999,
+          "store": "Reliance Digital"
         }
       ],
       "id": "samsung-galaxy-buds3-pro",
@@ -3354,7 +3564,7 @@
           "mrp": 17999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3396,7 +3606,7 @@
           "mrp": 22999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3426,6 +3636,11 @@
           "date": "2026-12-29",
           "price": 22999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 19499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3456,7 +3671,7 @@
           "mrp": 10990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3486,6 +3701,11 @@
           "date": "2026-12-29",
           "price": 10990,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 10990,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3516,7 +3736,7 @@
           "mrp": 29990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3527,7 +3747,7 @@
           "mrp": 34990,
           "stock": "Out of stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:05:22+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Denim, live page verified, currently unavailable. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -3541,6 +3761,11 @@
           "date": "2026-12-27",
           "price": 34990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 29990,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -3576,7 +3801,7 @@
           "mrp": 18990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3601,6 +3826,11 @@
           "date": "2026-12-27",
           "price": 14990,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 14990,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3642,7 +3872,7 @@
           "mrp": 24990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -3692,6 +3922,11 @@
           "date": "2026-12-29",
           "price": 14990,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 24990,
+          "store": "Reliance Digital"
         }
       ],
       "id": "sony-wf-1000xm5",
@@ -3709,7 +3944,7 @@
           "mrp": 24990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3751,13 +3986,18 @@
           "mrp": 8990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4490,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4490,
           "store": "Reliance Digital"
         }
@@ -3790,7 +4030,7 @@
           "mrp": 8990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3815,6 +4055,11 @@
           "date": "2026-12-27",
           "price": 7490,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 7490,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3845,7 +4090,7 @@
           "mrp": 34990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:04:02+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Black variant. Page JSON-LD price 25990 INR, InStock, crawled 2026-12-27. MRP/warranty not shown in fetched page text. MRP not shown on store page; no discount claimed."
         },
         {
@@ -3856,7 +4101,7 @@
           "mrp": 34990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:07:28+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison, Black WH1000XM5/BMIN, price/stock seen on Vijay Sales page 27 Dec 2026. Listed price excludes bank, coupon and exchange discounts."
         }
       ],
@@ -3870,6 +4115,11 @@
           "date": "2026-12-27",
           "price": 22990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 25990,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -3904,7 +4154,7 @@
           "mrp": 39990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3915,7 +4165,7 @@
           "mrp": 49990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:29+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -3929,6 +4179,11 @@
           "date": "2026-12-27",
           "price": 36990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 36990,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -3964,7 +4219,7 @@
           "mrp": 14990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -3975,13 +4230,18 @@
           "mrp": 14990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Black. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 8490,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 8490,
           "store": "Reliance Digital"
         },
@@ -4019,7 +4279,7 @@
           "mrp": 4990,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4030,13 +4290,18 @@
           "mrp": 4990,
           "stock": "In stock",
           "warranty": "12 months + 3 months extended on official store purchase",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Classic Black variant selected on page; coupon-code price excluded. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1499,
           "store": "Reliance Digital"
         },
@@ -4074,7 +4339,7 @@
           "mrp": 1599,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4085,7 +4350,7 @@
           "mrp": 5990,
           "stock": "Out of stock",
           "warranty": "12 months + 3 months additional",
-          "verified_at": "2026-12-29T19:02:31+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Green selected on page, live page verified, restocking soon. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -4099,6 +4364,11 @@
           "date": "2026-12-27",
           "price": 1499,
           "store": "boAt Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1599,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -4134,13 +4404,18 @@
           "mrp": 5990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 999,
           "store": "Reliance Digital"
         }
@@ -4173,7 +4448,7 @@
           "mrp": 6490,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4184,13 +4459,18 @@
           "mrp": 6490,
           "stock": "In stock",
           "warranty": "12 months + 3 months extended on official store purchase",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Interstellar White variant selected on page. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 2099,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 2099,
           "store": "Reliance Digital"
         },
@@ -4228,7 +4508,7 @@
           "mrp": 5899,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4253,6 +4533,11 @@
           "date": "2026-12-27",
           "price": 5549,
           "store": "boAt Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5899,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4283,7 +4568,7 @@
           "mrp": 8999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4301,6 +4586,11 @@
       "history": [
         {
           "date": "2026-12-27",
+          "price": 2199,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 2199,
           "store": "Reliance Digital"
         },
@@ -4338,7 +4628,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4349,7 +4639,7 @@
           "mrp": 4499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:56:24+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -4363,6 +4653,11 @@
           "date": "2026-12-27",
           "price": 3499,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -4398,13 +4693,18 @@
           "mrp": 5499,
           "stock": "In stock",
           "warranty": "1 year limited warranty (Amazon India)",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 5499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 5499,
           "store": "Reliance Digital"
         }
@@ -4438,13 +4738,18 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 6499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 6499,
           "store": "Reliance Digital"
         }
@@ -4477,13 +4782,18 @@
           "mrp": 44999,
           "stock": "In stock",
           "warranty": "1 Year (page: In The Box & Warranty - Warranty 1 Year)",
-          "verified_at": "2026-12-27T13:04:02+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Standard Combo, Black. Seller named Reliance Retail Ltd.; importer/marketed by Thakral Innovations Pvt Ltd per page. Price Rs 24,990 within Yogesh Rs 25,000 budget; MRP Rs 44,999. GST invoice not explicitly stated on fetched page - confirm GST invoice at checkout/store before purchase; authorised-seller status not explicitly worded on page."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 24990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 24990,
           "store": "Reliance Digital"
         }
@@ -4515,13 +4825,18 @@
           "mrp": 5995,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4595,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4595,
           "store": "Reliance Digital"
         }
@@ -4554,7 +4869,7 @@
           "mrp": 14995,
           "stock": "In stock",
           "warranty": "2 years (24 months carry-in, as listed by Croma for AC0951/63)",
-          "verified_at": "2026-12-29T19:06:29+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -4598,13 +4913,18 @@
           "mrp": 6390,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4390,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4390,
           "store": "Reliance Digital"
         }
@@ -4638,7 +4958,7 @@
           "mrp": 54900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -4716,7 +5036,7 @@
           "mrp": 89900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:51+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -4747,7 +5067,7 @@
           "mrp": 79900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4812,7 +5132,7 @@
           "mrp": 99900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4823,7 +5143,7 @@
           "mrp": 99900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:57+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -4840,6 +5160,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 99900,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 99900,
           "store": "Reliance Digital"
         },
@@ -4877,7 +5202,7 @@
           "mrp": 149900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4905,6 +5230,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 136990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 136990,
           "store": "Reliance Digital"
         }
@@ -4937,7 +5267,7 @@
           "mrp": 164900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -4948,7 +5278,7 @@
           "mrp": 164900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:56:05+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5002,7 +5332,7 @@
           "mrp": 119900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5013,7 +5343,7 @@
           "mrp": 149900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:02:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Space Black 256GB selected, live page verified; Apple official MRP price. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5067,7 +5397,7 @@
           "mrp": 109999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5097,6 +5427,11 @@
           "date": "2026-12-29",
           "price": 109999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 109999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -5127,7 +5462,7 @@
           "mrp": 124999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5192,7 +5527,7 @@
           "mrp": 89999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5203,7 +5538,7 @@
           "mrp": 89999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:56:44+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5220,6 +5555,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 82999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 82999,
           "store": "Reliance Digital"
         },
@@ -5261,6 +5601,11 @@
         },
         {
           "date": "2026-12-29",
+          "price": 112999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 119999,
           "store": "Vijay Sales"
         }
@@ -5280,7 +5625,7 @@
           "mrp": 119999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:28:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Charging cable in box; adapter not listed. No bank/coupon/exchange discount included."
         },
         {
@@ -5291,7 +5636,7 @@
           "mrp": 119999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:56:52+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5322,7 +5667,7 @@
           "mrp": 134999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5333,7 +5678,7 @@
           "mrp": 134999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:01+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5350,6 +5695,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 134999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 134999,
           "store": "Reliance Digital"
         },
@@ -5496,6 +5846,11 @@
         {
           "date": "2026-12-29",
           "price": 44999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 44999,
           "store": "Vijay Sales"
         }
       ],
@@ -5514,7 +5869,7 @@
           "mrp": 59999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Case and data cable listed in box; charger not listed. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5525,7 +5880,7 @@
           "mrp": 59999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:47+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5556,7 +5911,7 @@
           "mrp": 69999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5567,7 +5922,7 @@
           "mrp": 69999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:55+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5584,6 +5939,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 54999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 54999,
           "store": "Reliance Digital"
         },
@@ -5621,7 +5981,7 @@
           "mrp": 54999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5632,7 +5992,7 @@
           "mrp": 54999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:58:02+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5649,6 +6009,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 39999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 39999,
           "store": "Reliance Digital"
         },
@@ -5741,7 +6106,7 @@
           "mrp": 36999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5752,7 +6117,7 @@
           "mrp": 52999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:58:34+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5766,6 +6131,11 @@
           "date": "2026-12-27",
           "price": 36999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 36999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -5801,7 +6171,7 @@
           "mrp": 52999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5812,7 +6182,7 @@
           "mrp": 52999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:58:43+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5866,7 +6236,7 @@
           "mrp": 27999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5877,7 +6247,7 @@
           "mrp": 29999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:58:50+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5891,6 +6261,11 @@
           "date": "2026-12-27",
           "price": 27999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 27999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -5926,7 +6301,7 @@
           "mrp": 23999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -5937,7 +6312,7 @@
           "mrp": 38999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:58:57+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -5951,6 +6326,11 @@
           "date": "2026-12-27",
           "price": 23999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 23999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -5986,7 +6366,7 @@
           "mrp": 36999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6016,6 +6396,11 @@
           "date": "2026-12-29",
           "price": 31399,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 36999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -6046,7 +6431,7 @@
           "mrp": 49999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6057,7 +6442,7 @@
           "mrp": 55999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:59:05+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6074,6 +6459,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 39999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 39999,
           "store": "Reliance Digital"
         },
@@ -6122,7 +6512,7 @@
           "mrp": 67999,
           "stock": "In stock",
           "warranty": "1 year brand warranty",
-          "verified_at": "2026-12-29T19:03:32+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. 8GB/128GB, SKU confirms Deep Titanium variant, live page verified. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6182,7 +6572,7 @@
           "mrp": 79999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:59:12+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6236,7 +6626,7 @@
           "mrp": 179999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6247,7 +6637,7 @@
           "mrp": 139999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:59:24+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6264,6 +6654,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 139999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 139999,
           "store": "Reliance Digital"
         },
@@ -6301,7 +6696,7 @@
           "mrp": 84999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -6345,7 +6740,7 @@
           "mrp": 94999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6370,6 +6765,11 @@
           "date": "2026-12-27",
           "price": 94999,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 94999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -6400,7 +6800,7 @@
           "mrp": 44999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -6444,7 +6844,7 @@
           "mrp": 29999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6474,6 +6874,11 @@
           "date": "2026-12-29",
           "price": 28999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 29999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -6504,7 +6909,7 @@
           "mrp": 37999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6569,7 +6974,7 @@
           "mrp": 24999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6580,7 +6985,7 @@
           "mrp": 40999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:59:33+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6594,6 +6999,11 @@
           "date": "2026-12-27",
           "price": 24999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 24999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -6629,7 +7039,7 @@
           "mrp": 79999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6640,7 +7050,7 @@
           "mrp": 99999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:59:42+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6654,6 +7064,11 @@
           "date": "2026-12-27",
           "price": 79999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 79999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -6689,7 +7104,7 @@
           "mrp": 57999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6700,7 +7115,7 @@
           "mrp": 79999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:59:51+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6714,6 +7129,11 @@
           "date": "2026-12-27",
           "price": 57999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 57998,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -6805,6 +7225,11 @@
           "date": "2026-12-28",
           "price": 69999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 69999,
+          "store": "Reliance Digital"
         }
       ],
       "id": "oneplus-13",
@@ -6822,7 +7247,7 @@
           "mrp": 72999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "SUPERVOOC adapter listed in box. No bank/coupon/exchange discount included."
         }
       ],
@@ -6853,7 +7278,7 @@
           "mrp": 44999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -6897,7 +7322,7 @@
           "mrp": 61999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6932,6 +7357,11 @@
           "date": "2026-12-29",
           "price": 69999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 59999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -6962,7 +7392,7 @@
           "mrp": 24999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -6973,7 +7403,7 @@
           "mrp": 30999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:58:09+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -6987,6 +7417,11 @@
           "date": "2026-12-27",
           "price": 23999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 23997,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -7022,7 +7457,7 @@
           "mrp": 28999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7033,7 +7468,7 @@
           "mrp": 28999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:58:16+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -7087,7 +7522,7 @@
           "mrp": 52999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7098,7 +7533,7 @@
           "mrp": 52999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:58:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -7115,6 +7550,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 48999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 48999,
           "store": "Reliance Digital"
         },
@@ -7152,7 +7592,7 @@
           "mrp": 42999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7163,7 +7603,7 @@
           "mrp": 43999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T18:58:26+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -7177,6 +7617,11 @@
           "date": "2026-12-27",
           "price": 41999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 41997,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -7223,7 +7668,7 @@
           "mrp": 33999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -7242,6 +7687,11 @@
           "date": "2026-12-28",
           "price": 32999,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 32999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -7272,7 +7722,7 @@
           "mrp": 10999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -7316,7 +7766,7 @@
           "mrp": 24999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7351,6 +7801,11 @@
           "date": "2026-12-29",
           "price": 19499,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 19499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -7381,7 +7836,7 @@
           "mrp": 21999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7446,7 +7901,7 @@
           "mrp": 17999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7511,7 +7966,7 @@
           "mrp": 22999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7546,6 +8001,11 @@
           "date": "2026-12-29",
           "price": 22999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 22999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -7576,7 +8036,7 @@
           "mrp": 35998,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7636,7 +8096,7 @@
           "mrp": 30999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7661,6 +8121,11 @@
           "date": "2026-12-27",
           "price": 31999,
           "store": "Realme Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 30999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -7691,7 +8156,7 @@
           "mrp": 26999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7716,6 +8181,11 @@
           "date": "2026-12-27",
           "price": 27999,
           "store": "Realme Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 26999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -7746,7 +8216,7 @@
           "mrp": 41999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "60W SUPERVOOC adapter listed in box. No bank/coupon/exchange discount included."
         },
         {
@@ -7757,7 +8227,7 @@
           "mrp": 41999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T19:00:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -7774,6 +8244,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 39499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 39499,
           "store": "Reliance Digital"
         },
@@ -7811,7 +8286,7 @@
           "mrp": 46999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:28:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7871,7 +8346,7 @@
           "mrp": 23999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7882,7 +8357,7 @@
           "mrp": 25499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:00:07+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -7936,7 +8411,7 @@
           "mrp": 21999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -7961,6 +8436,11 @@
           "date": "2026-12-27",
           "price": 21999,
           "store": "Realme Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 21999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -7991,7 +8471,7 @@
           "mrp": 39999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8051,7 +8531,7 @@
           "mrp": 50999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:34:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8079,6 +8559,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 32999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 32999,
           "store": "Reliance Digital"
         }
@@ -8111,7 +8596,7 @@
           "mrp": 34999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8136,6 +8621,11 @@
           "date": "2026-12-27",
           "price": 34999,
           "store": "Realme Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 34999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -8166,7 +8656,7 @@
           "mrp": 29999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8177,7 +8667,7 @@
           "mrp": 43999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T19:00:14+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -8191,6 +8681,11 @@
           "date": "2026-12-27",
           "price": 29999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 29999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -8226,7 +8721,7 @@
           "mrp": 28999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8237,7 +8732,7 @@
           "mrp": 28999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T19:00:26+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -8346,7 +8841,7 @@
           "mrp": 44999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:34:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8357,7 +8852,7 @@
           "mrp": 23499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:00:34+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -8374,6 +8869,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 24999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 24999,
           "store": "Reliance Digital"
         },
@@ -8411,7 +8911,7 @@
           "mrp": 18999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8436,6 +8936,11 @@
           "date": "2026-12-27",
           "price": 15870,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 18999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -8500,7 +9005,7 @@
           "mrp": 44999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T19:00:42+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -8531,7 +9036,7 @@
           "mrp": 54999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:34:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8542,7 +9047,7 @@
           "mrp": 54999,
           "stock": "In stock",
           "warranty": "Brand Warranty",
-          "verified_at": "2026-12-29T19:00:49+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -8559,6 +9064,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 43999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 43999,
           "store": "Reliance Digital"
         },
@@ -8596,7 +9106,7 @@
           "mrp": 17999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8626,6 +9136,11 @@
           "date": "2026-12-29",
           "price": 18999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 17999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -8656,7 +9171,7 @@
           "mrp": 30499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8681,6 +9196,11 @@
           "date": "2026-12-27",
           "price": 25999,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 29999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -8711,7 +9231,7 @@
           "mrp": 46999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:30:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8722,7 +9242,7 @@
           "mrp": 35999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -8734,6 +9254,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 34999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 34999,
           "store": "Reliance Digital"
         },
@@ -8771,7 +9296,7 @@
           "mrp": 65999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:34:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8799,6 +9324,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 65999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 65999,
           "store": "Reliance Digital"
         }
@@ -8831,7 +9361,7 @@
           "mrp": 46999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -8896,7 +9426,7 @@
           "mrp": 76499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9000,7 +9530,7 @@
           "mrp": 27999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9030,6 +9560,11 @@
           "date": "2026-12-29",
           "price": 27206,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 27999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -9060,7 +9595,7 @@
           "mrp": 20499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -9104,7 +9639,7 @@
           "mrp": 27999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -9188,6 +9723,11 @@
           "date": "2026-12-28",
           "price": 76999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 76999,
+          "store": "Reliance Digital"
         }
       ],
       "id": "samsung-galaxy-s25",
@@ -9205,7 +9745,7 @@
           "mrp": 84999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "No bank/coupon/exchange discount included in listed price."
         },
         {
@@ -9312,7 +9852,7 @@
           "mrp": 117999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-28T13:34:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9323,7 +9863,7 @@
           "mrp": 102999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:03+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -9340,6 +9880,11 @@
         },
         {
           "date": "2026-12-28",
+          "price": 97999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 97999,
           "store": "Reliance Digital"
         },
@@ -9377,7 +9922,7 @@
           "mrp": 169999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:28:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9388,7 +9933,7 @@
           "mrp": 154999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:11+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -9442,7 +9987,7 @@
           "mrp": 109999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9472,6 +10017,11 @@
           "date": "2026-12-29",
           "price": 109999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 109999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -9502,7 +10052,7 @@
           "mrp": 154999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -9546,7 +10096,7 @@
           "mrp": 174999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9617,7 +10167,7 @@
           "mrp": 31999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:36+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -9671,7 +10221,7 @@
           "mrp": 27999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9731,7 +10281,7 @@
           "mrp": 42999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9742,7 +10292,7 @@
           "mrp": 66999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:43+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -9756,6 +10306,11 @@
           "date": "2026-12-27",
           "price": 42999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 42999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -9791,7 +10346,7 @@
           "mrp": 69999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9802,7 +10357,7 @@
           "mrp": 59999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -9814,6 +10369,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 42999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 42999,
           "store": "Reliance Digital"
         },
@@ -9851,7 +10411,7 @@
           "mrp": 33999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:53:38+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9862,7 +10422,7 @@
           "mrp": 33999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -9874,6 +10434,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 20499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 20499,
           "store": "Reliance Digital"
         },
@@ -9911,7 +10476,7 @@
           "mrp": 50999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9971,7 +10536,7 @@
           "mrp": 74999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -9982,7 +10547,7 @@
           "mrp": 65999,
           "stock": "Out of stock",
           "warranty": "1 year brand warranty",
-          "verified_at": "2026-12-29T19:05:37+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Exact 8GB/256GB Passion Red, live page verified, currently unavailable. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -10041,6 +10606,11 @@
         {
           "date": "2026-12-29",
           "price": 62999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 62999,
           "store": "Vijay Sales"
         }
       ],
@@ -10059,7 +10629,7 @@
           "mrp": 75999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Charger and case listed in box. No bank/coupon/exchange discount included."
         },
         {
@@ -10070,7 +10640,7 @@
           "mrp": 75999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:01:51+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -10101,7 +10671,7 @@
           "mrp": 164999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10126,6 +10696,11 @@
           "date": "2026-12-27",
           "price": 164999,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 164999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -10156,13 +10731,18 @@
           "mrp": 31999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-26",
+          "price": 31999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 31999,
           "store": "Reliance Digital"
         }
@@ -10195,13 +10775,18 @@
           "mrp": 34999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-26",
+          "price": 34999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 34999,
           "store": "Reliance Digital"
         }
@@ -10234,7 +10819,7 @@
           "mrp": 40999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10299,7 +10884,7 @@
           "mrp": 40999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10310,7 +10895,7 @@
           "mrp": 32999,
           "stock": "Out of stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:02:04+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -10364,7 +10949,7 @@
           "mrp": 85999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:12:23+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10430,6 +11015,11 @@
           "date": "2026-12-29",
           "price": 37500,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 39999,
+          "store": "Reliance Digital"
         }
       ],
       "id": "iqoo-z11",
@@ -10447,7 +11037,7 @@
           "mrp": 49999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-28T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Charger and case listed in box. No bank/coupon/exchange discount included."
         },
         {
@@ -10489,7 +11079,7 @@
           "mrp": 29249,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T13:29:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10554,13 +11144,18 @@
           "mrp": 21999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 9999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 9999,
           "store": "Reliance Digital"
         }
@@ -10593,7 +11188,7 @@
           "mrp": 24999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10623,6 +11218,11 @@
           "date": "2026-12-29",
           "price": 24999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 24999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -10653,7 +11253,7 @@
           "mrp": 34999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10664,7 +11264,7 @@
           "mrp": 34999,
           "stock": "Out of stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:55:35+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -10683,6 +11283,11 @@
           "date": "2026-12-29",
           "price": 34999,
           "store": "Amazfit Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 34999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -10713,7 +11318,7 @@
           "mrp": 28900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10724,7 +11329,7 @@
           "mrp": 33900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:56:17+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -10738,6 +11343,11 @@
           "date": "2026-12-27",
           "price": 31190,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 25999,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -10773,13 +11383,18 @@
           "mrp": 46900,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 39999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 39999,
           "store": "Reliance Digital"
         }
@@ -10812,7 +11427,7 @@
           "mrp": 89900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10837,6 +11452,11 @@
           "date": "2026-12-27",
           "price": 83190,
           "store": "Tata Neu"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 81799,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -10878,7 +11498,7 @@
           "mrp": 109900,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -10890,6 +11510,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 101790,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 101790,
           "store": "Reliance Digital"
         }
@@ -10922,7 +11547,7 @@
           "mrp": 8499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -10947,6 +11572,11 @@
           "date": "2026-12-27",
           "price": 8499,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 8499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -10977,7 +11607,7 @@
           "mrp": 5499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11002,6 +11632,11 @@
           "date": "2026-12-27",
           "price": 5499,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -11126,13 +11761,18 @@
           "mrp": 1749,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-26",
+          "price": 1749,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1749,
           "store": "Reliance Digital"
         }
@@ -11225,13 +11865,18 @@
           "mrp": 11999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1599,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1599,
           "store": "Reliance Digital"
         }
@@ -11264,7 +11909,7 @@
           "mrp": 39510,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11289,6 +11934,11 @@
           "date": "2026-12-27",
           "price": 43900,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 39510,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -11319,7 +11969,7 @@
           "mrp": 45900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:54:12+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11330,7 +11980,7 @@
           "mrp": 45900,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -11342,6 +11992,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 45900,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 45900,
           "store": "Reliance Digital"
         },
@@ -11379,7 +12034,7 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:54:20+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11390,7 +12045,7 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -11402,6 +12057,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 3999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 3999,
           "store": "Reliance Digital"
         },
@@ -11439,13 +12099,18 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 999,
           "store": "Reliance Digital"
         }
@@ -11478,13 +12143,18 @@
           "mrp": 5999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1299,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1299,
           "store": "Reliance Digital"
         }
@@ -11517,7 +12187,7 @@
           "mrp": 9999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11542,6 +12212,11 @@
           "date": "2026-12-27",
           "price": 6999,
           "store": "Noise Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 9999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -11572,7 +12247,7 @@
           "mrp": 5999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11583,7 +12258,7 @@
           "mrp": 5999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:07:05+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison, exact same variant/colour. Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -11597,6 +12272,11 @@
           "date": "2026-12-27",
           "price": 3499,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3499,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -11632,13 +12312,18 @@
           "mrp": 7999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 4999,
           "store": "Reliance Digital"
         }
@@ -11671,7 +12356,7 @@
           "mrp": 5499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11682,7 +12367,7 @@
           "mrp": 7999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:57:35+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -11696,6 +12381,11 @@
           "date": "2026-12-27",
           "price": 4999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 5499,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -11797,7 +12487,7 @@
           "mrp": 39999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -11809,6 +12499,11 @@
         },
         {
           "date": "2026-12-27",
+          "price": 33999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 33999,
           "store": "Reliance Digital"
         }
@@ -11841,7 +12536,7 @@
           "mrp": 46999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -11866,6 +12561,11 @@
           "date": "2026-12-27",
           "price": 41599,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 39999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -11935,13 +12635,18 @@
           "mrp": 9995,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 9995,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 9995,
           "store": "Reliance Digital"
         }
@@ -11974,13 +12679,18 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1499,
           "store": "Reliance Digital"
         }
@@ -12013,7 +12723,7 @@
           "mrp": 3499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -12038,6 +12748,11 @@
           "date": "2026-12-27",
           "price": 2199,
           "store": "boAt Official Store"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 3499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -12068,13 +12783,18 @@
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1499,
           "store": "Reliance Digital"
         }
@@ -12107,7 +12827,7 @@
           "mrp": 1499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop."
         },
         {
@@ -12118,7 +12838,7 @@
           "mrp": 5999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T18:56:34+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 29 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -12132,6 +12852,11 @@
           "date": "2026-12-27",
           "price": 1399,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 1499,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -12167,7 +12892,7 @@
           "mrp": 16900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:06:50+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -12211,13 +12936,18 @@
           "mrp": 26999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 19999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 19999,
           "store": "Reliance Digital"
         }
@@ -12250,13 +12980,18 @@
           "mrp": 18999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 11999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 11999,
           "store": "Reliance Digital"
         }
@@ -12289,13 +13024,18 @@
           "mrp": 5999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 3299,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 3299,
           "store": "Reliance Digital"
         }
@@ -12324,11 +13064,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/marshall-emberton-iii-bluetooth-speaker-black-and-brass-m1p318-8639736",
-          "listed_price": 15999,
+          "listed_price": 17999,
           "mrp": 17999,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -12336,6 +13076,11 @@
         {
           "date": "2026-12-27",
           "price": 15999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 17999,
           "store": "Reliance Digital"
         }
       ],
@@ -12367,7 +13112,7 @@
           "mrp": 16990,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-29T19:07:12+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
@@ -12411,13 +13156,18 @@
           "mrp": 21990,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 6999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 6999,
           "store": "Reliance Digital"
         }
@@ -12450,13 +13200,18 @@
           "mrp": 2999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1099,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1099,
           "store": "Reliance Digital"
         }
@@ -12489,13 +13244,18 @@
           "mrp": 3490,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 1699,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 1699,
           "store": "Reliance Digital"
         }
@@ -12528,13 +13288,18 @@
           "mrp": 96999,
           "stock": "In stock",
           "warranty": "2 Years brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 59990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 59990,
           "store": "Reliance Digital"
         }
@@ -12567,13 +13332,18 @@
           "mrp": 62999,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 44990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 44990,
           "store": "Reliance Digital"
         }
@@ -12606,7 +13376,7 @@
           "mrp": 109990,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         },
         {
@@ -12617,7 +13387,7 @@
           "mrp": 109990,
           "stock": "Out of stock",
           "warranty": "1 Year product warranty + 2nd year on panel (brand warranty)",
-          "verified_at": "2026-12-29T19:06:58+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts. Page JSON-LD availability OutofStock on verification date."
         }
       ],
@@ -12631,6 +13401,11 @@
           "date": "2026-12-27",
           "price": 66690,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 74990,
+          "store": "Reliance Digital"
         },
         {
           "date": "2026-12-29",
@@ -12666,13 +13441,18 @@
           "mrp": 46080,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 29990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 29990,
           "store": "Reliance Digital"
         }
@@ -12705,13 +13485,18 @@
           "mrp": 66360,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 55990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 55990,
           "store": "Reliance Digital"
         }
@@ -12744,13 +13529,18 @@
           "mrp": 39540,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 30490,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 30490,
           "store": "Reliance Digital"
         }
@@ -12783,13 +13573,18 @@
           "mrp": 55220,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 44990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 44990,
           "store": "Reliance Digital"
         }
@@ -12822,13 +13617,18 @@
           "mrp": 65900,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 54490,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 54490,
           "store": "Reliance Digital"
         }
@@ -12861,13 +13661,18 @@
           "mrp": 87900,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 68890,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 68890,
           "store": "Reliance Digital"
         }
@@ -12900,13 +13705,18 @@
           "mrp": 119900,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 66990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 66990,
           "store": "Reliance Digital"
         }
@@ -12939,13 +13749,18 @@
           "mrp": 85900,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 50990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 50990,
           "store": "Reliance Digital"
         }
@@ -12978,13 +13793,18 @@
           "mrp": 183900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 142990,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 142990,
           "store": "Reliance Digital"
         }
@@ -13017,7 +13837,7 @@
           "mrp": 79990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-29T19:07:19+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts. Store page also showed a Pre-Book Now label alongside In stock."
         }
       ],
@@ -13061,13 +13881,18 @@
           "mrp": 54999,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 37999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 37999,
           "store": "Reliance Digital"
         }
@@ -13100,13 +13925,18 @@
           "mrp": 49900,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 48899,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 48899,
           "store": "Reliance Digital"
         }
@@ -13139,13 +13969,18 @@
           "mrp": 89900,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 84506,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 84506,
           "store": "Reliance Digital"
         }
@@ -13178,13 +14013,18 @@
           "mrp": 82900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 82900,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 82900,
           "store": "Reliance Digital"
         }
@@ -13217,13 +14057,18 @@
           "mrp": 52000,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 34999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 34999,
           "store": "Reliance Digital"
         }
@@ -13256,13 +14101,18 @@
           "mrp": 70000,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 49999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 49999,
           "store": "Reliance Digital"
         }
@@ -13295,13 +14145,18 @@
           "mrp": 39999,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 30499,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 30499,
           "store": "Reliance Digital"
         }
@@ -13330,11 +14185,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/redmi-pad-2-pro-3073-cm-121-inch-wi-fi-tablet-8-gb-ram-128-gb-quick-silver-73501-mk5fr0-9716708",
-          "listed_price": 30999,
+          "listed_price": 29999,
           "mrp": 39999,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
@@ -13342,6 +14197,11 @@
         {
           "date": "2026-12-27",
           "price": 30999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
+          "price": 29999,
           "store": "Reliance Digital"
         }
       ],
@@ -13373,13 +14233,18 @@
           "mrp": 75999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 49999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 49999,
           "store": "Reliance Digital"
         }
@@ -13412,13 +14277,18 @@
           "mrp": 57999,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts. Store page showed Deal Price Rs.35,999 against Offer Price Rs.41,999; deal/listed price recorded, bank discounts excluded."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 35999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 35999,
           "store": "Reliance Digital"
         }
@@ -13451,13 +14321,18 @@
           "mrp": 43999,
           "stock": "In stock",
           "warranty": "1 Year brand warranty",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2026-12-29T19:30:26+05:30",
           "offer_notes": "Listed price excludes bank, coupon, exchange and multi-buy discounts."
         }
       ],
       "history": [
         {
           "date": "2026-12-27",
+          "price": 39999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-29",
           "price": 39999,
           "store": "Reliance Digital"
         }
