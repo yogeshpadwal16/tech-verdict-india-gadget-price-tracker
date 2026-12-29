@@ -24,10 +24,11 @@ const PAGE_SIZE = 24;
 
 let products = [];
 let visibleLimit = PAGE_SIZE;
-// Watchlist v2: Map<productId, {price, store, savedAt}> where price is the
-// best in-stock price when the product was starred (null if none was in
-// stock, or for entries migrated from the old id-only format). Alerts are
-// checked on this device on each visit — there is no email/push alert.
+// Watchlist v2: Map<productId, {price, store, savedAt, target}> where price
+// is the best in-stock price when the product was starred (null if none was
+// in stock, or for entries migrated from the old id-only format) and target
+// is the user's optional target price (null = no target set). Alerts are
+// checked on this device on each visit — there is no email/background push.
 function loadWatchlist() {
   try {
     const raw = JSON.parse(localStorage.getItem('tvi-watchlist') || '[]');
@@ -35,13 +36,14 @@ function loadWatchlist() {
       // Old format: array of ids. Migrate; baseline price is filled in
       // from current data on load so no fake "drop" is invented.
       return new Map(raw.filter((id) => typeof id === 'string')
-        .map((id) => [id, { price: null, store: null, savedAt: null }]));
+        .map((id) => [id, { price: null, store: null, savedAt: null, target: null }]));
     }
     if (raw && raw.v === 2 && raw.items && typeof raw.items === 'object') {
       return new Map(Object.entries(raw.items).map(([id, entry]) => [id, {
         price: Number.isFinite(entry?.price) ? entry.price : null,
         store: typeof entry?.store === 'string' ? entry.store : null,
         savedAt: typeof entry?.savedAt === 'string' ? entry.savedAt : null,
+        target: Number.isFinite(entry?.target) && entry.target > 0 ? entry.target : null,
       }]));
     }
   } catch { /* corrupted/blocked storage: start empty, never crash */ }
@@ -267,6 +269,9 @@ function cardHtml(product) {
   const fresh = freshness(offer);
   const off = discountPct(offer);
   const watched = watchlist.has(product.id);
+  const target = watchlist.get(product.id)?.target;
+  const targetHit = Number.isFinite(target) && bestInStockOffer(product)
+    && bestInStockOffer(product).listed_price <= target;
   const compared = compareSet.has(product.id);
   const verdict = verdictFor(product);
   const stockCls = offer ? stockState(offer) : '';
@@ -288,6 +293,7 @@ function cardHtml(product) {
           <div class="price-sub">
             <span class="store-line"><span class="stock-dot ${stockCls}" aria-hidden="true"></span>Best at <b>${esc(offer.store)}</b> · ${esc(shortStock(offer))}</span>
             <span class="fresh-pill ${fresh.cls}">${esc(fresh.label)}</span>
+            ${targetHit ? `<span class="target-hit-pill">Target hit · your ${money(target)}</span>` : ''}
           </div>
         ` : `
           <div class="pending-price">Price verification pending</div>
@@ -348,12 +354,88 @@ function render(resetLimit = false) {
   });
 }
 
-function historySection(product) {
+// --- Price history depth + best time to buy (steps 4 & 7, 2026-12-30) ---
+// History is shallow (tracking began late Dec 2026), so every label states
+// the real number of verified checks and calendar days behind it. Points are
+// plotted at their actual dates; no point is invented or carried forward,
+// and records may come from different stores (always named in the list).
+const HISTORY_RANGES = [
+  { key: 'all', label: 'All tracked' },
+  { key: '30', label: '30 days' },
+  { key: '14', label: '14 days' },
+  { key: '7', label: '7 days' },
+];
+
+function historyStats(product) {
   const points = sortedHistory(product);
-  if (!points.length) {
-    return '<p class="detail-meta">No verified price history yet. Tracking starts with the first verified price — no record is invented to fill this space.</p>';
+  const days = [...new Set(points.map((point) => point.date))];
+  const prices = points.map((point) => point.price).sort((a, b) => a - b);
+  const median = prices.length
+    ? (prices.length % 2 ? prices[(prices.length - 1) / 2]
+      : Math.round((prices[prices.length / 2 - 1] + prices[prices.length / 2]) / 2))
+    : null;
+  return { points, days, prices, median };
+}
+
+function bestTimeSection(product) {
+  const { points, days, median } = historyStats(product);
+  const verdict = verdictFor(product);
+  if (points.length < 3 || days.length < 3) {
+    return `<div class="best-time insufficient">
+      <h4>Best time to buy</h4>
+      <p><b>Not enough history yet.</b> This product has ${points.length} verified check${points.length === 1 ? '' : 's'} across ${days.length} day${days.length === 1 ? '' : 's'}; a timing call needs at least 3 checks across 3 different days. Until then the verdict above uses store comparison only — no timing claim is made.</p>
+    </div>`;
   }
+  const offer = bestInStockOffer(product);
+  const min = Math.min(...points.map((point) => point.price));
+  const max = Math.max(...points.map((point) => point.price));
+  if (!offer) {
+    return `<div class="best-time insufficient">
+      <h4>Best time to buy</h4>
+      <p>No in-stock offer right now, so there is no buyable price to time. Tracked range across ${points.length} checks / ${days.length} days: <b>${money(min)} – ${money(max)}</b> (median check ${money(median)}).</p>
+    </div>`;
+  }
+  const current = offer.listed_price;
+  // Percentile of the current price within past checks: share of checks at
+  // or below it. Lower = cheaper than most of the tracked past.
+  const atOrBelow = points.filter((point) => point.price <= current).length;
+  const percentile = Math.round((atOrBelow / points.length) * 100);
+  const vsMedian = median ? ((current - median) / median) * 100 : 0;
+  let label; let cls;
+  if (current <= min) { label = 'At its lowest tracked price'; cls = 'good'; }
+  else if (percentile <= 25) { label = 'Near the low end of its tracked range'; cls = 'good'; }
+  else if (percentile <= 60) { label = 'Mid-range for its tracked history'; cls = 'fair'; }
+  else { label = 'Above most tracked checks — waiting may help'; cls = 'high'; }
+  const consistency = verdict.verdict === 'BUY'
+    ? 'This agrees with the BUY verdict above.'
+    : cls === 'good'
+      ? `History alone looks favourable, but the overall verdict stays ${verdict.verdict} for the reasons above (store comparison, seller, stock and freshness still count).`
+      : `This agrees with the ${verdict.verdict} verdict above.`;
+  return `<div class="best-time ${cls}">
+    <h4>Best time to buy <span class="best-time-label">${esc(label)}</span></h4>
+    <p>Current best in-stock price <b>${money(current)}</b> at ${esc(offer.store)} sits at the <b>${percentile}th percentile</b> of ${points.length} verified checks across ${days.length} days (${esc(fmtDate(days[0]))} – ${esc(fmtDate(days[days.length - 1]))}) — ${atOrBelow} of ${points.length} checks were at or below it. Tracked range <b>${money(min)} – ${money(max)}</b>, median check <b>${money(median)}</b> (current is ${vsMedian === 0 ? 'exactly at' : `${Math.abs(vsMedian).toFixed(1)}% ${vsMedian < 0 ? 'below' : 'above'}`} the median). ${consistency}</p>
+    <p class="history-note">Checks may come from different stores, and ${days.length} days is a short history — treat this as a guide, not a prediction. Prices exclude bank, coupon and exchange offers.</p>
+  </div>`;
+}
+
+function historySection(product, rangeKey = 'all') {
+  const allPoints = sortedHistory(product);
+  if (!allPoints.length) {
+    return '<p class="detail-meta">No verified price history yet. Tracking starts with the first verified price — no record is invented to fill this space.</p>'
+      + bestTimeSection(product);
+  }
+  const latestAll = allPoints[allPoints.length - 1];
+  let points = allPoints;
+  if (rangeKey !== 'all') {
+    const cutoff = new Date(`${latestAll.date}T00:00:00`);
+    cutoff.setDate(cutoff.getDate() - (Number(rangeKey) - 1));
+    const cutoffIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
+    points = allPoints.filter((point) => point.date >= cutoffIso);
+  }
+  const allDays = [...new Set(allPoints.map((point) => point.date))];
+  const rangeDays = [...new Set(points.map((point) => point.date))];
   const low = points.reduce((best, point) => (point.price < best.price ? point : best), points[0]);
+  const high = points.reduce((best, point) => (point.price > best.price ? point : best), points[0]);
   const latest = points[points.length - 1];
   const prev = points.length > 1 ? points[points.length - 2] : null;
   let changeLine = '';
@@ -364,48 +446,73 @@ function historySection(product) {
       ? `Latest record is unchanged from the previous record (${money(latest.price)}).`
       : `Latest record is <b>${money(Math.abs(diff))} (${pct}%) ${diff < 0 ? 'lower' : 'higher'}</b> than the previous record — ${money(prev.price)} at ${esc(prev.store)} (${esc(fmtDate(prev.date))}) → ${money(latest.price)} at ${esc(latest.store)} (${esc(fmtDate(latest.date))}).${prev.store !== latest.store ? ' Different stores, so this is not proof either store changed its own price.' : ''}`;
   }
-  const summary = points.length === 1
-    ? `<p class="detail-meta">Tracking started <b>${esc(fmtDate(points[0].date))}</b> with one verified record: <b>${money(points[0].price)}</b> at ${esc(points[0].store)}. A trend needs at least two verified records — we will not draw a fake one.</p>`
-    : `<p class="detail-meta">Tracked lowest: <b>${money(low.price)}</b> at ${esc(low.store)} on ${esc(fmtDate(low.date))} • ${points.length} verified records since ${esc(fmtDate(points[0].date))}.<br>${changeLine}</p>`;
-  let sparkline = '';
+  const rangeButtons = HISTORY_RANGES.map(({ key, label }) =>
+    `<button type="button" class="history-range-btn" data-history-range="${key}" aria-pressed="${String(key === rangeKey)}">${label}</button>`).join('');
+  const spanNote = rangeKey === 'all'
+    ? `All ${allPoints.length} verified checks across ${allDays.length} calendar day${allDays.length === 1 ? '' : 's'} (${esc(fmtDate(allPoints[0].date))} – ${esc(fmtDate(latestAll.date))}). Tracking began ${esc(fmtDate(allPoints[0].date))} for this product, so there is no earlier history to show.`
+    : `Last ${rangeKey} days up to the latest record (${esc(fmtDate(latestAll.date))}): ${points.length} of ${allPoints.length} verified checks, across ${rangeDays.length} day${rangeDays.length === 1 ? '' : 's'}. Full tracking covers ${allDays.length} day${allDays.length === 1 ? '' : 's'} since ${esc(fmtDate(allPoints[0].date))}.`;
+  const statsRow = `<div class="history-stats">
+      <span><small>Lowest</small><b>${money(low.price)}</b><small>${esc(fmtDate(low.date))} · ${esc(low.store)}</small></span>
+      <span><small>Highest</small><b>${money(high.price)}</b><small>${esc(fmtDate(high.date))} · ${esc(high.store)}</small></span>
+      <span><small>Latest</small><b>${money(latest.price)}</b><small>${esc(fmtDate(latest.date))} · ${esc(latest.store)}</small></span>
+      <span><small>Checks / days</small><b>${points.length} / ${rangeDays.length}</b><small>in this view</small></span>
+    </div>`;
+  let chart = '';
   if (points.length >= 2) {
     const prices = points.map((point) => point.price);
     const min = Math.min(...prices); const max = Math.max(...prices);
     const span = max - min;
-    const coords = points.map((point, index) => {
-      const x = 24 + (index / (points.length - 1)) * 552;
-      const y = span ? 92 - ((point.price - min) / span) * 64 : 60;
-      return [x, y];
-    });
+    const pad = span ? span * 0.12 : Math.max(1, min * 0.02);
+    const yMin = min - pad; const yMax = max + pad;
+    const t0 = new Date(`${points[0].date}T00:00:00`).getTime();
+    const t1 = new Date(`${latest.date}T00:00:00`).getTime();
+    // Left pad 124 leaves room for full ₹ axis labels at mobile font size.
+    const xFor = (point, index) => {
+      if (t1 === t0) return 124 + (index / (points.length - 1)) * 406;
+      return 124 + ((new Date(`${point.date}T00:00:00`).getTime() - t0) / (t1 - t0)) * 406;
+    };
+    const yFor = (price) => 128 - ((price - yMin) / (yMax - yMin)) * 104;
+    const coords = points.map((point, index) => [xFor(point, index), yFor(point.price)]);
     const line = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-    sparkline = `
+    const area = `124,128 ${line} 530,128`;
+    chart = `
     <div class="history-panel">
-      <svg class="history-chart" viewBox="0 0 600 120" role="img" aria-label="Verified price records from ${esc(fmtDate(points[0].date))} to ${esc(fmtDate(latest.date))}, lowest ${money(min)}, highest ${money(max)}. Full records are listed below.">
-        <line x1="24" y1="92" x2="576" y2="92" stroke="var(--line)" stroke-width="1"/>
+      <svg class="history-chart" viewBox="0 0 600 168" role="img" aria-label="Verified price records from ${esc(fmtDate(points[0].date))} to ${esc(fmtDate(latest.date))}, lowest ${money(min)}, highest ${money(max)}, ${points.length} checks across ${rangeDays.length} days. Full records are listed below.">
+        <polygon points="${area}" fill="var(--gold)" opacity="0.12"/>
+        <line x1="124" y1="${yFor(max).toFixed(1)}" x2="530" y2="${yFor(max).toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="124" y1="${yFor(min).toFixed(1)}" x2="530" y2="${yFor(min).toFixed(1)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
+        <line x1="124" y1="128" x2="530" y2="128" stroke="var(--line)" stroke-width="1"/>
+        <text x="118" y="${(yFor(max) + 4).toFixed(1)}" text-anchor="end" class="history-axis">${money(max)}</text>
+        <text x="118" y="${(yFor(min) + 4).toFixed(1)}" text-anchor="end" class="history-axis">${money(min)}</text>
         <polyline points="${line}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-        ${points.map((point, index) => `<circle cx="${coords[index][0].toFixed(1)}" cy="${coords[index][1].toFixed(1)}" r="4.5" fill="var(--surface)" stroke="var(--gold)" stroke-width="2.5"><title>${esc(fmtDate(point.date))}: ${money(point.price)} at ${esc(point.store)}</title></circle>`).join('')}
-        <text x="24" y="114" class="history-axis">${esc(fmtDate(points[0].date))}</text>
-        <text x="576" y="114" text-anchor="end" class="history-axis">${esc(fmtDate(latest.date))}</text>
+        ${points.map((point, index) => `<circle cx="${coords[index][0].toFixed(1)}" cy="${coords[index][1].toFixed(1)}" r="${index === points.length - 1 ? 6 : 4.5}" fill="${index === points.length - 1 ? 'var(--gold)' : 'var(--surface)'}" stroke="var(--gold)" stroke-width="2.5"><title>${esc(fmtDate(point.date))}: ${money(point.price)} at ${esc(point.store)}</title></circle>`).join('')}
+        <text x="124" y="152" class="history-axis">${esc(fmtDate(points[0].date))}</text>
+        <text x="530" y="152" text-anchor="end" class="history-axis">${esc(fmtDate(latest.date))}</text>
       </svg>
-      <p class="history-note">Each point is one verified record; records may come from different stores (named in the list below).</p>
+      <p class="history-note">Each point is one verified check at its real date; checks may come from different stores (named below). The line only joins real records — nothing is interpolated or carried forward.</p>
     </div>`;
+  } else {
+    chart = `<p class="detail-meta">Only one verified record in this view (${money(points[0].price)} at ${esc(points[0].store)}, ${esc(fmtDate(points[0].date))}) — a trend needs at least two, so no line is drawn.</p>`;
   }
   const rows = points.map((point, index) => {
     const before = index > 0 ? points[index - 1] : null;
     const diff = before ? point.price - before.price : null;
-    const diffLabel = !before ? '<span class="history-diff">first record</span>'
+    const diffLabel = !before ? '<span class="history-diff">first record in view</span>'
       : diff === 0 ? '<span class="history-diff">no change</span>'
       : `<span class="history-diff ${diff < 0 ? 'down' : 'up'}">${diff < 0 ? '−' : '+'}${money(Math.abs(diff))} vs previous</span>`;
     return `<li class="history-row">
       <span class="history-date">${esc(fmtDate(point.date))}</span>
-      <span class="history-price">${money(point.price)}${point.price === low.price && points.length > 1 ? ' <span class="history-low">tracked lowest</span>' : ''}</span>
+      <span class="history-price">${money(point.price)}${point.price === low.price && points.length > 1 ? ' <span class="history-low">lowest in view</span>' : ''}</span>
       <span class="history-store">${esc(point.store)}</span>
       ${diffLabel}
     </li>`;
   }).reverse().join('');
-  return `${summary}${sparkline}<ul class="history-list">${rows}</ul>`;
+  return `<div class="history-ranges" role="group" aria-label="Price history range">${rangeButtons}</div>
+    <p class="detail-meta">${spanNote}${changeLine ? `<br>${changeLine}` : ''}</p>
+    ${statsRow}${chart}
+    ${bestTimeSection(product)}
+    <ul class="history-list">${rows}</ul>`;
 }
-
 function openDetail(id, pushHash = true) {
   const product = products.find((item) => item.id === id);
   if (!product) return;
@@ -449,11 +556,29 @@ function openDetail(id, pushHash = true) {
           <a class="button primary small" href="${esc(item.url)}" target="_blank" rel="noopener">Open this product at ${esc(item.store)} ↗</a>
         </div>
       </div>`).join('') : '<p class="detail-meta">No verified price yet. We do not show a price until the exact variant, store, seller, stock, direct link, offer terms and date are verified.</p>'}
-    <p class="detail-meta watch-note">${watched
-      ? `★ On your watchlist${watchlist.get(product.id)?.price ? ` — saved at ${money(watchlist.get(product.id).price)}${watchlist.get(product.id).savedAt ? ` on ${esc(fmtDate(watchlist.get(product.id).savedAt))}` : ''}` : ''}. If the best in-stock price drops below the saved price, it will be flagged in Price drops when you visit this device again. No email alert is sent.`
-      : '☆ Star this product to save its best in-stock price on this device; a later drop below that price is flagged in Price drops on your next visit. No email alert is sent.'}</p>
+    <div class="watch-note target-box">
+      <p class="detail-meta">${watched
+        ? `★ On your watchlist${watchlist.get(product.id)?.price ? ` — saved at ${money(watchlist.get(product.id).price)}${watchlist.get(product.id).savedAt ? ` on ${esc(fmtDate(watchlist.get(product.id).savedAt))}` : ''}` : ''}. Drops below the saved price${watchlist.get(product.id)?.target ? `, and hits at or below your ${money(watchlist.get(product.id).target)} target,` : ''} are flagged in Price drops when you visit this device again.`
+        : '☆ Watch this product to save its best in-stock price on this device, and optionally set a target price. Drops and target hits are flagged in Price drops on your next visit.'}
+        Alerts are checked on this device when you visit — there is no email or background push alert.</p>
+      ${(() => {
+        const target = watchlist.get(product.id)?.target;
+        const inStockOffer = bestInStockOffer(product);
+        const status = !Number.isFinite(target) ? ''
+          : !inStockOffer ? `<p class="target-status">Target set: <b>${money(target)}</b> — no in-stock offer right now to compare.</p>`
+          : inStockOffer.listed_price <= target
+            ? `<p class="target-status hit">🎯 Target hit: best in-stock price <b>${money(inStockOffer.listed_price)}</b> at ${esc(inStockOffer.store)} is at or below your ${money(target)} target.</p>`
+            : `<p class="target-status">Target: <b>${money(target)}</b> — best in-stock price ${money(inStockOffer.listed_price)} at ${esc(inStockOffer.store)} is ${money(inStockOffer.listed_price - target)} above it.</p>`;
+        return `${status}
+      <form id="target-form" class="target-form">
+        <label>Target price (₹)<input name="target" type="number" min="1" step="1" inputmode="numeric" placeholder="${inStockOffer ? `e.g. ${Math.max(1, Math.round(inStockOffer.listed_price * 0.9))}` : 'e.g. 9999'}" value="${Number.isFinite(target) ? target : ''}"></label>
+        <button type="submit" class="button small primary">${Number.isFinite(target) ? 'Update target' : 'Set target & watch'}</button>
+        ${Number.isFinite(target) ? '<button type="button" class="button small" id="target-clear">Clear target</button>' : ''}
+      </form>`;
+      })()}
+    </div>
     <h3>Price history</h3>
-    ${historySection(product)}
+    <div id="history-wrap">${historySection(product)}</div>
     ${offer ? `
     <h3>Effective price for this product</h3>
     <form class="mini-calc" id="mini-calc" data-listed="${offer.listed_price}">
@@ -499,6 +624,45 @@ function openDetail(id, pushHash = true) {
       }
     });
   }
+  const historyWrap = document.querySelector('#history-wrap');
+  if (historyWrap) {
+    historyWrap.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-history-range]');
+      if (!button) return;
+      historyWrap.innerHTML = historySection(product, button.dataset.historyRange);
+    });
+  }
+  const targetForm = document.querySelector('#target-form');
+  if (targetForm) {
+    targetForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = Number(new FormData(targetForm).get('target'));
+      if (!Number.isFinite(value) || value <= 0) return;
+      const existing = watchlist.get(product.id);
+      const inStockOffer = bestInStockOffer(product);
+      watchlist.set(product.id, {
+        price: existing?.price ?? (inStockOffer ? inStockOffer.listed_price : null),
+        store: existing?.store ?? (inStockOffer ? inStockOffer.store : null),
+        savedAt: existing?.savedAt || todayIso(),
+        target: Math.round(value),
+      });
+      saveWatchlist();
+      render();
+      renderDrops();
+      openDetail(product.id, false);
+    });
+    const clearTarget = document.querySelector('#target-clear');
+    if (clearTarget) {
+      clearTarget.addEventListener('click', () => {
+        const existing = watchlist.get(product.id);
+        if (existing) watchlist.set(product.id, { ...existing, target: null });
+        saveWatchlist();
+        render();
+        renderDrops();
+        openDetail(product.id, false);
+      });
+    }
+  }
 }
 
 function updateCompareTray() {
@@ -515,27 +679,44 @@ function openCompare() {
   const row = (label, value) => `<tr><th scope="row">${esc(label)}</th>${selected.map((product) => `<td>${value(product)}</td>`).join('')}</tr>`;
   const prices = selected.map((p) => bestOffer(p)?.listed_price).filter(Number.isFinite);
   const lowest = prices.length ? Math.min(...prices) : null;
+  // Score bars (step 8): price bar is relative to the cheapest here (lower
+  // price = fuller bar), discount bar is % off MRP, verdict bar is the
+  // verdict score /100. Labels always carry the real number; MRP discount
+  // alone never decides the verdict.
+  const bar = (pct, label, cls = '') => `<span class="score-bar ${cls}" role="img" aria-label="${esc(label)}"><span style="width:${Math.max(0, Math.min(100, pct)).toFixed(1)}%"></span></span><span class="score-bar-label">${esc(label)}</span>`;
   compareBody.innerHTML = `
     <p class="eyebrow">Side by side · ${selected.length} products</p>
     <h2 id="compare-title">Compare products</h2>
     <div class="table-scroll"><table class="compare-table">
       <tr><th scope="row"><span class="sr-only">Product</span></th>${selected.map((product) => `<td class="compare-head">${product.image ? `<img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" onerror="this.remove()"><br>` : ''}<b>${esc(product.name)}</b><br><button type="button" class="compare-open-detail" data-product="${esc(product.id)}">Open details →</button></td>`).join('')}</tr>
       ${row('Verdict', (p) => { const v = verdictFor(p); return `<span class="badge ${v.verdict.toLowerCase()}">${v.verdict} · ${v.score}/100</span>`; })}
+      ${row('Verdict score', (p) => { const v = verdictFor(p); return bar(v.score, `${v.score}/100`, `verdict-${v.verdict.toLowerCase()}`); })}
       ${row('Variant', (p) => esc(p.variant))}
       ${row('Category', (p) => esc(p.category))}
       ${row('Best price', (p) => bestOffer(p) ? `<span class="compare-price">${money(bestOffer(p).listed_price)}</span>${bestOffer(p).listed_price === lowest && selected.length > 1 ? ' <span class="best-pill">Lowest here</span>' : ''}` : 'Pending')}
+      ${row('Price vs lowest here', (p) => {
+        const offer = bestOffer(p);
+        if (!offer || !lowest) return '—';
+        const extra = offer.listed_price - lowest;
+        return bar((lowest / offer.listed_price) * 100,
+          extra === 0 ? 'Lowest price here' : `${money(extra)} more than the lowest here`, 'price-bar');
+      })}
       ${row('MRP', (p) => bestOffer(p) ? money(bestOffer(p).mrp) : '—')}
-      ${row('Off MRP', (p) => bestOffer(p) && discountPct(bestOffer(p)) ? `${discountPct(bestOffer(p))}%` : '—')}
+      ${row('Off MRP', (p) => {
+        const offer = bestOffer(p);
+        if (!offer) return '—';
+        const pct = discountPct(offer);
+        return pct ? bar(pct, `${pct}% off MRP`, 'discount-bar') : 'No MRP discount';
+      })}
       ${row('Store', (p) => bestOffer(p) ? esc(bestOffer(p).store) : '—')}
       ${row('Seller', (p) => bestOffer(p) ? esc(bestOffer(p).seller) : '—')}
       ${row('Warranty', (p) => bestOffer(p) ? esc(bestOffer(p).warranty) : '—')}
       ${row('Verified', (p) => bestOffer(p) ? `<span class="fresh-pill ${freshness(bestOffer(p)).cls}">${esc(freshness(bestOffer(p)).label)}</span>` : '—')}
       ${row('Stores tracked', (p) => `${p.offers.length}`)}
     </table></div>
-    <p class="detail-meta">MRP discount alone never decides the verdict. Compare the exact variant, seller, warranty and effective price after offers.</p>`;
+    <p class="detail-meta">Bars: price bar is fuller when the price is closer to the lowest here (lower is better); discount bar is % off MRP; verdict bar is the verdict score out of 100. MRP discount alone never decides the verdict. Compare the exact variant, seller, warranty and effective price after offers.</p>`;
   if (!compareDialog.open) compareDialog.showModal();
 }
-
 function toggleWatch(id) {
   if (watchlist.has(id)) {
     watchlist.delete(id);
@@ -546,6 +727,7 @@ function toggleWatch(id) {
       price: offer ? offer.listed_price : null,
       store: offer ? offer.store : null,
       savedAt: todayIso(),
+      target: null,
     });
   }
   saveWatchlist();
@@ -554,18 +736,51 @@ function toggleWatch(id) {
   if (dialog.open) openDetail(id, false);
 }
 
-function watchlistDrops() {
-  const drops = [];
+// Watchlist alerts (step 6): two honest on-device checks on each visit —
+// (a) best in-stock price below the price saved when starred, and
+// (b) best in-stock price at or below the user's target price.
+// No background push exists; a browser Notification is shown only while
+// visiting, only if the user already granted permission.
+function watchlistAlerts() {
+  const alerts = [];
   watchlist.forEach((entry, id) => {
-    if (!entry || !Number.isFinite(entry.price)) return;
+    if (!entry) return;
     const product = products.find((item) => item.id === id);
     if (!product) return;
     const offer = bestInStockOffer(product);
-    if (offer && offer.listed_price < entry.price) {
-      drops.push({ product, entry, offer, amount: entry.price - offer.listed_price });
+    if (!offer) return;
+    const dropped = Number.isFinite(entry.price) && offer.listed_price < entry.price;
+    const targetHit = Number.isFinite(entry.target) && offer.listed_price <= entry.target;
+    if (dropped || targetHit) {
+      alerts.push({
+        product, entry, offer, dropped, targetHit,
+        amount: dropped ? entry.price - offer.listed_price : 0,
+      });
     }
   });
-  return drops.sort((a, b) => b.amount - a.amount);
+  return alerts.sort((a, b) => Number(b.targetHit) - Number(a.targetHit) || b.amount - a.amount);
+}
+
+const notifiedAlerts = new Set();
+function notifyWatchlistAlerts(alerts) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  alerts.forEach(({ product, offer, targetHit, entry }) => {
+    const key = `${product.id}:${offer.listed_price}:${targetHit ? entry.target : 'drop'}`;
+    if (notifiedAlerts.has(key)) return;
+    notifiedAlerts.add(key);
+    try {
+      new Notification(targetHit ? `Target hit: ${product.name}` : `Price drop: ${product.name}`, {
+        body: `Now ${money(offer.listed_price)} at ${offer.store}${targetHit ? ` — at or below your ${money(entry.target)} target` : ''}. Checked on this device when you visited.`,
+        tag: `tvi-watch-${product.id}`,
+      });
+    } catch { /* notification blocked by the browser: panel still shows it */ }
+  });
+}
+
+function alertShareText(alerts) {
+  const lines = alerts.map(({ product, offer, targetHit, entry, dropped }) =>
+    `• ${product.name} — now ${money(offer.listed_price)} at ${offer.store}${targetHit ? ` (target ${money(entry.target)} hit)` : ''}${dropped ? ` (saved at ${money(entry.price)})` : ''}`);
+  return `Tech Verdict India Gadget Price Tracker — my watchlist alerts:\n${lines.join('\n')}\nPrices exclude bank/coupon/exchange offers. ${location.origin}${location.pathname}#drops`;
 }
 
 function renderDrops() {
@@ -573,28 +788,48 @@ function renderDrops() {
   const recentBox = document.querySelector('#recent-drops');
   const viewAll = document.querySelector('#drops-view-all');
   if (!watchBox || !recentBox) return;
-  const drops = watchlistDrops();
-  if (drops.length) {
+  const alerts = watchlistAlerts();
+  notifyWatchlistAlerts(alerts);
+  const notifyButton = ('Notification' in window && Notification.permission === 'default')
+    ? '<button type="button" class="button small" id="enable-notifications">Enable browser notifications on this device</button>'
+    : '';
+  if (alerts.length) {
     watchBox.innerHTML = `
       <div class="watch-alert" role="status">
-        <h3>Price drop${drops.length > 1 ? 's' : ''} on your watchlist (${drops.length})</h3>
+        <h3>🔔 Watchlist alert${alerts.length > 1 ? 's' : ''} (${alerts.length})</h3>
+        <p class="alert-panel-note">Checked on this device just now against the latest verified prices. This is not a background push — alerts appear when you visit.</p>
         <ul class="drops-rows">
-          ${drops.map(({ product, entry, offer, amount }) => `
+          ${alerts.map(({ product, entry, offer, amount, dropped, targetHit }) => `
             <li class="drop-row watch">
               ${product.image ? `<img class="drop-thumb" src="${esc(imgSrc(product))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
               <div class="drop-main">
                 <button type="button" class="drop-name" data-product="${esc(product.id)}" aria-label="Open details: ${esc(product.name)}">${esc(product.name)} <span class="drop-open" aria-hidden="true">Details →</span></button>
-                <span class="drop-meta">Saved ${money(entry.price)}${entry.savedAt ? ` on ${esc(fmtDate(entry.savedAt))}` : ''} → now <b>${money(offer.listed_price)}</b> at ${esc(offer.store)} (${esc(offer.stock)})</span>
+                <span class="drop-meta">${targetHit ? `<span class="alert-chip target">🎯 Target hit · your ${money(entry.target)}</span> ` : ''}${dropped ? `<span class="alert-chip">Below saved ${money(entry.price)}${entry.savedAt ? ` (${esc(fmtDate(entry.savedAt))})` : ''}</span> ` : ''}Now <b>${money(offer.listed_price)}</b> at ${esc(offer.store)} (${esc(shortStock(offer))})</span>
               </div>
-              <span class="drop-saving">−${money(amount)}</span>
-              <button type="button" class="button small" data-ack-drop="${esc(product.id)}">Update saved price</button>
+              ${dropped ? `<span class="drop-saving">−${money(amount)}</span>` : ''}
+              <span class="alert-actions">
+                <a class="button small" href="https://wa.me/?text=${encodeURIComponent(alertShareText([{ product, entry, offer, dropped, targetHit }]))}" target="_blank" rel="noopener">WhatsApp</a>
+                ${dropped ? `<button type="button" class="button small" data-ack-drop="${esc(product.id)}">Update saved price</button>` : ''}
+              </span>
             </li>`).join('')}
         </ul>
+        <div class="alert-panel-actions">
+          <a class="button small primary" href="https://wa.me/?text=${encodeURIComponent(alertShareText(alerts))}" target="_blank" rel="noopener">Share all alerts on WhatsApp</a>
+          ${notifyButton}
+        </div>
       </div>`;
   } else if (watchlist.size) {
-    watchBox.innerHTML = '<p class="drops-empty">No drops below your saved watchlist prices yet. This is checked on this device each time you visit.</p>';
+    const targets = [...watchlist.values()].filter((entry) => Number.isFinite(entry?.target)).length;
+    watchBox.innerHTML = `<p class="drops-empty">No watchlist alerts yet — no watched product is below its saved price${targets ? ` or at/below its target (${targets} target${targets === 1 ? '' : 's'} set)` : ''}. This is checked on this device each time you visit; open any watched product to set a target price.</p>${notifyButton ? `<p>${notifyButton}</p>` : ''}`;
   } else {
-    watchBox.innerHTML = '<p class="drops-empty">☆ Your watchlist is empty. Tap <b>Watch</b> on any product below and its price is saved on this device; a later drop shows up here.</p>';
+    watchBox.innerHTML = '<p class="drops-empty">☆ Your watchlist is empty. Tap <b>Watch</b> on any product below and its price is saved on this device; open its details to set a target price. Drops and target hits show up here on your next visit.</p>';
+  }
+  const enableButton = document.querySelector('#enable-notifications');
+  if (enableButton) {
+    enableButton.addEventListener('click', async () => {
+      try { await Notification.requestPermission(); } catch { /* denied/blocked */ }
+      renderDrops();
+    });
   }
   const recent = products
     .map((product) => ({ product, drop: recentDrop(product) }))
@@ -639,7 +874,7 @@ document.addEventListener('click', (event) => {
     const product = products.find((item) => item.id === id);
     const offer = product ? bestInStockOffer(product) : null;
     if (offer && watchlist.has(id)) {
-      watchlist.set(id, { price: offer.listed_price, store: offer.store, savedAt: todayIso() });
+      watchlist.set(id, { ...watchlist.get(id), price: offer.listed_price, store: offer.store, savedAt: todayIso() });
       saveWatchlist();
       renderDrops();
     }
@@ -786,11 +1021,231 @@ function calculate() {
 }
 calcForm.addEventListener('input', calculate);
 
+// --- Daily deals poster (step 10, 2026-12-30) ---
+// 1080x1350 canvas poster built only from real verified drop records:
+// latest record below the previous one, both stores/dates named, and a
+// different-store lower price labelled as such (never a fake "price cut").
+// Date and counts on the poster come from the data, not the clock alone.
+let posterMeta = null;
+
+function posterDrops() {
+  const drops = products
+    .map((product) => ({ product, drop: recentDrop(product) }))
+    .filter((item) => item.drop);
+  if (!drops.length) return { drops: [], top: [], latestDate: null };
+  const latestDate = drops.map((item) => item.drop.latest.date).sort().at(-1);
+  const cutoff = new Date(`${latestDate}T00:00:00`);
+  cutoff.setDate(cutoff.getDate() - 2); // latest record day + previous 2 days
+  const cutoffIso = `${cutoff.getFullYear()}-${String(cutoff.getMonth() + 1).padStart(2, '0')}-${String(cutoff.getDate()).padStart(2, '0')}`;
+  const recent = drops.filter((item) => item.drop.latest.date >= cutoffIso)
+    .sort((a, b) => b.drop.pct - a.drop.pct);
+  return { drops, top: recent.slice(0, 5), latestDate };
+}
+
+function loadPosterImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (ctx.measureText(next).width <= maxWidth || !line) line = next;
+    else { lines.push(line); line = word; if (lines.length === maxLines) break; }
+  }
+  if (lines.length < maxLines && line) lines.push(line);
+  if (lines.length === maxLines) {
+    let last = lines[maxLines - 1];
+    while (last && ctx.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1).trimEnd();
+    // Only add an ellipsis if words were actually left over.
+    if (lines.join(' ').length < String(text).length) lines[maxLines - 1] = `${last}…`;
+  }
+  return lines;
+}
+
+async function renderPoster() {
+  const canvas = document.querySelector('#deals-poster');
+  if (!canvas || !products.length) return;
+  const { drops, top, latestDate } = posterDrops();
+  const note = document.querySelector('#poster-note');
+  if (!top.length) {
+    if (note) note.textContent = 'No verified price drops in the current data, so no poster is generated — we never fill it with invented deals.';
+    canvas.hidden = true;
+    return;
+  }
+  const verified = products.filter((product) => product.offers.length);
+  const offerCount = verified.reduce((sum, product) => sum + product.offers.length, 0);
+  const storeCount = new Set(verified.flatMap((product) => product.offers.map((offer) => offer.store))).size;
+  posterMeta = { drops, top, latestDate, verified: verified.length, offerCount, storeCount };
+  try { await document.fonts.ready; } catch { /* fall back to system fonts */ }
+  const ctx = canvas.getContext('2d');
+  const W = 1080; const H = 1350;
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#1d1610'); bg.addColorStop(0.55, '#171310'); bg.addColorStop(1, '#2a1e10');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#c9a24b'; ctx.lineWidth = 3;
+  ctx.strokeRect(28, 28, W - 56, H - 56);
+  ctx.strokeStyle = 'rgba(201,162,75,.35)'; ctx.lineWidth = 1;
+  ctx.strokeRect(42, 42, W - 84, H - 84);
+
+  const logoSrc = document.querySelector('.brand img')?.src;
+  const logo = logoSrc ? await loadPosterImage(logoSrc) : null;
+  if (logo) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(118, 118, 54, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(logo, 64, 64, 108, 108);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(118, 118, 54, 0, Math.PI * 2);
+    ctx.strokeStyle = '#c9a24b'; ctx.lineWidth = 3; ctx.stroke();
+  }
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#d9ae55';
+  ctx.font = '800 30px Inter, sans-serif';
+  ctx.fillText('T E C H   V E R D I C T   I N D I A', 200, 108);
+  ctx.fillStyle = '#f6f1e7';
+  ctx.font = '700 46px Fraunces, Georgia, serif';
+  ctx.fillText('Gadget Price Tracker', 200, 160);
+
+  ctx.font = '700 60px Fraunces, Georgia, serif';
+  ctx.fillStyle = '#f6f1e7';
+  ctx.fillText('Recent verified', 64, 248);
+  ctx.fillStyle = '#d9ae55';
+  ctx.fillText('price drops', 64, 314);
+  ctx.font = '600 26px Inter, sans-serif';
+  ctx.fillStyle = '#cfc2a6';
+  ctx.fillText(`${drops.length} products below their previous record · top ${top.length} by % shown`, 64, 356);
+  ctx.fillText(`Records verified up to ${fmtDate(latestDate)} · poster generated ${fmtDate(todayIso())}`, 64, 392);
+
+  let y = 420;
+  for (const { product, drop } of top) {
+    const cardH = 136;
+    ctx.fillStyle = '#f6f1e7';
+    ctx.beginPath(); ctx.roundRect(64, y, W - 128, cardH, 24); ctx.fill();
+    // Thumbnail on white, contain-fit, never cropped.
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.roundRect(84, y + 14, 170, cardH - 28, 16); ctx.fill();
+    const thumb = product.image ? await loadPosterImage(imgSrc(product)) : null;
+    if (thumb) {
+      const scale = Math.min(150 / thumb.width, (cardH - 44) / thumb.height);
+      const tw = thumb.width * scale; const th = thumb.height * scale;
+      ctx.drawImage(thumb, 84 + (170 - tw) / 2, y + (cardH - th) / 2, tw, th);
+    }
+    const tx = 282;
+    ctx.fillStyle = '#221d15';
+    ctx.font = '800 33px Inter, sans-serif';
+    const nameLines = wrapCanvasText(ctx, product.name, 470, 2);
+    nameLines.forEach((line, index) => ctx.fillText(line, tx, y + 48 + index * 38));
+    ctx.font = '600 23px Inter, sans-serif';
+    ctx.fillStyle = '#655c4c';
+    const variantLines = wrapCanvasText(ctx, shortVariant(product.variant), 470, 1);
+    ctx.fillText(variantLines[0] || '', tx, y + 48 + nameLines.length * 38 + 4);
+    ctx.fillStyle = '#86600f';
+    const shortDate = (iso) => fmtDate(iso).replace(/ \d{4}$/, '');
+    const storeText = `${drop.prev.store} ${shortDate(drop.prev.date)} → ${drop.latest.store} ${shortDate(drop.latest.date)}${drop.sameStore ? '' : ' · other store'}`;
+    // Shrink to fit so both store names stay readable (never ellipsised away).
+    let storeFont = 20;
+    ctx.font = `600 ${storeFont}px Inter, sans-serif`;
+    while (ctx.measureText(storeText).width > 455 && storeFont > 14) {
+      storeFont -= 1;
+      ctx.font = `600 ${storeFont}px Inter, sans-serif`;
+    }
+    ctx.fillText(storeText, tx, y + cardH - 16);
+    // Price block, right aligned.
+    ctx.textAlign = 'right';
+    ctx.font = '700 27px Inter, sans-serif';
+    ctx.fillStyle = '#8a7d63';
+    const oldText = money(drop.prev.price);
+    ctx.fillText(oldText, W - 96, y + 52);
+    const oldWidth = ctx.measureText(oldText).width;
+    ctx.strokeStyle = '#8a7d63'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W - 96 - oldWidth, y + 43); ctx.lineTo(W - 96, y + 43); ctx.stroke();
+    ctx.font = '800 46px Inter, sans-serif';
+    ctx.fillStyle = '#137547';
+    ctx.fillText(money(drop.latest.price), W - 96, y + 104);
+    ctx.font = '800 25px Inter, sans-serif';
+    ctx.fillStyle = '#86600f';
+    ctx.fillText(`−${money(drop.amount)} (${drop.pct.toFixed(1)}%)`, W - 96, y + cardH - 8);
+    ctx.textAlign = 'left';
+    y += cardH + 12;
+  }
+
+  const footY = H - 150;
+  ctx.strokeStyle = 'rgba(201,162,75,.5)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(64, footY - 34); ctx.lineTo(W - 64, footY - 34); ctx.stroke();
+  ctx.font = '700 25px Inter, sans-serif';
+  ctx.fillStyle = '#f6f1e7';
+  ctx.fillText(`${verified.length} verified products · ${offerCount} offers · ${storeCount} trusted stores`, 64, footY);
+  ctx.font = '500 22px Inter, sans-serif';
+  ctx.fillStyle = '#cfc2a6';
+  ctx.fillText('Exact variant, named seller, verification date. Prices exclude bank, coupon & exchange offers.', 64, footY + 32);
+  ctx.fillText('“Other store” = a lower price found elsewhere — not proof the first store cut its price.', 64, footY + 62);
+  ctx.fillText('yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker', 64, footY + 92);
+  canvas.dataset.ready = 'true';
+  canvas.dataset.drops = String(drops.length);
+  canvas.dataset.latestDate = latestDate;
+  if (note) {
+    note.textContent = `Built from real records: ${drops.length} products have a latest verified record below the previous one; the top ${top.length} by % from the last 3 record days (up to ${fmtDate(latestDate)}) are shown, with both stores and dates. A different store means a lower price found elsewhere — not proof the first store cut its price.`;
+  }
+}
+
+function posterShareText() {
+  if (!posterMeta) return '';
+  const lines = posterMeta.top.map(({ product, drop }) =>
+    `• ${product.name}: ${money(drop.prev.price)} (${drop.prev.store}, ${fmtDate(drop.prev.date)}) → ${money(drop.latest.price)} (${drop.latest.store}, ${fmtDate(drop.latest.date)}) −${drop.pct.toFixed(1)}%${drop.sameStore ? '' : ' (lower price at another store)'}`);
+  return `Tech Verdict India Gadget Price Tracker — recent verified price drops (records up to ${fmtDate(posterMeta.latestDate)}):\n${lines.join('\n')}\n${posterMeta.verified} verified products · ${posterMeta.offerCount} offers · ${posterMeta.storeCount} trusted stores. Prices exclude bank/coupon/exchange offers.\nhttps://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/#drops`;
+}
+
+function initPosterButtons() {
+  const canvas = document.querySelector('#deals-poster');
+  const download = document.querySelector('#poster-download');
+  const share = document.querySelector('#poster-share');
+  if (!canvas || !download || !share) return;
+  download.addEventListener('click', () => {
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `tech-verdict-price-drops-${posterMeta?.latestDate || todayIso()}.png`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }, 'image/png');
+  });
+  share.addEventListener('click', async () => {
+    const text = posterShareText();
+    // Prefer the native share sheet with the PNG attached (WhatsApp can be
+    // picked there); otherwise hand off to WhatsApp with the text and let
+    // the user attach the downloaded poster.
+    try {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (blob && navigator.canShare) {
+        const file = new File([blob], `tech-verdict-price-drops-${posterMeta?.latestDate || todayIso()}.png`, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text, title: 'Tech Verdict India — price drops' });
+          return;
+        }
+      }
+    } catch { /* share cancelled/unavailable: fall through to WhatsApp link */ }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+}
+
 function renderSummary(data) {
   const verified = products.filter((product) => product.offers.length);
   const allOffers = verified.flatMap((product) => product.offers);
   const stores = [...new Set(allOffers.map((offer) => offer.store))];
-  const latest = verified.map((product) => new Date(bestOffer(product).verified_at)).sort((a, b) => b - a)[0];
+  // Keep the latest verification as its original local-date string:
+  // converting through toISOString() (UTC) would shift an early-morning IST
+  // verification to the previous calendar day in the freshness pill.
+  const latestIso = allOffers.map((offer) => offer.verified_at).filter(Boolean).sort().at(-1);
+  const latest = latestIso ? new Date(latestIso) : null;
   document.querySelector('#verified-count').textContent = verified.length;
   document.querySelector('#catalog-line').textContent = verified.length === products.length
     ? `of ${products.length} catalog products — every one priced`
@@ -801,10 +1256,13 @@ function renderSummary(data) {
   document.querySelector('#stat-multi').textContent =
     verified.filter((product) => new Set(product.offers.map((offer) => offer.store)).size >= 2).length;
   if (latest) {
-    const days = calendarDaysAgo(latest.toISOString());
-    const when = days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+    const days = calendarDaysAgo(latestIso);
+    // Calendar-day label from the verification date itself (IST date in the
+    // data). A negative value only happens for a visitor whose local date
+    // is still behind IST — then show the plain date, never "today".
+    const when = days < 0 ? '' : days === 0 ? 'today · ' : days === 1 ? 'yesterday · ' : `${days} days ago · `;
     const pill = document.querySelector('#last-updated');
-    pill.innerHTML = `<span class="fresh-dot" aria-hidden="true"></span>Prices last verified ${when} · ${latest.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    pill.innerHTML = `<span class="fresh-dot" aria-hidden="true"></span>Prices last verified ${when}${fmtDate(latestIso)}`;
     pill.classList.toggle('stale', days > 7);
   }
   // Categories biggest-first so bars and chips read in a meaningful order.
@@ -882,6 +1340,7 @@ const SKELETON_MIN_MS = 420;
             price: offer.listed_price,
             store: offer.store,
             savedAt: entry?.savedAt || todayIso(),
+            target: entry?.target ?? null,
           });
           watchlistChanged = true;
         }
@@ -891,6 +1350,8 @@ const SKELETON_MIN_MS = 420;
     renderSummary(data);
     render(true);
     renderDrops();
+    initPosterButtons();
+    renderPoster();
     // ItemList structured data from the real catalog (names/links only —
     // no prices or ratings are claimed here).
     const itemList = document.createElement('script');

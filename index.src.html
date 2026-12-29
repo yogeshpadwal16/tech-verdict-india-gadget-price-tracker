@@ -201,7 +201,20 @@
       <div id="recent-drops" class="drops-list"></div>
       <div class="drops-actions">
         <button type="button" id="drops-view-all" class="button small" hidden>View all recent drops</button>
-        <p class="alerts-note">Watchlist alerts work on this device only: star a product and its best in-stock price is saved in this browser. When you visit again, any drop below the saved price is shown here. No email or push alert is sent.</p>
+        <p class="alerts-note">Watchlist alerts work on this device only: star a product and its best in-stock price is saved in this browser; open its details to set a target price. When you visit again, drops below the saved price and target hits are flagged here, with an optional browser notification while you visit. No email or background push alert is sent.</p>
+      </div>
+      <div class="poster-wrap">
+        <div class="poster-copy">
+          <p class="eyebrow">Share the drops</p>
+          <h3>Daily deals poster</h3>
+          <p id="poster-note">Building the poster from the latest verified drop records…</p>
+          <div class="poster-actions">
+            <button type="button" id="poster-download" class="button primary small">Download PNG (1080 × 1350)</button>
+            <button type="button" id="poster-share" class="button small">Share on WhatsApp</button>
+          </div>
+          <p class="poster-hint">On phones, Share opens the share sheet with the poster attached (pick WhatsApp there). On desktop, WhatsApp opens with the drop details as text — attach the downloaded PNG to send the poster itself.</p>
+        </div>
+        <canvas id="deals-poster" class="deals-poster" width="1080" height="1350" role="img" aria-label="Poster of the biggest recent verified gadget price drops, with stores, dates and prices"></canvas>
       </div>
     </section>
 

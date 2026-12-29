@@ -2351,3 +2351,77 @@ dialog::backdrop{animation:backdrop-in .3s ease}
   html.js .reveal,html.js .reveal.in{opacity:1;transform:none;transition:none}
   .sk-media,.sk-line{animation:none;background:var(--surface-2)}
 }
+
+/* --- Premium steps 4-10 (2026-12-30): history depth, target alerts,
+   best time to buy, compare score bars, daily deals poster --- */
+
+/* History range selector + stats */
+.history-ranges{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.history-range-btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-weight:750;cursor:pointer}
+.history-range-btn:hover{border-color:var(--gold);color:var(--gold-strong)}
+.history-range-btn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-strong)}
+.history-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:12px 0;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.history-stats>span{display:grid;gap:2px;padding:12px 14px;background:var(--surface);min-width:0}
+.history-stats small{color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.history-stats b{font-size:1.15rem;letter-spacing:-.02em}
+.history-stats>span small:last-child{text-transform:none;letter-spacing:0;font-weight:600}
+@media(max-width:640px){.history-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Best time to buy */
+.best-time{padding:16px 18px;margin:14px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface-2)}
+.best-time h4{margin:0 0 8px;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.best-time p{margin:0 0 8px;color:var(--muted);line-height:1.65}
+.best-time p:last-child{margin-bottom:0}
+.best-time b{color:var(--ink)}
+.best-time-label{padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:850;background:var(--gold-soft);color:var(--gold-strong)}
+.best-time.good{border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:var(--green-soft)}
+.best-time.good .best-time-label{background:var(--green);color:#fff}
+html[data-theme="dark"] .best-time.good .best-time-label{color:#0d2417}
+.best-time.high{border-color:color-mix(in srgb,var(--amber) 55%,var(--line));background:var(--amber-soft)}
+.best-time.high .best-time-label{background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 50%,transparent)}
+
+/* Target price */
+.target-box p{margin:0 0 10px}
+.target-status{padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--muted);line-height:1.55}
+.target-status b{color:var(--ink)}
+.target-status.hit{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.target-status.hit b{color:var(--green)}
+.target-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.target-form label{flex:1 1 180px}
+.target-hit-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:.8rem;font-weight:850;border:1px solid color-mix(in srgb,var(--green) 45%,transparent)}
+
+/* Watchlist alert panel */
+.alert-panel-note{margin:0 0 10px;color:var(--muted);font-size:.92rem;line-height:1.55}
+.alert-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in srgb,var(--green) 45%,transparent);color:var(--green);font-weight:800;font-size:.84rem}
+.alert-chip.target{background:var(--green);color:#fff}
+html[data-theme="dark"] .alert-chip.target{color:#0d2417}
+.alert-actions{display:flex;flex-wrap:wrap;gap:8px}
+.alert-panel-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* Compare score bars + sticky row labels */
+.compare-table th[scope="row"]{position:sticky;left:0;z-index:2;background:var(--surface);min-width:118px;box-shadow:1px 0 0 var(--line)}
+.compare-table td{min-width:168px}
+.score-bar{display:block;height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.score-bar>span{display:block;height:100%;border-radius:999px;background:var(--gold)}
+.score-bar.price-bar>span{background:var(--green)}
+.score-bar.discount-bar>span{background:var(--gold)}
+.score-bar.verdict-buy>span{background:var(--green)}
+.score-bar.verdict-wait>span{background:var(--amber)}
+.score-bar.verdict-skip>span{background:var(--red)}
+.score-bar-label{display:block;color:var(--muted);font-size:.88rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .compare-table th[scope="row"]{min-width:96px}
+  .compare-table td{min-width:150px}
+}
+
+/* Daily deals poster */
+.poster-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:clamp(20px,4vw,44px);align-items:start;margin-top:34px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(175deg,var(--surface),var(--surface-2));box-shadow:var(--shadow-card)}
+.poster-copy h3{margin:0 0 10px;font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em}
+.poster-copy p{color:var(--muted);line-height:1.65}
+.poster-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.poster-hint{font-size:.9rem}
+.deals-poster{width:100%;height:auto;display:block;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);background:#171310}
+@media(max-width:860px){
+  .poster-wrap{grid-template-columns:1fr}
+  .deals-poster{max-width:440px;margin:0 auto}
+}

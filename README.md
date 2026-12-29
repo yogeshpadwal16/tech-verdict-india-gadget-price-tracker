@@ -46,7 +46,7 @@ stock and verification date on every price, and one clear
 
 ---
 
-## Honest counts (29 Dec 2026)
+## Honest counts (30 Dec 2026)
 
 - **253 verified products · 466 verified price offers · 22 trusted stores**
 - Smartphones 100 · Earbuds & Headphones 50 · Smartwatches 32 ·
@@ -56,8 +56,9 @@ stock and verification date on every price, and one clear
   single-store** where no exact-variant second-store price could be
   page-verified (some colours/variants are single-store only; prices that
   could not be read on the store product page were dropped, not guessed)
-- 177 offers verified on 29 Dec 2026; anything not re-verified keeps its
-  honest older date and is flagged — never dressed up as today's
+- 365 offers verified on 29 Dec 2026 and 22 on 30 Dec 2026; anything not
+  re-verified keeps its honest older date and is flagged — never dressed
+  up as today's
 - Every product has an exact-variant image; every price has store, seller,
   direct link, stock and verification date
 
@@ -68,9 +69,10 @@ stock and verification date on every price, and one clear
 | **BUY / WAIT / SKIP verdict** | Computed live from store comparison, seller trust, warranty, stock and freshness, with score + plain reasons. MRP discount never decides |
 | **Exact-variant comparison** | Model, RAM/storage, size and colour must match before any comparison — colour mismatches are rejected, not mixed |
 | **Effective-price calculator** | Bank, coupon, exchange, EMI and delivery shown separately — no single "after offers" number |
-| **Price history + drops** | Only real verified records; a lower price at another store is labelled as such, never claimed as a store price cut |
-| **Watchlist alerts** | On-device: star a product, get drop flags on your next visit (no email/push yet) |
-| **Compare up to 3** | Side by side with verdict badges and lowest-price highlight |
+| **Price history + drops** | Range graph (7/14/30 days/all tracked) with real check/day counts, lowest/highest/latest and a best-time-to-buy percentile once ≥3 checks across ≥3 days exist; only real verified records, and a lower price at another store is labelled as such, never claimed as a store price cut |
+| **Watchlist + target alerts** | On-device: star a product and/or set a target price; drops and target hits are flagged on your next visit, with optional browser notification while visiting and WhatsApp share (no email/background push) |
+| **Daily deals poster** | 1080×1350 PNG poster auto-built from real verified drop records (both stores/dates named), with download + WhatsApp share |
+| **Compare up to 3** | Side by side with verdict badges, lowest-price highlight and score bars (price vs lowest, % off MRP, verdict score) with sticky row labels on mobile |
 | **Filters + sort** | Search, category, brand, store, price range, verdict; sort by price, discount, freshness, score, drop |
 | **Light + dark mode** | Saved preference, mobile menu, keyboard accessible |
 
@@ -126,8 +128,8 @@ rebuilds it.
 - [x] Verdict engine, price history, drops, watchlist, compare, dark mode
 - [x] Daily refresh (Actions + manual verification), data + functional tests
 - [ ] Second-store coverage for the remaining 40 single-store products
-- [ ] Multi-date history depth (builds daily from publish)
-- [ ] Email/push price-drop alerts (needs a backend; on-device alerts live)
+- [~] Multi-date history depth: tracking since 26 Dec 2026 (4–5 days); range graph + best-time percentile live, depth builds daily
+- [ ] Email/background-push price-drop alerts (needs a backend; on-device target alerts + browser notification on visit live)
 - [ ] Amazon.in offers (blocked during checks so far — honestly zero today)
 
 ## Sister project
