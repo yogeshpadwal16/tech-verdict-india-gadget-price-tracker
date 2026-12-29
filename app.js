@@ -52,8 +52,13 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '
 const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
 const imgSrc = (product) => (window.__IMAGES__ && window.__IMAGES__[product.id]) || product.image;
 const inStock = (offer) => !/out of stock|sold out/i.test(offer.stock);
+// Best = cheapest confirmed in-stock offer first; "check pincode" and
+// out-of-stock offers rank below it (same order the verdict engine uses,
+// so the card, detail view and verdict reasons always name the same store).
 const bestOffer = (product) => product.offers.length
-  ? [...product.offers].sort((a, b) => (inStock(b) - inStock(a)) || (a.listed_price - b.listed_price))[0]
+  ? [...product.offers].sort((a, b) =>
+      ({ in: 0, check: 1, out: 2 }[stockState(a)] - { in: 0, check: 1, out: 2 }[stockState(b)])
+      || (a.listed_price - b.listed_price))[0]
   : null;
 const discountPct = (offer) => (offer && offer.mrp > offer.listed_price)
   ? Math.round((1 - offer.listed_price / offer.mrp) * 100)
@@ -227,21 +232,32 @@ function cardHtml(product) {
   const drop = recentDrop(product);
   const watched = watchlist.has(product.id);
   const compared = compareSet.has(product.id);
+  const verdict = verdictFor(product);
+  const others = offer
+    ? product.offers.filter((item) => item !== offer)
+        .sort((a, b) => a.listed_price - b.listed_price)
+    : [];
+  const stockCls = offer ? stockState(offer) : '';
   return `
     <article class="card">
       <div class="card-media">
         ${product.image ? `<img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" loading="lazy" onerror="this.remove()">` : `<div class="initials" aria-hidden="true">${esc(initials(product.brand))}</div>`}
-        ${(() => { const v = verdictFor(product); return `<span class="badge ${v.verdict.toLowerCase()}" title="${esc(v.reasons[0])}">${v.verdict}</span>`; })()}
+        <span class="badge ${verdict.verdict.toLowerCase()}" title="Verdict ${verdict.verdict}, score ${verdict.score}/100 — ${esc(verdict.reasons[0])}">${verdict.verdict} · ${verdict.score}</span>
       </div>
+      <p class="card-category">${esc(product.category)}</p>
       <h3>${esc(product.name)}</h3>
-      <div class="meta">${esc(product.category)}<br>${esc(product.variant)}</div>
+      <div class="meta">${esc(product.variant)}</div>
       <div class="price-block">
         ${offer ? `
           <div class="price-row">
             <span class="price">${money(offer.listed_price)}</span>
             ${off ? `<span class="mrp">${money(offer.mrp)}</span><span class="off">${off}% off MRP</span>` : ''}
           </div>
-          <div class="price-sub">Best at ${esc(offer.store)} • ${esc(offer.stock)}<br><span class="fresh ${fresh.cls}">${esc(fresh.label)}</span>${product.offers.length > 1 ? `<br>Also ${product.offers.filter((item) => item !== offer).map((item) => `${money(item.listed_price)} at ${esc(item.store)}`).join(' • ')}` : ''}</div>
+          <div class="price-sub">
+            <span class="store-line"><span class="stock-dot ${stockCls}" aria-hidden="true"></span>Best at <b>${esc(offer.store)}</b> · ${esc(offer.stock)}</span>
+            <span class="fresh-pill ${fresh.cls}">${esc(fresh.label)}</span>
+            ${others.length ? `<span class="also-line">Also ${money(others[0].listed_price)} at ${esc(others[0].store)}${others.length > 1 ? ` · +${others.length - 1} more store${others.length > 2 ? 's' : ''} in details` : ''}</span>` : '<span class="also-line">Only one trusted store tracked so far</span>'}
+          </div>
           ${drop ? `<div class="drop-line">Latest record −${money(drop.amount)}: ${money(drop.prev.price)} ${esc(drop.prev.store)} (${esc(fmtDate(drop.prev.date))}) → ${money(drop.latest.price)} ${esc(drop.latest.store)} (${esc(fmtDate(drop.latest.date))})</div>` : ''}
         ` : `
           <div class="pending-price">Price verification pending</div>
@@ -249,9 +265,9 @@ function cardHtml(product) {
         `}
       </div>
       <div class="card-actions">
-        <button type="button" class="details-button" data-product="${esc(product.id)}">Details</button>
-        <button type="button" class="ghost-button" data-watch="${esc(product.id)}" aria-pressed="${watched}" aria-label="${watched ? 'Remove from' : 'Add to'} watchlist: ${esc(product.name)}"><span aria-hidden="true">${watched ? '★' : '☆'}</span> Watch</button>
-        <button type="button" class="ghost-button" data-compare="${esc(product.id)}" aria-pressed="${compared}" aria-label="${compared ? 'Remove from' : 'Add to'} comparison: ${esc(product.name)}">Compare</button>
+        <button type="button" class="details-button" data-product="${esc(product.id)}" aria-label="Open details, all store prices and verdict reasons: ${esc(product.name)}">View details</button>
+        <button type="button" class="ghost-button" data-watch="${esc(product.id)}" aria-pressed="${watched}" aria-label="${watched ? 'Remove from' : 'Add to'} watchlist: ${esc(product.name)}"><span aria-hidden="true">${watched ? '★' : '☆'}</span> ${watched ? 'Watching' : 'Watch'}</button>
+        <button type="button" class="ghost-button" data-compare="${esc(product.id)}" aria-pressed="${compared}" aria-label="${compared ? 'Remove from' : 'Add to'} comparison (up to 3 products): ${esc(product.name)}">${compared ? '✓ Comparing' : '+ Compare'}</button>
       </div>
     </article>`;
 }
@@ -264,9 +280,12 @@ function render(resetLimit = false) {
   grid.innerHTML = shown.map(cardHtml).join('');
   empty.hidden = visible.length !== 0;
   resultCount.textContent = visible.length
-    ? `Showing ${shown.length} of ${visible.length} products`
-    : 'No products match';
+    ? `Showing ${shown.length} of ${visible.length} products${visible.length === products.length ? ' in the catalog' : ' matching your filters'}`
+    : 'No products match your filters';
   loadMore.hidden = visible.length <= visibleLimit;
+  if (!loadMore.hidden) {
+    loadMore.textContent = `Load more products (${visible.length - shown.length} remaining)`;
+  }
   document.querySelectorAll('#category-chips .chip').forEach((chip) => {
     chip.classList.toggle('active', chip.dataset.category === category.value);
   });
@@ -335,18 +354,30 @@ function openDetail(id, pushHash = true) {
   if (!product) return;
   const offer = bestOffer(product);
   const watched = watchlist.has(product.id);
+  const verdict = verdictFor(product);
+  const sortedOffers = [...product.offers].sort((a, b) =>
+    ({ in: 0, check: 1, out: 2 }[stockState(a)] - { in: 0, check: 1, out: 2 }[stockState(b)])
+    || (a.listed_price - b.listed_price));
   detailBody.innerHTML = `
     <p class="eyebrow">${esc(product.category)} • ${esc(product.brand)}</p>
     <h2 id="detail-title">${esc(product.name)}</h2>
     ${product.image ? `<div class="detail-media"><img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" onerror="this.parentElement.remove()"></div>` : ''}
     <p class="detail-meta"><strong>Variant:</strong> ${esc(product.variant)}<br>
-    <strong>Status:</strong> ${esc(product.status)}<br>
-    <strong>Verdict: ${verdictFor(product).verdict}</strong> (score ${verdictFor(product).score}/100)</p>
-    <ul class="verdict-reasons">${verdictFor(product).reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
-    ${product.offers.length ? [...product.offers].sort((a, b) => (inStock(b) - inStock(a)) || (a.listed_price - b.listed_price)).map((item, index) => `
-      <div class="offer-card">
+    <strong>Status:</strong> ${esc(product.status)}</p>
+    <div class="verdict-banner ${verdict.verdict.toLowerCase()}">
+      <span class="verdict-word">${verdict.verdict}</span>
+      <span class="verdict-score">Score ${verdict.score}/100</span>
+      <ul class="verdict-reasons">${verdict.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    </div>
+    <div class="detail-actions detail-top-actions">
+      <button type="button" class="button small" data-watch="${esc(product.id)}" aria-pressed="${watched}">${watched ? '★ Watching — tap to remove' : '☆ Watch this price'}</button>
+      <button type="button" class="button small" id="copy-link">Copy link to this product</button>
+    </div>
+    <h3>Store prices (${product.offers.length})</h3>
+    ${product.offers.length ? sortedOffers.map((item, index) => `
+      <div class="offer-card${index === 0 ? ' best' : ''}">
         <div class="price-row">
-          <span class="price">${money(item.listed_price)}</span>${index === 0 && product.offers.length > 1 ? '<span class="off">Best price</span>' : ''}
+          <span class="price">${money(item.listed_price)}</span>${index === 0 ? '<span class="best-pill">Best price</span>' : ''}
           ${discountPct(item) ? `<span class="mrp">${money(item.mrp)}</span><span class="off">${discountPct(item)}% off MRP</span>` : ''}
         </div>
         <div class="offer-grid">
@@ -354,13 +385,11 @@ function openDetail(id, pushHash = true) {
           <span>Seller: <b>${esc(item.seller)}</b></span>
           <span>Stock: <b>${esc(item.stock)}</b></span>
           <span>Warranty: <b>${esc(item.warranty)}</b></span>
-          <span class="fresh ${freshness(item).cls}">${esc(freshness(item).label)}</span>
+          <span class="fresh-pill ${freshness(item).cls}">${esc(freshness(item).label)}</span>
         </div>
         <p class="detail-meta">${esc(item.offer_notes)}</p>
         <div class="detail-actions">
-          <a class="button primary small" href="${esc(item.url)}" target="_blank" rel="noopener">View at ${esc(item.store)}</a>
-          <button type="button" class="button small" data-watch="${esc(product.id)}" aria-pressed="${watched}">${watched ? '★ Watching' : '☆ Watch price'}</button>
-          <button type="button" class="button small" id="copy-link">Copy product link</button>
+          <a class="button primary small" href="${esc(item.url)}" target="_blank" rel="noopener">Open this product at ${esc(item.store)} ↗</a>
         </div>
       </div>`).join('') : '<p class="detail-meta">No verified price yet. We do not show a price until the exact variant, store, seller, stock, direct link, offer terms and date are verified.</p>'}
     <p class="detail-meta watch-note">${watched
@@ -426,22 +455,25 @@ function updateCompareTray() {
 function openCompare() {
   const selected = [...compareSet].map((id) => products.find((item) => item.id === id)).filter(Boolean);
   if (selected.length < 2) return;
-  const row = (label, value) => `<tr><th>${esc(label)}</th>${selected.map((product) => `<td>${value(product)}</td>`).join('')}</tr>`;
+  const row = (label, value) => `<tr><th scope="row">${esc(label)}</th>${selected.map((product) => `<td>${value(product)}</td>`).join('')}</tr>`;
+  const prices = selected.map((p) => bestOffer(p)?.listed_price).filter(Number.isFinite);
+  const lowest = prices.length ? Math.min(...prices) : null;
   compareBody.innerHTML = `
-    <p class="eyebrow">Side by side</p>
+    <p class="eyebrow">Side by side · ${selected.length} products</p>
     <h2 id="compare-title">Compare products</h2>
     <div class="table-scroll"><table class="compare-table">
-      <tr><th></th>${selected.map((product) => `<td>${product.image ? `<img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" onerror="this.remove()"><br>` : ''}<b>${esc(product.name)}</b></td>`).join('')}</tr>
+      <tr><th scope="row"><span class="sr-only">Product</span></th>${selected.map((product) => `<td class="compare-head">${product.image ? `<img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" onerror="this.remove()"><br>` : ''}<b>${esc(product.name)}</b><br><button type="button" class="compare-open-detail" data-product="${esc(product.id)}">Open details →</button></td>`).join('')}</tr>
+      ${row('Verdict', (p) => { const v = verdictFor(p); return `<span class="badge ${v.verdict.toLowerCase()}">${v.verdict} · ${v.score}/100</span>`; })}
       ${row('Variant', (p) => esc(p.variant))}
       ${row('Category', (p) => esc(p.category))}
-      ${row('Listed price', (p) => bestOffer(p) ? `<b>${money(bestOffer(p).listed_price)}</b>` : 'Pending')}
+      ${row('Best price', (p) => bestOffer(p) ? `<span class="compare-price">${money(bestOffer(p).listed_price)}</span>${bestOffer(p).listed_price === lowest && selected.length > 1 ? ' <span class="best-pill">Lowest here</span>' : ''}` : 'Pending')}
       ${row('MRP', (p) => bestOffer(p) ? money(bestOffer(p).mrp) : '—')}
       ${row('Off MRP', (p) => bestOffer(p) && discountPct(bestOffer(p)) ? `${discountPct(bestOffer(p))}%` : '—')}
       ${row('Store', (p) => bestOffer(p) ? esc(bestOffer(p).store) : '—')}
       ${row('Seller', (p) => bestOffer(p) ? esc(bestOffer(p).seller) : '—')}
       ${row('Warranty', (p) => bestOffer(p) ? esc(bestOffer(p).warranty) : '—')}
-      ${row('Verified', (p) => bestOffer(p) ? esc(freshness(bestOffer(p)).label) : '—')}
-      ${row('Verdict', (p) => `${verdictFor(p).verdict} (${verdictFor(p).score}/100)`)}
+      ${row('Verified', (p) => bestOffer(p) ? `<span class="fresh-pill ${freshness(bestOffer(p)).cls}">${esc(freshness(bestOffer(p)).label)}</span>` : '—')}
+      ${row('Stores tracked', (p) => `${p.offers.length}`)}
     </table></div>
     <p class="detail-meta">MRP discount alone never decides the verdict. Compare the exact variant, seller, warranty and effective price after offers.</p>`;
   if (!compareDialog.open) compareDialog.showModal();
@@ -492,8 +524,9 @@ function renderDrops() {
         <ul class="drops-rows">
           ${drops.map(({ product, entry, offer, amount }) => `
             <li class="drop-row watch">
+              ${product.image ? `<img class="drop-thumb" src="${esc(imgSrc(product))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
               <div class="drop-main">
-                <button type="button" class="drop-name" data-product="${esc(product.id)}">${esc(product.name)}</button>
+                <button type="button" class="drop-name" data-product="${esc(product.id)}" aria-label="Open details: ${esc(product.name)}">${esc(product.name)} <span class="drop-open" aria-hidden="true">Details →</span></button>
                 <span class="drop-meta">Saved ${money(entry.price)}${entry.savedAt ? ` on ${esc(fmtDate(entry.savedAt))}` : ''} → now <b>${money(offer.listed_price)}</b> at ${esc(offer.store)} (${esc(offer.stock)})</span>
               </div>
               <span class="drop-saving">−${money(amount)}</span>
@@ -504,7 +537,7 @@ function renderDrops() {
   } else if (watchlist.size) {
     watchBox.innerHTML = '<p class="drops-empty">No drops below your saved watchlist prices yet. This is checked on this device each time you visit.</p>';
   } else {
-    watchBox.innerHTML = '<p class="drops-empty">Star any product to watch its price on this device.</p>';
+    watchBox.innerHTML = '<p class="drops-empty">☆ Your watchlist is empty. Tap <b>Watch</b> on any product below and its price is saved on this device; a later drop shows up here.</p>';
   }
   const recent = products
     .map((product) => ({ product, drop: recentDrop(product) }))
@@ -517,8 +550,9 @@ function renderDrops() {
   }
   recentBox.innerHTML = `<ul class="drops-rows">${recent.slice(0, 6).map(({ product, drop }) => `
     <li class="drop-row">
+      ${product.image ? `<img class="drop-thumb" src="${esc(imgSrc(product))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       <div class="drop-main">
-        <button type="button" class="drop-name" data-product="${esc(product.id)}">${esc(product.name)}</button>
+        <button type="button" class="drop-name" data-product="${esc(product.id)}" aria-label="Open details: ${esc(product.name)}">${esc(product.name)} <span class="drop-open" aria-hidden="true">Details →</span></button>
         <span class="drop-meta">${money(drop.prev.price)} at ${esc(drop.prev.store)} (${esc(fmtDate(drop.prev.date))}) → <b>${money(drop.latest.price)}</b> at ${esc(drop.latest.store)} (${esc(fmtDate(drop.latest.date))})${drop.sameStore ? '' : ' • lower price found at another store'}</span>
       </div>
       <span class="drop-saving">−${money(drop.amount)} (${drop.pct.toFixed(1)}%)</span>
@@ -616,7 +650,10 @@ if (emptyClear) emptyClear.addEventListener('click', clearFilters);
 const themeToggle = document.querySelector('#theme-toggle');
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
+  themeToggle.innerHTML = theme === 'dark'
+    ? '☀ <span class="btn-word">Light</span>'
+    : '☾ <span class="btn-word">Dark</span>';
+  themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
   localStorage.setItem('tvi-theme', theme);
 }
@@ -625,6 +662,23 @@ applyTheme(localStorage.getItem('tvi-theme') ||
 themeToggle.addEventListener('click', () => {
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 });
+
+// Mobile menu: nav links live in a dropdown panel under the topbar.
+const menuToggle = document.querySelector('#menu-toggle');
+const primaryNav = document.querySelector('#primary-nav');
+if (menuToggle && primaryNav) {
+  const setMenu = (open) => {
+    primaryNav.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuToggle.innerHTML = open
+      ? '× <span class="btn-word">Close</span>'
+      : '☰ <span class="btn-word">Menu</span>';
+  };
+  menuToggle.addEventListener('click', () => setMenu(!primaryNav.classList.contains('open')));
+  primaryNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
+}
 
 const calcForm = document.querySelector('#calc-form');
 const calcOutput = document.querySelector('#calc-output');
@@ -652,30 +706,34 @@ function renderSummary(data) {
   const stores = [...new Set(allOffers.map((offer) => offer.store))];
   const latest = verified.map((product) => new Date(bestOffer(product).verified_at)).sort((a, b) => b - a)[0];
   document.querySelector('#verified-count').textContent = verified.length;
-  document.querySelector('#catalog-line').textContent = `${products.length} catalog products`;
+  document.querySelector('#catalog-line').textContent = verified.length === products.length
+    ? `of ${products.length} catalog products — every one priced`
+    : `of ${products.length} catalog products`;
   document.querySelector('#stat-verified').textContent = allOffers.length;
   document.querySelector('#stat-stores').textContent = stores.length;
   document.querySelector('#stat-brands').textContent = new Set(products.map((product) => product.brand)).size;
-  document.querySelector('#stat-pending').textContent = products.length - verified.length;
+  document.querySelector('#stat-multi').textContent =
+    verified.filter((product) => new Set(product.offers.map((offer) => offer.store)).size >= 2).length;
   if (latest) {
-    document.querySelector('#last-updated').textContent =
-      `Last verified ${latest.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    const days = Math.floor((Date.now() - latest) / 86400000);
+    const when = days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+    const pill = document.querySelector('#last-updated');
+    pill.innerHTML = `<span class="fresh-dot" aria-hidden="true"></span>Prices last verified ${when} · ${latest.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    pill.classList.toggle('stale', days > 7);
   }
-  const categories = [...new Set(products.map((product) => product.category))];
-  const maxCount = Math.max(...categories.map((name) =>
-    verified.filter((product) => product.category === name).length));
-  document.querySelector('#category-bars').innerHTML = categories.map((name) => {
-    const count = verified.filter((product) => product.category === name).length;
-    if (!count) return '';
-    return `<div class="category-bar"><span>${esc(name)}</span><b>${count}</b>
-      <span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.round(count / maxCount * 100)}%"></span></span></div>`;
-  }).join('');
+  // Categories biggest-first so bars and chips read in a meaningful order.
+  const categoryCounts = [...new Set(products.map((product) => product.category))]
+    .map((name) => ({ name, count: verified.filter((product) => product.category === name).length }))
+    .filter((item) => item.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const maxCount = Math.max(...categoryCounts.map((item) => item.count));
+  document.querySelector('#category-bars').innerHTML = categoryCounts.map(({ name, count }) =>
+    `<div class="category-bar"><span>${esc(name)}</span><b>${count}</b>
+      <span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.round(count / maxCount * 100)}%"></span></span></div>`).join('');
   document.querySelector('#category-chips').innerHTML =
-    [`<button type="button" class="chip active" data-category="All">All <span class="chip-count">${verified.length}</span></button>`]
-      .concat(categories.map((name) => {
-        const count = verified.filter((product) => product.category === name).length;
-        return count ? `<button type="button" class="chip" data-category="${esc(name)}">${esc(name)} <span class="chip-count">${count}</span></button>` : '';
-      })).join('');
+    [`<button type="button" class="chip active" data-category="All">All products <span class="chip-count">${verified.length}</span></button>`]
+      .concat(categoryCounts.map(({ name, count }) =>
+        `<button type="button" class="chip" data-category="${esc(name)}">${esc(name)} <span class="chip-count">${count}</span></button>`)).join('');
   document.querySelectorAll('#category-chips .chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       category.value = chip.dataset.category;

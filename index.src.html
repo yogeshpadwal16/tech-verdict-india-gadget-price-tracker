@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tech Verdict India Gadget Price Tracker</title>
   <meta name="description" content="Trusted India prices for smartphones, gadgets and accessories — effective price, offer breakup, price history and BUY / WAIT / SKIP verdict.">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#f6f1e7">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/">
   <meta property="og:title" content="Tech Verdict India Gadget Price Tracker">
   <meta property="og:description" content="Not the cheapest price. The real effective price — verified from big stores and official brand stores only.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/">
-  <meta property="og:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/docs/og.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
+  <meta property="og:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/docs/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tech Verdict India logo">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tech Verdict India Gadget Price Tracker">
   <meta name="twitter:description" content="Not the cheapest price. The real effective price — verified from big stores and official brand stores only.">
-  <meta name="twitter:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/docs/og.png">
+  <meta name="twitter:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/docs/og.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,11 +31,14 @@
     "publisher": {
       "@type": "Organization",
       "name": "Tech Verdict India",
-      "logo": "https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/docs/og.png"
+      "logo": "https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/docs/og.png"
     }
   }
   </script>
   <link rel="icon" href="assets/logo-web.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -45,15 +48,17 @@
       <img src="assets/logo-web.png" alt="Tech Verdict India logo">
       <span><strong>Tech Verdict India</strong><small>Gadget Price Tracker</small></span>
     </a>
-    <nav aria-label="Primary">
-      <a href="#products">Products</a>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="#products">All products</a>
       <a href="#drops">Price drops</a>
-      <a href="#calculator">Effective price</a>
+      <a href="#calculator">Price calculator</a>
       <a href="#trust">Trust rules</a>
+      <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC tracker <span aria-hidden="true">↗</span></a>
     </nav>
     <div class="topbar-actions">
-      <button type="button" id="watchlist-top" class="icon-button" aria-label="Show watchlist">Watchlist <span id="watchlist-count" class="count-pill">0</span></button>
-      <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle dark mode" aria-pressed="false">Dark</button>
+      <button type="button" id="watchlist-top" class="icon-button" aria-label="Show my watchlist"><span aria-hidden="true">★</span> <span class="btn-word">Watchlist</span> <span id="watchlist-count" class="count-pill">0</span></button>
+      <button type="button" id="theme-toggle" class="icon-button" aria-label="Switch to dark mode" aria-pressed="false">☾ <span class="btn-word">Dark</span></button>
+      <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true">☰</span> <span class="btn-word">Menu</span></button>
     </div>
   </header>
 
@@ -65,25 +70,32 @@
         <p class="lead">Bank offers, exchange, EMI, seller, warranty and price history — everything separate, clear and verified. No verdict on a fake discount.</p>
         <label class="hero-search">
           <span class="sr-only">Search products</span>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <input id="hero-search" type="search" placeholder="Search phone, earbuds, charger…" autocomplete="off">
         </label>
+        <p class="search-hint">Typing filters the catalog below. Or tap a category:</p>
         <div id="category-chips" class="chips" aria-label="Product categories"></div>
+        <ul class="hero-trust">
+          <li>Big stores &amp; official brand stores only</li>
+          <li>Seller named on every price</li>
+          <li>Verification date on every price</li>
+        </ul>
       </div>
       <aside class="hero-card" aria-label="Tracker status">
-        <p class="status-label">Verified prices</p>
-        <strong id="verified-count">170</strong>
-        <span id="catalog-line">181 catalog products</span>
+        <p class="status-label">Products with a verified price</p>
+        <strong id="verified-count">—</strong>
+        <span id="catalog-line">Loading catalog…</span>
         <div id="category-bars" class="category-bars"></div>
-        <p class="hero-note" id="last-updated">Last verified 27 Dec 2026</p>
+        <p class="freshness-pill" id="last-updated"><span class="fresh-dot" aria-hidden="true"></span>Checking verification dates…</p>
         <p class="hero-note">Big stores and official brand stores only. Exact variant before comparison. Best price shown first, every store listed in details.</p>
       </aside>
     </section>
 
     <section class="stats" aria-label="Tracker summary">
-      <article><strong id="stat-verified">170</strong><span>verified price offers</span></article>
-      <article><strong id="stat-stores">7</strong><span>trusted stores</span></article>
-      <article><strong id="stat-brands">32</strong><span>brands tracked</span></article>
-      <article><strong id="stat-pending">11</strong><span>pending, no price shown</span></article>
+      <article><strong id="stat-verified">—</strong><span>verified price offers</span></article>
+      <article><strong id="stat-stores">—</strong><span>trusted stores checked</span></article>
+      <article><strong id="stat-brands">—</strong><span>brands tracked</span></article>
+      <article><strong id="stat-multi">—</strong><span>products priced at 2+ stores</span></article>
     </section>
 
     <section id="drops" class="section drops-section" aria-labelledby="drops-title">
@@ -92,7 +104,7 @@
           <p class="eyebrow">Price movement</p>
           <h2 id="drops-title">Recent drops</h2>
         </div>
-        <p>Computed only from real verified records: the latest record against the previous record for the same product. When the store differs, it is a lower price found at another store — not proof the first store cut its price. Both stores and dates are always shown.</p>
+        <p>Latest verified record vs the previous one, same product. A different store means a lower price found elsewhere — not proof the first store cut its price. Both stores and dates are always shown. Tap a product to open its details.</p>
       </div>
       <div id="watchlist-drops" class="watchlist-drops" aria-live="polite"></div>
       <div id="recent-drops" class="drops-list"></div>
@@ -155,9 +167,9 @@
           </select>
         </label>
         <div class="toolbar-toggles">
-          <button type="button" id="verified-only" class="toggle" aria-pressed="true">Verified only</button>
-          <button type="button" id="watchlist-only" class="toggle" aria-pressed="false">Watchlist</button>
-          <button type="button" id="drops-only" class="toggle" aria-pressed="false">Recent drops</button>
+          <button type="button" id="verified-only" class="toggle" aria-pressed="true">Verified prices only</button>
+          <button type="button" id="watchlist-only" class="toggle" aria-pressed="false">★ My watchlist</button>
+          <button type="button" id="drops-only" class="toggle" aria-pressed="false">Has a recent drop</button>
           <button type="button" id="clear-filters" class="toggle quiet">Clear filters</button>
         </div>
       </div>
@@ -175,9 +187,10 @@
         <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
       </div>
       <div id="empty" class="empty" hidden>
+        <svg class="empty-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <strong>No product matches these filters.</strong>
-        <span>Try a different search, or clear the filters to see every verified price again.</span>
-        <button type="button" id="empty-clear" class="button small">Clear all filters</button>
+        <span>Nothing is hidden or sold out here — the current search and filters simply match no tracked product. Clear them to see every verified price again.</span>
+        <button type="button" id="empty-clear" class="button primary small">Clear all filters</button>
       </div>
       <div class="load-more-wrap">
         <button type="button" id="load-more" class="button primary" hidden>Load more products</button>
@@ -227,25 +240,48 @@
 
   <footer>
     <div class="footer-brand">
-      <strong>Tech Verdict India</strong>
-      <span>Technology. Decoded. Verified. Verdict.</span>
+      <span class="footer-brand-row">
+        <img src="assets/logo-web.png" alt="" width="40" height="40">
+        <span><strong>Tech Verdict India</strong><small>Technology. Decoded. Verified. Verdict.</small></span>
+      </span>
+      <span class="social-row" aria-label="Tech Verdict India on social media">
+        <a class="social-btn" href="https://x.com/TechVerdictIN" target="_blank" rel="noopener" aria-label="Tech Verdict India on X (@TechVerdictIN)" title="X — @TechVerdictIN">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.instagram.com/techverdict.india/" target="_blank" rel="noopener" aria-label="Tech Verdict India on Instagram (@techverdict.india)" title="Instagram — @techverdict.india">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.4 4.4 0 1 1 0-8.7 4.4 4.4 0 0 1 0 8.7zm6.9-11.3a1.6 1.6 0 1 0 0 3.1 1.6 1.6 0 0 0 0-3.1z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.threads.com/@techverdict.india" target="_blank" rel="noopener" aria-label="Tech Verdict India on Threads (@techverdict.india)" title="Threads — @techverdict.india">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M15.8 8.2v6.1a2.7 2.7 0 0 0 5.4 0V12a9.7 9.7 0 0 0-3.2-7.2"/><circle cx="12" cy="12" r="3.8"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.youtube.com/@TechVerdictIndia" target="_blank" rel="noopener" aria-label="Tech Verdict India on YouTube (@TechVerdictIndia)" title="YouTube — @TechVerdictIndia">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.6a3 3 0 0 0-2.1-2.2C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.6 31.3 31.3 0 0 0 .6 12 31.3 31.3 0 0 0 1 16.4a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2A31.3 31.3 0 0 0 23.4 12 31.3 31.3 0 0 0 23 7.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+        </a>
+      </span>
     </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#products">All products</a>
+      <a href="#drops">Price drops</a>
+      <a href="#calculator">Price calculator</a>
+      <a href="#trust">Trust rules</a>
+      <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC Price Tracker ↗</a>
+    </nav>
     <p class="footer-disclosure">No affiliate links currently — store links earn us nothing. If that ever changes, affiliate links will be labelled and will never decide a verdict. Every price shows its store and verification date; an old price keeps its old date.</p>
   </footer>
 
   <div id="compare-tray" class="compare-tray" hidden>
     <span id="compare-label"></span>
-    <button type="button" id="compare-open" class="button primary small">Compare</button>
-    <button type="button" id="compare-clear" class="button small">Clear</button>
+    <button type="button" id="compare-open" class="button primary small">Compare side by side</button>
+    <button type="button" id="compare-clear" class="button small">Clear selection</button>
   </div>
 
   <dialog id="detail" aria-labelledby="detail-title">
-    <button id="close-detail" aria-label="Close product details">×</button>
+    <button id="close-detail" aria-label="Close product details">Close ×</button>
     <div id="detail-body"></div>
   </dialog>
 
   <dialog id="compare-dialog" aria-labelledby="compare-title">
-    <button id="close-compare" aria-label="Close comparison">×</button>
+    <button id="close-compare" aria-label="Close comparison">Close ×</button>
     <div id="compare-body"></div>
   </dialog>
 

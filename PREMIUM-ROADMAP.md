@@ -57,3 +57,14 @@ Premium is not claimed until every item below is checked in the rendered product
 - [ ] History depth beyond 26-27 Dec builds daily from publish
 - [ ] Second-store coverage for remaining 100 single-store products
 - [ ] Email/push alerts (needs backend; on-device alerts live)
+
+## Update 2026-12-29 (Yogesh: keep pushing upgrades until satisfactory, premium UI/UX)
+- [x] Premium UI cycle: Fraunces/Inter brand type, warm cream/charcoal/bronze both themes,
+      clear menu labels + real mobile menu, freshness pill, card/drop/detail/compare polish,
+      footer social logos; rendered audit + final screenshots 390/1440 light/dark, zero JS errors
+- [x] Data cycle: 417 offers (was 406), second-store 164/253 (single-store 100 -> 89),
+      177 offers verified 29 Dec with dated history rows even when price unchanged;
+      12 genuine price changes; wrong-variant/seller-trust catches reverted to honest stale
+- [x] Premium README: logo, badges, carousel GIF, expandable screenshot tour, honest counts
+- [ ] Remaining: 89 single-store, Amazon.in offers (still 0, blocked), history depth,
+      email/push alerts, collapsible mobile filters, compare sticky column

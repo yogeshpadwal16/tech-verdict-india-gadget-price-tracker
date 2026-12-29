@@ -1,55 +1,110 @@
-# Tech Verdict India Gadget Price Tracker
+<div align="center">
 
-Trusted India price tracker for smartphones, TVs, tablets, audio, smartwatches,
-speakers, chargers/power banks and gadgets — by Tech Verdict India.
+<img src="assets/logo-round.png" width="120" alt="Tech Verdict India logo"/>
 
-**Live:** https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/
+# Tech Verdict India — Gadget Price Tracker
 
-## Honest counts (27 Dec 2026)
+### Not the cheapest price. The real effective price.
 
-- **253 verified products, 406 verified price offers, 20 trusted stores**
+Trusted India prices for smartphones, TVs, tablets, audio, smartwatches,
+speakers, chargers/power banks and gadgets — exact variant, named seller,
+stock and verification date on every price, and one clear
+**BUY / WAIT / SKIP** verdict. No affiliate links. No paid placements.
+
+[![Live site](https://img.shields.io/badge/Live%20site-Open%20tracker-b07d2b?style=flat-square)](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![No build step](https://img.shields.io/badge/No%20build%20step-Static%20HTML-blue?style=flat-square)](#run-locally)
+[![X](https://img.shields.io/badge/X-@TechVerdictIN-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/TechVerdictIN)
+[![Instagram](https://img.shields.io/badge/Instagram-@techverdict.india-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/techverdict.india)
+[![Threads](https://img.shields.io/badge/Threads-@techverdict.india-000000?style=flat-square&logo=threads&logoColor=white)](https://www.threads.net/@techverdict.india)
+
+**[Open the live tracker →](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)**
+
+<img src="docs/screenshots/carousel.gif" width="960" alt="Gadget Price Tracker tour: home, products, price drops, detail, compare, dark mode"/>
+
+</div>
+
+<details>
+<summary><strong>📸 Screenshot tour</strong> (click to expand)</summary>
+
+### Home
+![Home](docs/screenshots/home.png)
+### Verified prices
+![Products](docs/screenshots/products.png)
+### Price drops
+![Price drops](docs/screenshots/drops.png)
+### Product detail — every store, verdict reasons, history
+![Detail](docs/screenshots/detail.png)
+### Compare side by side
+![Compare](docs/screenshots/compare.png)
+### Dark mode
+![Dark mode](docs/screenshots/dark.png)
+### Mobile
+![Mobile](docs/screenshots/mobile-home.png)
+
+</details>
+
+---
+
+## Honest counts (29 Dec 2026)
+
+- **253 verified products · 417 verified price offers · 20 trusted stores**
 - Smartphones 100 · Earbuds & Headphones 50 · Smartwatches 32 ·
   Chargers & Power Banks 32 · TVs 14 · Tablets 10 · Speakers 9 ·
   Gadgets & Accessories 6
-- 153 products have a second trusted-store price; 100 remain honestly
-  single-store where no exact-variant second-store price could be
+- **164 products have a second trusted-store price; 89 remain honestly
+  single-store** where no exact-variant second-store price could be
   page-verified (some colours/variants are single-store only; prices that
   could not be read on the store product page were dropped, not guessed)
+- 177 offers verified on 29 Dec 2026; anything not re-verified keeps its
+  honest older date and is flagged — never dressed up as today's
 - Every product has an exact-variant image; every price has store, seller,
   direct link, stock and verification date
-- Verdict engine v1: BUY/WAIT/SKIP computed live from store comparison,
-  seller trust, warranty, stock and freshness, with score + plain reasons.
-  MRP discount never decides a verdict.
+
+## Features
+
+| Feature | What it does |
+|---|---|
+| **BUY / WAIT / SKIP verdict** | Computed live from store comparison, seller trust, warranty, stock and freshness, with score + plain reasons. MRP discount never decides |
+| **Exact-variant comparison** | Model, RAM/storage, size and colour must match before any comparison — colour mismatches are rejected, not mixed |
+| **Effective-price calculator** | Bank, coupon, exchange, EMI and delivery shown separately — no single "after offers" number |
+| **Price history + drops** | Only real verified records; a lower price at another store is labelled as such, never claimed as a store price cut |
+| **Watchlist alerts** | On-device: star a product, get drop flags on your next visit (no email/push yet) |
+| **Compare up to 3** | Side by side with verdict badges and lowest-price highlight |
+| **Filters + sort** | Search, category, brand, store, price range, verdict; sort by price, discount, freshness, score, drop |
+| **Light + dark mode** | Saved preference, mobile menu, keyboard accessible |
 
 ## How prices are verified
 
-1. Exact variant first — model, RAM/storage, size and colour must match
-   before any comparison.
-2. Big stores and official brand stores only: Amazon.in, Flipkart,
+1. **Exact variant first** — model, RAM/storage, size and colour must match.
+2. **Big stores and official brand stores only:** Amazon.in, Flipkart,
    Reliance Digital, Croma, Vijay Sales, Tata Neu and official brand
    stores. On marketplaces the actual seller is named and trust-checked.
-3. Price and stock are checked on the store's own product page, never
+3. Price and stock are checked on the **store's own product page**, never
    copied from aggregators or search snippets.
-4. Listed price excludes bank, coupon, exchange and multi-buy discounts;
+4. Listed price **excludes** bank, coupon, exchange and multi-buy discounts;
    the effective-price calculator shows those separately.
-5. No fake or carried-forward prices. A price that cannot be re-verified
-   keeps its honest old date and is flagged stale.
-6. Out-of-stock offers never win "best price".
+5. **No fake or carried-forward prices.** A price that cannot be
+   re-verified keeps its honest old date and is flagged stale.
+6. **Out-of-stock offers never win "best price".**
 
 Daily refresh: `scripts/refresh_prices.py` runs in GitHub Actions at
-11:15 IST; a local daily agent refresh also re-verifies the oldest offers
-on store pages and appends real history records. re-verifying what it confidently can from structured page data
-(JSON-LD/meta, INR, sanity band). Anything blocked or ambiguous keeps its
+11:15 IST, re-verifying what it confidently can from structured page data
+(JSON-LD/meta, INR, sanity band); a local daily agent re-verifies the
+oldest offers on store pages. Anything blocked or ambiguous keeps its
 stale date and lands in the run report for manual verification the same
 day. See `scripts/README.md` and `METHODOLOGY.md`.
 
-## Price history and alerts
+## Trust rules
 
-History contains only real verified records with real dates. Where the
-latest record is at a different store than the previous one, the site says
-"lower price found at another store" — it does not claim a store cut its
-price. Watchlist price-drop alerts work on your device when you visit
-(saved price vs current best in-stock price); there are no email alerts.
+1. No fake or carried-forward prices.
+2. Exact variant before comparison.
+3. Listed price and effective price are always separate.
+4. Bank, coupon, exchange, EMI and delivery terms shown separately.
+5. Authorised seller, India warranty and GST invoice checks for BUY.
+6. Stale prices keep their honest verification date.
+7. No affiliate links currently. If ever added, they will be labelled and
+   must never decide the verdict.
 
 ## Run locally
 
@@ -62,16 +117,30 @@ python3 scripts/build_standalone.py   # self-contained dist/index.html
 ```
 
 The published root `index.html` is the standalone build (CSS/JS/data/images
-inlined) because the publish route is text-only; source files remain the
-source of truth and the daily workflow rebuilds it.
+inlined); source files remain the source of truth and the daily workflow
+rebuilds it.
 
-## Trust rules
+## Roadmap
 
-1. No fake or carried-forward prices.
-2. Exact variant before comparison.
-3. Listed price and effective price are always separate.
-4. Bank, coupon, exchange, EMI and delivery terms shown separately.
-5. Authorised seller, India warranty and GST invoice checks for BUY.
-6. Stale prices keep their honest verification date.
-7. No affiliate links currently. If ever added, they will be labelled and
-   must never decide the verdict.
+- [x] 253 verified products, exact-variant images, second-store prices for 164
+- [x] Verdict engine, price history, drops, watchlist, compare, dark mode
+- [x] Daily refresh (Actions + manual verification), data + functional tests
+- [ ] Second-store coverage for the remaining 89 single-store products
+- [ ] Multi-date history depth (builds daily from publish)
+- [ ] Email/push price-drop alerts (needs a backend; on-device alerts live)
+- [ ] Amazon.in offers (blocked during checks so far — honestly zero today)
+
+## Sister project
+
+🖥️ **[Tech Verdict India — PC Price Tracker](https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/)**
+— 1,287 PC parts, 40 audited Indian stores, free Open Price API.
+
+## Contributing
+
+Contributions welcome — especially price-verification help,
+store-genuineness evidence and exact-variant second-store prices.
+One rule above all: **never invent a number.**
+
+## License
+
+[MIT](LICENSE) © Yogesh Padwal / Tech Verdict India
