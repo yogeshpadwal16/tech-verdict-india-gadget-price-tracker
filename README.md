@@ -48,7 +48,7 @@ stock and verification date on every price, and one clear
 
 ## Honest counts (29 Dec 2026)
 
-- **253 verified products · 444 verified price offers · 20 trusted stores**
+- **253 verified products · 444 verified price offers · 21 trusted stores**
 - Smartphones 100 · Earbuds & Headphones 50 · Smartwatches 32 ·
   Chargers & Power Banks 32 · TVs 14 · Tablets 10 · Speakers 9 ·
   Gadgets & Accessories 6
