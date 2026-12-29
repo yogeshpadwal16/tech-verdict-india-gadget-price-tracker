@@ -1,0 +1,73 @@
+{
+  "background_color": "#f4efe3",
+  "categories": [
+    "shopping",
+    "utilities"
+  ],
+  "description": "Trusted India prices for smartphones, gadgets and accessories — effective price, offer breakup, price history and BUY / WAIT / SKIP verdict.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "assets/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "assets/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "assets/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en-IN",
+  "name": "Tech Verdict India Gadget Price Tracker",
+  "scope": ".",
+  "short_name": "Gadget Tracker",
+  "shortcuts": [
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "assets/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Verified prices",
+      "short_name": "Products",
+      "url": "./#products"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "assets/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Recent price drops",
+      "short_name": "Price drops",
+      "url": "./#drops"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "assets/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "Effective price calculator",
+      "short_name": "Calculator",
+      "url": "./#calculator"
+    }
+  ],
+  "start_url": ".",
+  "theme_color": "#1a140a"
+}

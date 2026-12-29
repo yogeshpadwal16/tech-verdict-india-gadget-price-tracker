@@ -334,7 +334,7 @@ function render(resetLimit = false) {
   const shown = visible.slice(0, visibleLimit);
   grid.setAttribute('aria-busy', 'false');
   grid.innerHTML = shown.map(cardHtml).join('');
-  observeReveals(grid.querySelectorAll('.card'));
+  observeCardReveals(grid.querySelectorAll('.card'));
   empty.hidden = visible.length !== 0;
   resultCount.textContent = visible.length
     ? `Showing ${shown.length} of ${visible.length} products${visible.length === products.length ? ' in the catalog' : ' matching your filters'}`
@@ -846,9 +846,21 @@ function renderSummary(data) {
     `Listed prices exclude bank, coupon, exchange and multi-buy discounts.`;
 }
 
+// The skeleton cards in the initial HTML are the loading state. In the
+// standalone build the data is inlined and would replace them before the
+// first paint, so hold the first render just long enough for the skeleton
+// to actually be seen (and for the swap to feel sequenced, not a flash).
+// A slow fetch simply shows the skeleton for as long as it really takes.
+const loadStartedAt = performance.now();
+const SKELETON_MIN_MS = 420;
 (window.__PRODUCTS__ ? Promise.resolve(window.__PRODUCTS__) : fetch('data/products.json').then((response) => {
     if (!response.ok) throw new Error('Product data load failed');
     return response.json();
+  }))
+  .then((data) => new Promise((resolve) => {
+    const wait = SKELETON_MIN_MS - (performance.now() - loadStartedAt);
+    if (wait > 0) setTimeout(() => resolve(data), wait);
+    else resolve(data);
   }))
   .then((data) => {
     products = data.products;
@@ -943,6 +955,23 @@ function observeReveals(elements) {
     });
     revealObserver.observe(element);
   });
+}
+
+// Card grid: only cards the visitor has not seen yet fade up in sequence
+// (first load, a filter bringing in new products, load-more). Cards that
+// were already on screen re-render instantly, so typing in search or
+// tapping Watch/Compare never blinks the whole grid. Unseen cards below
+// the fold still reveal on scroll via the same observer.
+const seenCardIds = new Set();
+function observeCardReveals(cards) {
+  const fresh = [];
+  cards.forEach((card) => {
+    const id = card.querySelector('[data-product]')?.dataset.product;
+    if (id && seenCardIds.has(id)) return; // already seen: show instantly
+    if (id) seenCardIds.add(id);
+    fresh.push(card);
+  });
+  observeReveals(fresh);
 }
 
 // Static blocks reveal in sequence too (stats, section heads, rules, ...).

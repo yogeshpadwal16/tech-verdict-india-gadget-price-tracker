@@ -3,24 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');
+  // Apply the saved theme before first paint (app.js syncs the toggle
+  // later) so dark-mode visitors never see a cream flash while loading.
+  try {
+    var savedTheme = localStorage.getItem('tvi-theme');
+    if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (e) { /* storage blocked: app.js falls back to system theme */ }</script>
   <title>Tech Verdict India Gadget Price Tracker</title>
   <meta name="description" content="Trusted India prices for smartphones, gadgets and accessories — effective price, offer breakup, price history and BUY / WAIT / SKIP verdict.">
-  <meta name="theme-color" content="#f4efe3">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4efe3">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171310">
+  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/">
   <meta property="og:title" content="Tech Verdict India Gadget Price Tracker">
   <meta property="og:description" content="Not the cheapest price. The real effective price — verified from big stores and official brand stores only.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech Verdict India">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/">
   <meta property="og:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/docs/og.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tech Verdict India logo">
+  <meta property="og:image:alt" content="Gadget prices, decoded — Tech Verdict India Gadget Price Tracker, with a smartphone, smartwatch and earbuds and one clear BUY, WAIT or SKIP verdict">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TechVerdictIN">
+  <meta name="twitter:creator" content="@TechVerdictIN">
   <meta name="twitter:title" content="Tech Verdict India Gadget Price Tracker">
   <meta name="twitter:description" content="Not the cheapest price. The real effective price — verified from big stores and official brand stores only.">
   <meta name="twitter:image" content="https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/docs/og.png">
+  <meta name="twitter:image:alt" content="Gadget prices, decoded — Tech Verdict India Gadget Price Tracker, with a smartphone, smartwatch and earbuds and one clear BUY, WAIT or SKIP verdict">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +52,15 @@
     }
   }
   </script>
-  <link rel="icon" href="assets/logo-web.png">
+  <link rel="icon" type="image/png" sizes="160x160" href="assets/logo-web.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gadget Tracker">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Tech Verdict India Gadget Price Tracker">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -248,14 +272,14 @@
       <p id="result-count" class="result-count" aria-live="polite">Loading verified prices…</p>
       <div id="grid" class="grid" aria-live="polite" aria-busy="true">
         <p class="sr-only" role="status">Loading verified prices…</p>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
-        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line wide"></div><div class="sk-line"></div><div class="sk-line price"></div><div class="sk-line button"></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
+        <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
       </div>
       <div id="empty" class="empty" hidden>
         <svg class="empty-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
