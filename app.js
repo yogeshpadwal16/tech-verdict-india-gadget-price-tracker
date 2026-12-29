@@ -276,9 +276,9 @@ function cardHtml(product) {
         `}
       </div>
       <div class="card-actions">
-        <button type="button" class="details-button" data-product="${esc(product.id)}" aria-label="Open details, all store prices and verdict reasons: ${esc(product.name)}">View details</button>
-        <button type="button" class="ghost-button" data-watch="${esc(product.id)}" aria-pressed="${watched}" aria-label="${watched ? 'Remove from' : 'Add to'} watchlist: ${esc(product.name)}"><span aria-hidden="true">${watched ? '★' : '☆'}</span> ${watched ? 'Watching' : 'Watch'}</button>
-        <button type="button" class="ghost-button" data-compare="${esc(product.id)}" aria-pressed="${compared}" aria-label="${compared ? 'Remove from' : 'Add to'} comparison (up to 3 products): ${esc(product.name)}">${compared ? '✓ Comparing' : '+ Compare'}</button>
+        <button type="button" class="details-button" data-product="${esc(product.id)}" aria-label="Open details, all store prices and verdict reasons: ${esc(product.name)}"><span class="btn-label">View details</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
+        <button type="button" class="ghost-button" data-watch="${esc(product.id)}" aria-pressed="${watched}" aria-label="${watched ? 'Remove from' : 'Add to'} watchlist: ${esc(product.name)}"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="${watched ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="btn-label">${watched ? 'Watching' : 'Watch'}</span></button>
+        <button type="button" class="ghost-button" data-compare="${esc(product.id)}" aria-pressed="${compared}" aria-label="${compared ? 'Remove from' : 'Add to'} comparison (up to 3 products): ${esc(product.name)}"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${compared ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></span><span class="btn-label">${compared ? 'Comparing' : 'Compare'}</span></button>
       </div>
     </article>`;
 }

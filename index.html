@@ -1863,6 +1863,117 @@ footer{padding-top:40px;padding-bottom:40px;align-items:start}
 .stage-main figcaption{display:none}
 .section{scroll-margin-top:96px}
 
+/* ===== v8 — Card actions premium redesign (2026-12-30) =====
+   Was: 3 cramped pills in one row, unequal widths, 3px side padding,
+   flat black primary, weak outline secondaries, tiny glyph icons.
+   Now: primary full-width row, Watch/Compare equal second row,
+   generous padding, real SVG icons, hairline divider above. */
+.card-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-top:20px;padding-top:18px;
+  border-top:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));
+}
+.card-actions button{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:0;white-space:nowrap;cursor:pointer;
+  font-size:.92rem;font-weight:800;letter-spacing:.01em;line-height:1;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,
+             border-color .18s ease,color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.card-actions .btn-icon{display:inline-grid;place-items:center;flex:none}
+.card-actions .btn-icon svg{width:18px;height:18px;display:block}
+.card-actions .btn-label{min-width:0}
+/* Primary: full width, espresso gradient + gold hairline (not a black blob) */
+.card-actions .details-button{
+  grid-column:1/-1;justify-content:space-between;
+  min-height:54px;padding:0 10px 0 22px;border-radius:16px;
+  border:1px solid rgba(201,162,75,.45);
+  background:linear-gradient(135deg,#332813 0%,#1a140a 58%,#2a2010 100%);
+  color:#f6ecd7;font-size:.95rem;letter-spacing:.02em;
+  box-shadow:inset 0 1px 0 rgba(246,236,215,.14),0 10px 22px rgba(26,20,10,.22);
+}
+.card-actions .btn-arrow{
+  display:inline-grid;place-items:center;flex:none;width:36px;height:36px;
+  border-radius:50%;background:rgba(224,192,112,.16);color:#e0c070;
+  border:1px solid rgba(224,192,112,.35);
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+.card-actions .btn-arrow svg{width:17px;height:17px;display:block}
+.card-actions .details-button:hover{
+  background:linear-gradient(135deg,#3e2e12 0%,#211a0e 58%,#332813 100%);
+  color:#fff6e0;transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 rgba(246,236,215,.18),0 14px 28px rgba(26,20,10,.28);
+}
+.card-actions .details-button:hover .btn-arrow{
+  background:#e0c070;color:#1a140a;transform:translateX(2px);
+}
+html[data-theme="dark"] .card-actions .details-button{
+  background:linear-gradient(135deg,#eecf8a 0%,#d9ae55 55%,#c99b3f 100%);
+  border-color:rgba(238,207,138,.6);color:#241c11;
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.55),0 10px 24px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] .card-actions .details-button:hover{
+  background:linear-gradient(135deg,#f4da9c 0%,#e3ba63 55%,#d3a848 100%);color:#1a140a;
+}
+html[data-theme="dark"] .card-actions .btn-arrow{
+  background:rgba(36,28,17,.14);border-color:rgba(36,28,17,.28);color:#241c11;
+}
+html[data-theme="dark"] .card-actions .details-button:hover .btn-arrow{
+  background:#241c11;color:#eecf8a;
+}
+/* Secondaries: equal width, calm surface, clear outline */
+.card-actions .ghost-button{
+  min-height:50px;padding:0 14px;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));
+  background:color-mix(in srgb,var(--surface) 72%,transparent);
+  color:var(--ink);font-weight:750;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent);
+}
+html[data-theme="dark"] .card-actions .ghost-button{
+  background:color-mix(in srgb,var(--surface-2) 80%,transparent);
+  box-shadow:inset 0 1px 0 rgba(246,236,215,.06);
+}
+.card-actions .ghost-button .btn-icon{color:var(--gold-strong)}
+.card-actions .ghost-button:hover{
+  border-color:var(--gold);background:var(--surface);color:var(--ink);
+  transform:translateY(-1px);box-shadow:0 10px 20px rgba(74,54,16,.13);
+}
+html[data-theme="dark"] .card-actions .ghost-button:hover{
+  background:var(--surface-2);box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+.card-actions .ghost-button[aria-pressed="true"]{
+  border-color:var(--gold);background:var(--gold-soft);color:var(--gold-strong);
+}
+.card-actions .ghost-button[aria-pressed="true"]:hover{background:var(--gold-soft)}
+/* Press + focus */
+.card-actions button:active{transform:translateY(0) scale(.985);box-shadow:none}
+.card-actions button:focus-visible{
+  outline:2px solid var(--focus,var(--gold));outline-offset:3px;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 28%,transparent);
+}
+@media(max-width:400px){
+  .card-actions{gap:9px;margin-top:18px;padding-top:16px}
+  .card-actions .details-button{min-height:52px;padding-left:18px}
+  .card-actions .ghost-button{min-height:48px;padding:0 10px;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .card-actions button,.card-actions .btn-arrow{transition:none}
+  .card-actions button:hover,.card-actions button:active,
+  .card-actions .details-button:hover .btn-arrow{transform:none}
+}
+
+/* White-background removal treatment (2026-12-30): multiply blend makes the
+   white photo background take the warm well colour — no white rectangle in
+   light or dark (ivory studio well in dark). No crop/distortion. */
+.card-media,.detail-media,.drop-thumb{background:radial-gradient(420px 240px at 50% 0%,#fffdf6 0%,#faf0d8 58%,#f0e1bc 100%)}
+html[data-theme="dark"] .card-media,html[data-theme="dark"] .detail-media,html[data-theme="dark"] .drop-thumb{background:radial-gradient(420px 240px at 50% 0%,#f8f1de 0%,#eee0bd 58%,#e2d0a4 100%)}
+.card-media img,.detail-media img,.compare-table img,.drop-thumb img{mix-blend-mode:multiply}
+.compare-table img{background:radial-gradient(200px 140px at 50% 0%,#fffdf6,#f0e1bc)}
+html[data-theme="dark"] .compare-table img{background:radial-gradient(200px 140px at 50% 0%,#f8f1de,#e2d0a4)}
+.stage-card{background:radial-gradient(420px 300px at 50% 0%,#fffdf6,#f0e1bc)}
+.stage-card img{mix-blend-mode:multiply}
+
 </style>
 </head>
 <body>
@@ -2498,9 +2609,9 @@ function cardHtml(product) {
         `}
       </div>
       <div class="card-actions">
-        <button type="button" class="details-button" data-product="${esc(product.id)}" aria-label="Open details, all store prices and verdict reasons: ${esc(product.name)}">View details</button>
-        <button type="button" class="ghost-button" data-watch="${esc(product.id)}" aria-pressed="${watched}" aria-label="${watched ? 'Remove from' : 'Add to'} watchlist: ${esc(product.name)}"><span aria-hidden="true">${watched ? '★' : '☆'}</span> ${watched ? 'Watching' : 'Watch'}</button>
-        <button type="button" class="ghost-button" data-compare="${esc(product.id)}" aria-pressed="${compared}" aria-label="${compared ? 'Remove from' : 'Add to'} comparison (up to 3 products): ${esc(product.name)}">${compared ? '✓ Comparing' : '+ Compare'}</button>
+        <button type="button" class="details-button" data-product="${esc(product.id)}" aria-label="Open details, all store prices and verdict reasons: ${esc(product.name)}"><span class="btn-label">View details</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
+        <button type="button" class="ghost-button" data-watch="${esc(product.id)}" aria-pressed="${watched}" aria-label="${watched ? 'Remove from' : 'Add to'} watchlist: ${esc(product.name)}"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="${watched ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="btn-label">${watched ? 'Watching' : 'Watch'}</span></button>
+        <button type="button" class="ghost-button" data-compare="${esc(product.id)}" aria-pressed="${compared}" aria-label="${compared ? 'Remove from' : 'Add to'} comparison (up to 3 products): ${esc(product.name)}"><span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${compared ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></span><span class="btn-label">${compared ? 'Comparing' : 'Compare'}</span></button>
       </div>
     </article>`;
 }
