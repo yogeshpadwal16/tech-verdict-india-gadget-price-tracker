@@ -230,9 +230,9 @@
    ],
    "image": "assets/products/apple-35w-dual-charger.webp",
    "image_source": {
-    "match": "exact-url",
-    "source_page_url": "https://www.vijaysales.com/p/251622/apple-35w-dual-usb-c-power-adapter-fast-charging-charge-2-devices-simultaneously-for-macbook-air-iphone-ipad-white",
-    "image_store": "Vijay Sales"
+    "match": "exact-variant-big-store",
+    "source_page_url": "https://www.croma.com/apple-mw2k3hn-a-35w-type-c-2-port-fast-charger-adapter-only-white-/p/305437",
+    "image_store": "Croma"
    }
   },
   {
@@ -944,9 +944,9 @@
    ],
    "image": "assets/products/samsung-35w-dual-adapter.webp",
    "image_source": {
-    "match": "exact-variant-other-store",
-    "source_page_url": "https://kokos.com.ua/aksessuary/zaryadnye-i-kabelya/zariadnye-ustroistva/setevye-zaryadnye-ustroistva/samsung-15w-pd-power-adapter-w-o-cable-black-ep-t1510nbe-eu/",
-    "image_store": "Exact-variant image (other retailer)"
+    "match": "official-brand",
+    "source_page_url": "https://www.samsung.com/in/mobile-accessories/35w-power-adapter-duo-black-ep-ta220nbngin/",
+    "image_store": "Samsung India Official"
    }
   },
   {
@@ -4924,8 +4924,8 @@
    "image": "assets/products/philips-pureprotect-mini-900.webp",
    "image_source": {
     "match": "exact-variant-other-store",
-    "source_page_url": "https://www.croma.com/philips-pureprotect-mini-900-series-smart-air-purifier-with-voice-commands-3-stage-hepa-filtration-charcoal-grey-/p/326255",
-    "image_store": "Croma (same model image)"
+    "source_page_url": "https://www.nikshan.com/product/philips-pureprotect-mini-900-series-ac0951-63-smart-air-purifier-250-m%c2%b3-h-cadr-hepa-nanoprotect-filter-wi-fi-pm2-5-sensor-charcoal-grey/",
+    "image_store": "Nikshan (exact AC0951/63 Charcoal Grey)"
    }
   },
   {
@@ -8592,9 +8592,9 @@
    ],
    "image": "assets/products/realme-p4-power.webp",
    "image_source": {
-    "match": "exact-url",
-    "source_page_url": "https://www.reliancedigital.in/product/realme-p4-power-5g-128-gb-8-gb-ram-trans-silver-mobile-phone-mtjw71-10570173?utm_source=meta&utm_medium=social",
-    "image_store": "Reliance Digital"
+    "match": "official-brand",
+    "source_page_url": "https://www.realme.com/br/realme-p4-power-5g",
+    "image_store": "realme Official (Trans Silver rear)"
    }
   },
   {
@@ -11887,9 +11887,9 @@
    ],
    "image": "assets/products/fire-boltt-oracle.webp",
    "image_source": {
-    "match": "exact-url",
-    "source_page_url": "https://tataneu.com/electronics/fire-boltt-oracle-gps+wi-fi+4g-sim+bluetooth-android-os-wristphone-50mm-display-arm-cortextm-a53-mp-play-store-unlimited-apps-cloud-whisper-strap-/p/304965",
-    "image_store": "Tata Neu"
+    "match": "exact-variant-big-store",
+    "source_page_url": "https://www.croma.com/fire-boltt-oracle-wi-fi%2B4g-sim-android-os-wristphone-49mm-display-in-built-gps-cloud-whisper-strap-/p/304965",
+    "image_store": "Croma"
    }
   },
   {
@@ -14318,9 +14318,9 @@
    ],
    "image": "assets/products/apple-ipad-mini-a20-pro-85-128gb-wifi-midnight.webp",
    "image_source": {
-    "match": "exact-url",
-    "source_page_url": "https://www.reliancedigital.in/product/apple-ipad-mini-a20-pro-2159-cm-85-inch-wi-fi-tablet-with-standard-glass-128-gb-midnight-2026-mvqkyk-10800048",
-    "image_store": "Reliance Digital"
+    "match": "exact-model-colour-big-store",
+    "source_page_url": "https://reliancedigital.in/product/ipad-mini-a20-pro-2026-2159-cm-85-inch-wifi-cellular-tablet-with-nano-texture-glass-256-gb-midnight-ml2w4hna-mvqkwf-10800047",
+    "image_store": "Reliance Digital (same model + Midnight; storage/connectivity not visible in image)"
    }
   },
   {
@@ -14498,9 +14498,9 @@
    ],
    "image": "assets/products/redmi-pad-2-11-8gb-256gb-wifi-lte-graphite-grey.webp",
    "image_source": {
-    "match": "exact-url",
-    "source_page_url": "https://www.reliancedigital.in/product/redmi-pad-2-2794-cm-11-inch-wi-fi-lte-tablet-with-pen-8-gb-ram-256-gb-graphite-grey-vhu7293in-mv7zmn-10780836",
-    "image_store": "Reliance Digital"
+    "match": "official-brand",
+    "source_page_url": "https://xiaomiofficial.hu/products/xiaomi-redmi-pad-2-graphite-gray-4-128gb?variant=52708276830547",
+    "image_store": "Xiaomi Official Store HU (Graphite Gray; storage not visible in image)"
    }
   },
   {
@@ -14646,9 +14646,9 @@
    ],
    "image": "assets/products/samsung-galaxy-tab-s10-lite-109-6gb-128gb-wifi-gray.webp",
    "image_source": {
-    "match": "exact-url",
-    "source_page_url": "https://www.reliancedigital.in/product/samsung-galaxy-tab-s10-lite-2770-cm-109-inch-wi-fi-tablet-with-s-pen-6-gb-ram-128-gb-gray-sm-x400nzaainu-mfgppl-9415894",
-    "image_store": "Reliance Digital"
+    "match": "exact-variant-other-store",
+    "source_page_url": "https://slavacomputers.com/product/samsung-galaxy-tab-s10-lite-sm-x400-10-9-128gb-6gb-ram-wi-fi-tablet-gray-s-pen/",
+    "image_store": "Slava Computers (exact SM-X400 6/128 Gray)"
    }
   },
   {
