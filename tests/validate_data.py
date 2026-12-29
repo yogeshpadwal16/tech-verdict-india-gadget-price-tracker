@@ -16,7 +16,7 @@ allowed_stores = {
     "Amazfit Official Store", "Realme Official Store",
     "Motorola Official Store", "OnePlus Official Store", "Xiaomi Official Store",
     "Ambrane Official Store", "Portronics Official Store",
-    "Fastrack Official Store", "Titan Official Store", "URBN Official Store",
+    "Fastrack Official Store", "Titan Official Store", "URBN Official Store", "JBL Official Store",
 }
 allowed_hosts = {
     "amazon.in", "flipkart.com", "reliancedigital.in", "croma.com",
@@ -24,7 +24,7 @@ allowed_hosts = {
     "mi.com", "samsung.com", "apple.com", "oneplus.in", "nothing.tech",
     "realme.com", "store.google.com", "apple.com", "bose.in", "boseindia.com", "gonoise.com",
     "amazfit.com", "in.amazfit.com", "buy.realme.com", "motorola.in",
-    "ambraneindia.com", "portronics.com", "fastrack.in", "titan.co.in",
+    "ambraneindia.com", "portronics.com", "fastrack.in", "titan.co.in", "in.jbl.com",
     "urbnworld.com",
 }
 
