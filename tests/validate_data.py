@@ -46,8 +46,17 @@ for product in products:
         verified += 1
         assert product["status"] == "Verified", f"{product['id']} has offers but is not Verified"
     for offer in product["offers"]:
-        for field in ("store", "url", "listed_price", "stock", "verified_at", "warranty"):
-            assert offer.get(field), f"Offer for {product['id']} missing {field}"
+        # Every offer must carry the full schema. "mrp" is required as a
+        # key: an honestly unknown MRP is explicit null (documented in
+        # offer_notes), never a missing key and never the listed price
+        # substituted in its place.
+        for field in ("store", "url", "listed_price", "mrp", "stock",
+                      "verified_at", "warranty", "variant", "offer_notes"):
+            assert field in offer, f"Offer for {product['id']} missing {field}"
+        for field in ("store", "url", "stock", "verified_at", "warranty",
+                      "variant", "offer_notes"):
+            assert isinstance(offer[field], str) and offer[field].strip(), \
+                f"Offer for {product['id']} has empty/non-string {field}"
         # Seller name is optional only on marketplaces (owner decision
         # 2026-12-30): the visitor sees the seller on the store product
         # page after redirect. Every other store must name its seller.
@@ -63,12 +72,24 @@ for product in products:
         assert offer.get("variant") == product["variant"], \
             f"Offer variant does not match exact product variant for {product['id']}: {offer.get('variant')!r} != {product['variant']!r}"
         assert isinstance(offer["listed_price"], (int, float)) and not isinstance(offer["listed_price"], bool) and offer["listed_price"] > 0
-        assert offer.get("mrp") is None or (isinstance(offer["mrp"], (int, float)) and not isinstance(offer["mrp"], bool))
-        # MRP may be honestly unknown (null) when the store page does not
-        # show it; never substitute listed price as MRP.
-        assert offer.get("mrp") is None or offer["mrp"] >= offer["listed_price"], f"MRP below listed price for {product['id']}"
-        if "MRP not shown" in offer.get("offer_notes", ""):
-            assert offer.get("mrp") is None, f"Substituted MRP for {product['id']}: notes say MRP not shown but mrp={offer.get('mrp')}"
+        # MRP may be honestly unknown (explicit null) when the store page
+        # does not show it, provided the notes say so; a numeric MRP must
+        # be a real shown MRP, never the listed price substituted when
+        # the notes say the MRP was not shown/stated/unknown.
+        mrp_unknown_note = re.search(
+            r"\bMRP\b[^.;]{0,60}\b(not shown|not stated|unknown)\b"
+            r"|\brecorded as (?:unknown|null)\b"
+            r"|\bno discount claimed\b",
+            offer["offer_notes"], re.I)
+        if offer["mrp"] is None:
+            assert mrp_unknown_note, \
+                f"mrp null for {product['id']} without an unknown-MRP note"
+        else:
+            assert isinstance(offer["mrp"], (int, float)) and not isinstance(offer["mrp"], bool) and offer["mrp"] > 0, \
+                f"Invalid MRP for {product['id']}: {offer['mrp']!r}"
+            assert offer["mrp"] >= offer["listed_price"], f"MRP below listed price for {product['id']}"
+            assert not mrp_unknown_note, \
+                f"Substituted MRP for {product['id']}: notes say MRP unknown/not shown but mrp={offer['mrp']}"
         verified_at = datetime.fromisoformat(offer["verified_at"])
         # One day of timezone slack; a genuinely future verification is fake freshness.
         assert verified_at.date() <= date.today() + timedelta(days=1), \
