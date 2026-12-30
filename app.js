@@ -78,7 +78,7 @@ const stockState = (offer) => {
   const stock = String(offer?.stock || '');
   if (/out of stock|sold out|currently unavailable|notify me/i.test(stock)) return 'out';
   if (/check pincode|delivery not available|not available|unknown|not confirmed|confirm.*(?:pincode|delivery|stock)/i.test(stock)) return 'check';
-  if (/\bin\s*stock\b|available to order|standard delivery available/i.test(stock)) return 'in';
+  if (/\bin\s*stock\b|\binstock\b|available to order|standard delivery available/i.test(stock)) return 'in';
   return 'check';
 };
 // Best = cheapest confirmed in-stock offer first; "check pincode" and
@@ -114,7 +114,9 @@ function recentDrop(product) {
   if (points.length < 2) return null;
   const prev = points[points.length - 2];
   const latest = points[points.length - 1];
-  if (latest.price >= prev.price) return null;
+  // Same-date records have no known time order in the data: a cheaper
+  // second-store record found the same day is not a chronological drop.
+  if (latest.date <= prev.date || latest.price >= prev.price) return null;
   const amount = prev.price - latest.price;
   return { prev, latest, amount, pct: (amount / prev.price) * 100, sameStore: prev.store === latest.store };
 }
@@ -146,21 +148,25 @@ function verdictFor(product) {
     || (a.listed_price - b.listed_price));
   const inStockOffers = offers.filter((offer) => stockState(offer) === 'in');
   const best = inStockOffers[0] || offers[0];
-  const ageDays = Math.floor((Date.now() - new Date(best.verified_at)) / 86400000);
+  const ageDays = calendarDaysAgo(best.verified_at);
   if (!inStockOffers.length && stockState(best) === 'out') {
     return { verdict: 'SKIP', score: 5, reasons: ['No in-stock offer at any tracked store right now.'] };
   }
   if (!inStockOffers.length) {
     return { verdict: 'WAIT', score: 35, reasons: [`Best price ${money(best.listed_price)} at ${best.store}, but stock is not confirmed for your pincode.`] };
   }
+  if (!Number.isFinite(ageDays) || ageDays < 0) {
+    return { verdict: 'WAIT', score: 25, reasons: ['Best price has an invalid or future verification date — recheck before buying.'] };
+  }
   if (ageDays > 7) {
     return { verdict: 'WAIT', score: 30, reasons: [`Best price was verified ${ageDays} days ago — recheck before buying.`] };
   }
   // Multi-date history (activates when daily refresh builds it)
-  const dates = [...new Set(product.history.map((h) => h.date))];
+  const history = sortedHistory(product);
+  const dates = [...new Set(history.map((h) => h.date))];
   let historyNote = 'Price history is still building — verdict uses store comparison only.';
   if (dates.length >= 3) {
-    const low = Math.min(...product.history.map((h) => h.price));
+    const low = Math.min(...history.map((h) => h.price));
     if (best.listed_price <= low) historyNote = `At its lowest tracked price (${money(low)}).`;
     else if (best.listed_price > low * 1.1) {
       return { verdict: 'WAIT', score: 40, reasons: [`${money(best.listed_price)} is over 10% above its tracked low of ${money(low)}.`] };
@@ -201,7 +207,9 @@ function freshness(offer) {
   const verified = new Date(`${String(offer.verified_at).slice(0, 10)}T00:00:00`);
   const days = calendarDaysAgo(offer.verified_at);
   const dateLabel = verified.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  if (days <= 0) return { label: `Verified today • ${dateLabel}`, cls: 'today' };
+  if (!Number.isFinite(days)) return { label: `Verification date invalid • ${esc(offer.verified_at)}`, cls: 'stale' };
+  if (days < 0) return { label: `Future verification date • ${dateLabel}`, cls: 'stale' };
+  if (days === 0) return { label: `Verified today • ${dateLabel}`, cls: 'today' };
   if (days === 1) return { label: `Verified yesterday • ${dateLabel}`, cls: '' };
   if (days <= 7) return { label: `Verified ${days} days ago • ${dateLabel}`, cls: '' };
   return { label: `Stale: verified ${days} days ago • ${dateLabel}`, cls: 'stale' };
@@ -237,7 +245,7 @@ function filteredProducts() {
     if (brand.value !== 'All' && product.brand !== brand.value) return false;
     if (storeSelect.value !== 'All' && !product.offers.some((item) => item.store === storeSelect.value)) return false;
     if (verdictSelect && verdictSelect.value !== 'All' && verdictFor(product).verdict !== verdictSelect.value) return false;
-    if (priceRange.value !== 'All' && (!offer || offer.listed_price < minPrice || offer.listed_price > maxPrice)) return false;
+    if (priceRange.value !== 'All' && (!offer || offer.listed_price < minPrice || offer.listed_price >= maxPrice)) return false;
     if (query) {
       const haystack = `${product.name} ${product.brand} ${product.category} ${product.variant} ${product.offers.map((item) => item.store).join(' ')}`.toLowerCase();
       if (!query.split(/\s+/).every((token) => haystack.includes(token))) return false;
@@ -492,12 +500,12 @@ function historySection(product, rangeKey = 'all') {
     const t0 = new Date(`${points[0].date}T00:00:00`).getTime();
     const t1 = new Date(`${latest.date}T00:00:00`).getTime();
     // Left pad 124 leaves room for full ₹ axis labels at mobile font size.
-    const xFor = (point, index) => {
-      if (t1 === t0) return 124 + (index / (points.length - 1)) * 406;
+    const xFor = (point) => {
+      if (t1 === t0) return 327; // same calendar day: one x, no fake spread
       return 124 + ((new Date(`${point.date}T00:00:00`).getTime() - t0) / (t1 - t0)) * 406;
     };
     const yFor = (price) => 128 - ((price - yMin) / (yMax - yMin)) * 104;
-    const coords = points.map((point, index) => [xFor(point, index), yFor(point.price)]);
+    const coords = points.map((point) => [xFor(point), yFor(point.price)]);
     const line = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
     const area = `124,128 ${line} 530,128`;
     chart = `
@@ -624,15 +632,15 @@ function openDetail(id, pushHash = true) {
     const update = () => {
       const data = new FormData(miniCalc);
       const listed = Number(miniCalc.dataset.listed);
-      const bank = Number(data.get('bank') || 0);
-      const coupon = Number(data.get('coupon') || 0);
-      const exchange = Number(data.get('exchange') || 0);
-      const delivery = Number(data.get('delivery') || 0);
-      const emi = Number(data.get('emi') || 0);
+      const bank = nonNegative(data.get('bank'));
+      const coupon = nonNegative(data.get('coupon'));
+      const exchange = nonNegative(data.get('exchange'));
+      const delivery = nonNegative(data.get('delivery'));
+      const emi = nonNegative(data.get('emi'));
       const effective = Math.max(0, listed - bank - coupon - exchange + delivery + emi);
       const withoutExchange = Math.max(0, listed - bank - coupon + delivery + emi);
       document.querySelector('#mini-calc-output').innerHTML =
-        `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. Listed price: ${money(listed)}.`;
+        `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. Listed price: ${money(listed)}.${listed - bank - coupon - exchange + delivery + emi < 0 ? ' <b>Discounts exceed the listed price — check the amounts.</b>' : ''} Bank and coupon offers may not combine or may have expired — check store terms.`;
     };
     miniCalc.addEventListener('input', update);
     update();
@@ -713,7 +721,7 @@ function openCompare() {
     <p class="eyebrow">Side by side · ${selected.length} products</p>
     <h2 id="compare-title">Compare products</h2>
     <div class="table-scroll"><table class="compare-table">
-      <tr><th scope="row"><span class="sr-only">Product</span></th>${selected.map((product) => `<td class="compare-head">${product.image ? `<img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" onerror="this.remove()"><br>` : ''}<b>${esc(product.name)}</b><br><button type="button" class="compare-open-detail" data-product="${esc(product.id)}">Open details →</button></td>`).join('')}</tr>
+      <tr><th scope="row"><span class="sr-only">Product</span></th>${selected.map((product) => `<th scope="col" class="compare-head">${product.image ? `<img src="${esc(imgSrc(product))}" alt="${esc(product.name)}" onerror="this.remove()"><br>` : ''}<b>${esc(product.name)}</b><br><button type="button" class="compare-open-detail" data-product="${esc(product.id)}">Open details →</button></th>`).join('')}</tr>
       ${row('Verdict', (p) => { const v = verdictFor(p); return `<span class="badge ${v.verdict.toLowerCase()}">${v.verdict} · ${v.score}/100</span>`; })}
       ${row('Verdict score', (p) => { const v = verdictFor(p); return bar(v.score, `${v.score}/100`, `verdict-${v.verdict.toLowerCase()}`); })}
       ${row('Variant', (p) => esc(p.variant))}
@@ -975,10 +983,12 @@ function applyTheme(theme) {
     : '☾ <span class="btn-word">Dark</span>';
   themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  localStorage.setItem('tvi-theme', theme);
+  try { localStorage.setItem('tvi-theme', theme); } catch { /* storage blocked: theme still applies this visit */ }
 }
-applyTheme(localStorage.getItem('tvi-theme') ||
-  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+let storedTheme = null;
+try { storedTheme = localStorage.getItem('tvi-theme'); } catch { /* storage blocked */ }
+applyTheme(storedTheme === 'dark' || storedTheme === 'light' ? storedTheme
+  : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 themeToggle.addEventListener('click', () => {
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 });
@@ -1026,24 +1036,43 @@ if (filtersToggle && filtersPanel) {
 
 const calcForm = document.querySelector('#calc-form');
 const calcOutput = document.querySelector('#calc-output');
+const nonNegative = (value) => {
+  const number = Number(value || 0);
+  return Number.isFinite(number) && number > 0 ? number : 0;
+};
 function calculate() {
   const data = new FormData(calcForm);
-  const listed = Number(data.get('listed') || 0);
+  const listed = nonNegative(data.get('listed'));
   if (!listed) {
     calcOutput.textContent = 'Enter the listed price and the effective price will appear here.';
     return;
   }
-  const bank = Number(data.get('bank') || 0);
-  const coupon = Number(data.get('coupon') || 0);
-  const exchange = Number(data.get('exchange') || 0);
-  const delivery = Number(data.get('delivery') || 0);
-  const emi = Number(data.get('emi') || 0);
-  const rawEffective = listed - bank - coupon - exchange + delivery + emi;
+  let bank = nonNegative(data.get('bank'));
+  let coupon = nonNegative(data.get('coupon'));
+  const exchange = nonNegative(data.get('exchange'));
+  const delivery = nonNegative(data.get('delivery'));
+  const emi = nonNegative(data.get('emi'));
+  const expiry = String(data.get('expiry') || '');
+  const expired = expiry && expiry < todayIso();
+  const combinable = data.get('combinable') === 'on';
+  const warnings = [];
+  if (expired && (bank || coupon)) {
+    warnings.push('Bank/coupon offer expiry date has passed, so those discounts are excluded.');
+    bank = 0; coupon = 0;
+  }
+  // Many stores do not let a bank offer and a coupon stack. Unless the
+  // visitor confirms they combine, count only the larger of the two.
+  const offerDiscount = combinable ? bank + coupon : Math.max(bank, coupon);
+  if (!combinable && bank && coupon) {
+    warnings.push(`Bank and coupon are not assumed to combine — only the larger (${money(offerDiscount)}) is counted. Tick the box only if the store terms allow both.`);
+  }
+  const rawEffective = listed - offerDiscount - exchange + delivery + emi;
   const effective = Math.max(0, rawEffective);
-  const withoutExchange = Math.max(0, listed - bank - coupon + delivery + emi);
+  const withoutExchange = Math.max(0, listed - offerDiscount + delivery + emi);
+  const warningHtml = warnings.length ? `<br><b>Check:</b> ${warnings.map(esc).join(' ')}` : '';
   calcOutput.innerHTML = rawEffective < 0
-    ? `<strong>${money(0)}</strong>Your discounts add up to more than the listed price — check the bank, coupon and exchange amounts. Without exchange: <b>${money(withoutExchange)}</b>.`
-    : `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. This price is real only if every offer condition is met.`;
+    ? `<strong>${money(0)}</strong>Your discounts add up to more than the listed price — check the bank, coupon and exchange amounts. Without exchange: <b>${money(withoutExchange)}</b>.${warningHtml}`
+    : `<strong>${money(effective)}</strong>Effective price with exchange. Without exchange: <b>${money(withoutExchange)}</b>. This price is real only if every offer condition is met.${warningHtml}`;
 }
 calcForm.addEventListener('input', calculate);
 
@@ -1343,21 +1372,11 @@ function renderSummary(data) {
     `Listed prices exclude bank, coupon, exchange and multi-buy discounts.`;
 }
 
-// The skeleton cards in the initial HTML are the loading state. In the
-// standalone build the data is inlined and would replace them before the
-// first paint, so hold the first render just long enough for the skeleton
-// to actually be seen (and for the swap to feel sequenced, not a flash).
-// A slow fetch simply shows the skeleton for as long as it really takes.
-const loadStartedAt = performance.now();
-const SKELETON_MIN_MS = 420;
+// Skeleton cards are only the real loading state: render as soon as data
+// is available, never hold verified prices back for an artificial delay.
 (window.__PRODUCTS__ ? Promise.resolve(window.__PRODUCTS__) : fetch('data/products.json').then((response) => {
     if (!response.ok) throw new Error('Product data load failed');
     return response.json();
-  }))
-  .then((data) => new Promise((resolve) => {
-    const wait = SKELETON_MIN_MS - (performance.now() - loadStartedAt);
-    if (wait > 0) setTimeout(() => resolve(data), wait);
-    else resolve(data);
   }))
   .then((data) => {
     products = data.products;
@@ -1534,7 +1553,18 @@ if ('IntersectionObserver' in window) {
     });
     item.addEventListener('mouseenter', () => arrow.setAttribute('aria-expanded', 'true'));
     item.addEventListener('mouseleave', () => {
-      if (!item.classList.contains('open')) arrow.setAttribute('aria-expanded', 'false');
+      if (!item.classList.contains('open') && !item.contains(document.activeElement)) {
+        arrow.setAttribute('aria-expanded', 'false');
+      }
+    });
+    // CSS :focus-within also opens the submenu, so aria-expanded must
+    // follow keyboard focus too, not only hover/click.
+    item.addEventListener('focusin', () => arrow.setAttribute('aria-expanded', 'true'));
+    item.addEventListener('focusout', () => {
+      setTimeout(() => {
+        if (!item.classList.contains('open') && !item.contains(document.activeElement)
+            && !item.matches(':hover')) arrow.setAttribute('aria-expanded', 'false');
+      }, 0);
     });
   });
   document.addEventListener('click', (event) => {

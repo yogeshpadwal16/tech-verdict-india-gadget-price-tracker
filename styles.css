@@ -2459,3 +2459,9 @@ html[data-theme="dark"] .alert-chip.target{color:#0d2417}
 .stage-main img{object-fit:cover;object-position:center 42%;padding:0;mix-blend-mode:normal}
 .stage-card figcaption{z-index:2}
 @media(max-width:640px){.stage-watch{right:2%}.stage-card figcaption{font-size:.68rem;padding:5px 9px;left:10px;bottom:10px}}
+
+/* Muse review fixes: calculator conditions + compare column headers */
+.calculator .calc-check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:.92rem}
+.calculator .calc-check input{width:20px;height:20px;min-height:20px;accent-color:var(--gold-strong)}
+.compare-table th[scope="col"]{min-width:168px;text-transform:none;letter-spacing:0;color:var(--ink)}
+@media(max-width:760px){.compare-table th[scope="col"]{min-width:150px}}

@@ -154,7 +154,7 @@
         <li>Price history on every product</li>
         <li>Verification date on every price</li>
       </ul>
-      <div id="category-chips" class="chips" aria-label="Product categories"></div>
+      <div id="category-chips" class="chips" role="group" aria-label="Product categories"></div>
       </div>
       <div class="hero-stage" aria-hidden="true">
         <div class="stage-ring"></div>
@@ -255,7 +255,7 @@
             <option value="2000-10000">₹2,000 – ₹10,000</option>
             <option value="10000-30000">₹10,000 – ₹30,000</option>
             <option value="30000-60000">₹30,000 – ₹60,000</option>
-            <option value="60000-99999999">Above ₹60,000</option>
+            <option value="60000-99999999">₹60,000 &amp; above</option>
           </select>
         </label>
         <label>Verdict
@@ -287,7 +287,7 @@
       </div>
 
       <p id="result-count" class="result-count" aria-live="polite">Loading verified prices…</p>
-      <div id="grid" class="grid" aria-live="polite" aria-busy="true">
+      <div id="grid" class="grid" aria-busy="true">
         <p class="sr-only" role="status">Loading verified prices…</p>
         <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
         <div class="card skeleton" aria-hidden="true"><div class="sk-media"></div><div class="sk-line sk-cat"></div><div class="sk-line sk-title"></div><div class="sk-line sk-title short"></div><div class="sk-line sk-meta"></div><div class="sk-line sk-price"></div><div class="sk-line sk-sub"></div><div class="sk-actions"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line"></div></div></div>
@@ -323,6 +323,8 @@
         <label>Exchange value (₹)<input name="exchange" type="number" min="0" step="1" value="0"></label>
         <label>Delivery charge (₹)<input name="delivery" type="number" min="0" step="1" value="0"></label>
         <label>EMI extra cost (₹)<input name="emi" type="number" min="0" step="1" value="0"></label>
+        <label>Bank/coupon expiry date<input name="expiry" type="date"></label>
+        <label class="calc-check"><input name="combinable" type="checkbox"> Store terms allow bank + coupon together</label>
         <output id="calc-output">Enter the listed price and the effective price will appear here.</output>
       </form>
     </section>
@@ -344,7 +346,7 @@
       <div class="store-coverage" id="store-coverage">
         <h3>Store coverage</h3>
         <div id="store-list" class="store-list"></div>
-        <p class="hero-note" id="how-verdicts">Single-store prices stay at WAIT. A BUY verdict needs a second trusted-store comparison and price history, not just a big MRP discount.</p>
+        <p class="hero-note" id="how-verdicts">Single-store prices stay at WAIT. A BUY verdict needs a fresh in-stock second-store comparison by a real margin; tracked history can also hold it at WAIT. A big MRP discount alone never makes a BUY.</p>
         <p class="hero-note" id="affiliate-disclosure"><strong>Affiliate disclosure:</strong> this tracker currently has no affiliate links and earns nothing from the store links shown. If affiliate links are ever added, they will be labelled as such and will never decide a verdict, a price, or which store is shown first.</p>
       </div>
     </section>
