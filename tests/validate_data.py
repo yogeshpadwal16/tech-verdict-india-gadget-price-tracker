@@ -46,7 +46,7 @@ for product in products:
         verified += 1
         assert product["status"] == "Verified", f"{product['id']} has offers but is not Verified"
     for offer in product["offers"]:
-        for field in ("store", "url", "listed_price", "stock", "verified_at", "warranty", "mrp"):
+        for field in ("store", "url", "listed_price", "stock", "verified_at", "warranty"):
             assert offer.get(field), f"Offer for {product['id']} missing {field}"
         # Seller name is optional only on marketplaces (owner decision
         # 2026-12-30): the visitor sees the seller on the store product
@@ -61,7 +61,11 @@ for product in products:
         assert host in allowed_hosts, f"URL host not allowlisted for {product['id']}: {host}"
         assert offer["url"].startswith("https://"), f"Offer URL must be https for {product['id']}"
         assert isinstance(offer["listed_price"], (int, float)) and offer["listed_price"] > 0
-        assert offer["mrp"] >= offer["listed_price"], f"MRP below listed price for {product['id']}"
+        # MRP may be honestly unknown (null) when the store page does not
+        # show it; never substitute listed price as MRP.
+        assert offer.get("mrp") is None or offer["mrp"] >= offer["listed_price"], f"MRP below listed price for {product['id']}"
+        if "MRP not shown" in offer.get("offer_notes", ""):
+            assert offer.get("mrp") is None, f"Substituted MRP for {product['id']}: notes say MRP not shown but mrp={offer.get('mrp')}"
         datetime.fromisoformat(offer["verified_at"])
         offer_urls.append(offer["url"])
     for point in product["history"]:

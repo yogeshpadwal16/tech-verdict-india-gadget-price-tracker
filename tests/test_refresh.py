@@ -36,10 +36,10 @@ NOW_ISO = "2026-12-28T11:15:00+05:30"
 def jsonld_page(price, currency="INR", extra_head=""):
     return f"""<html><head>{extra_head}
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Product","name":"Widget",
+{{"@context":"https://schema.org","@type":"Product","name":"Widget A 8GB 128GB",
  "offers":{{"@type":"Offer","price":{price},"priceCurrency":"{currency}",
  "availability":"https://schema.org/InStock"}}}}
-</script></head><body>Widget</body></html>"""
+</script></head><body>Widget A</body></html>"""
 
 
 def meta_page(amount, currency="INR"):
@@ -357,6 +357,56 @@ class TestStaleReport(unittest.TestCase):
         self.assertEqual(report["stale_over_7d_count"], 2)
         self.assertEqual(report["freshness_buckets"][">7d"], 2)
 
+
+
+
+class TestStockVariantAndRedirect(unittest.TestCase):
+    def run_refresh(self, data, fetcher, **kwargs):
+        kwargs.setdefault("delay", 0)
+        return refresh.refresh(data, fetcher, today=TODAY, now_iso=NOW_ISO, **kwargs)
+
+    def test_meta_price_only_does_not_refresh_verified_at(self):
+        data = sample_data(); before = copy.deepcopy(data)
+        report = self.run_refresh(data, fetcher_returning(meta_page("9499")), limit=1)
+        self.assertEqual(data, before)
+        self.assertTrue(report["outcomes"][0]["reason"].startswith("price_only_no_stock_variant"))
+
+    def test_missing_availability_does_not_refresh(self):
+        page = jsonld_page(9499).replace('"availability":"https://schema.org/InStock"', '"availability":"https://schema.org/Unknown"')
+        data = sample_data(); before = copy.deepcopy(data)
+        report = self.run_refresh(data, fetcher_returning(page), limit=1)
+        self.assertEqual(data, before)
+        self.assertIn("availability", report["outcomes"][0]["reason"])
+
+    def test_wrong_variant_capacity_rejected(self):
+        page = jsonld_page(9499).replace("Widget A 8GB 128GB", "Widget A 8GB 256GB")
+        data = sample_data()
+        # URL slug has no capacity, structured name says 256GB not 128GB:
+        # 128 token absent from identity -> rejected via capacity check only
+        # if amount missing; amount 128 is absent, so must reject.
+        before = copy.deepcopy(data)
+        report = self.run_refresh(data, fetcher_returning(page), limit=1)
+        self.assertEqual(data, before)
+        self.assertTrue(report["outcomes"][0]["reason"].startswith("price_only_no_stock_variant"))
+
+    def test_out_of_stock_availability_updates_stock(self):
+        page = jsonld_page(9499).replace("InStock", "OutOfStock")
+        data = sample_data()
+        self.run_refresh(data, fetcher_returning(page), limit=1)
+        self.assertEqual(data["products"][0]["offers"][0]["stock"], "Out of stock")
+        self.assertEqual(data["products"][0]["offers"][0]["verified_at"], NOW_ISO)
+
+    def test_cross_host_redirect_rejected(self):
+        data = sample_data(); before = copy.deepcopy(data)
+        def fetch(url):
+            return 200, "https://evil.example/widget-a", jsonld_page(9499)
+        report = self.run_refresh(data, fetch, limit=1)
+        self.assertEqual(data, before)
+        self.assertEqual(report["outcomes"][0]["reason"], "redirect_cross_host")
+        self.assertTrue(refresh.redirect_host_allowed(
+            "https://www.croma.com/p/1", "https://croma.com/p/1"))
+        self.assertFalse(refresh.redirect_host_allowed(
+            "https://www.croma.com/p/1", "https://croma.com.evil.example/p/1"))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
