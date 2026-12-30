@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T12:55:00+05:30",
+  "generated_at": "2026-12-30T14:05:00+05:30",
   "products": [
     {
       "id": "ambrane-charge-70",
@@ -607,7 +607,7 @@
           "mrp": 2499,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:55:00+05:30",
           "offer_notes": "Second-store comparison. White adapter only verified, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "White • Adapter only"
         }
@@ -627,6 +627,11 @@
           "date": "2026-12-29",
           "price": 1949,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1899,
+          "store": "OnePlus Official Store"
         }
       ],
       "notes": [
@@ -1569,11 +1574,11 @@
           "store": "Xiaomi Official Store",
           "seller": "Xiaomi Technology India Pvt Ltd",
           "url": "https://www.mi.com/in/product/xiaomi-power-bank-4i-10000mah/buy/?gid=4224100522",
-          "listed_price": 1299,
+          "listed_price": 1499,
           "mrp": 2499,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:55:00+05:30",
           "offer_notes": "Second-store comparison. Coral Purple selected on page 22.5W, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Coral Purple • Triple output • PD support"
         }
@@ -1593,6 +1598,11 @@
           "date": "2026-12-29",
           "price": 1299,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1499,
+          "store": "Xiaomi Official Store"
         }
       ],
       "notes": [
@@ -1635,7 +1645,7 @@
           "mrp": 3999,
           "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Second-store comparison. Jet Black BHR9007IN cable in box verified, live page verified; not available for pincode 400001. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Jet Black • BHR9007IN • 33W max output"
         }
@@ -1655,6 +1665,11 @@
           "date": "2026-12-29",
           "price": 2149,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 2299,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -2501,7 +2516,7 @@
           "mrp": 24999,
           "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Second-store comparison. Purple, live page verified; not available for pincode 400001. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Earbuds • Purple"
         }
@@ -2521,6 +2536,11 @@
           "date": "2026-12-29",
           "price": 17999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 17999,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -2688,11 +2708,11 @@
           "store": "Croma",
           "seller": "Croma (Infiniti Retail)",
           "url": "https://www.croma.com/jbl-tune-beam-2-jbltbeam2blk-tws-earbuds-with-adaptive-noise-cancellation-ip54-water-resistant-smart-ambient-technology-black-/p/313877",
-          "listed_price": 4999,
+          "listed_price": 5499,
           "mrp": 11999,
           "stock": "In stock",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Second-store comparison. Black, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Earbuds • Black"
         }
@@ -2712,6 +2732,11 @@
           "date": "2026-12-29",
           "price": 4999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 5499,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -3388,7 +3413,7 @@
           "mrp": null,
           "stock": "In stock",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Second-store comparison. Astral Teal, live page verified; MRP not shown on store page; recorded as unknown (null), no discount claimed. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Earbuds • Astral Teal"
         }
@@ -3408,6 +3433,11 @@
           "date": "2026-12-29",
           "price": 3499,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 3499,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -3512,7 +3542,7 @@
           "mrp": 8999,
           "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Second-store comparison. Metallic Grey, live page verified; not available for pincode 400001. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Earbuds • Metallic Grey"
         }
@@ -3532,6 +3562,11 @@
           "date": "2026-12-29",
           "price": 5499,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 5499,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -3919,10 +3954,10 @@
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/samsung-galaxy-buds4-pro-in-ear-wireless-earbuds-with-hi-fi-audio-adaptive-anc-20-and-eq-20-2-way-speaker-360-audio-voice-detect-20-live-translation-head-gesture-ip57-white-mm4t7b-9960666",
           "listed_price": 19499,
-          "mrp": 22999,
+          "mrp": 29999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:30:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • White"
         },
@@ -3954,6 +3989,11 @@
           "date": "2026-12-29",
           "price": 22999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 19499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -3981,10 +4021,10 @@
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/sennheiser-accentum-tws-earbuds-white-mrc47o-10267674",
           "listed_price": 10990,
-          "mrp": 10990,
+          "mrp": 19990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:30:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • White"
         },
@@ -4016,6 +4056,11 @@
           "date": "2026-12-29",
           "price": 10990,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 10990,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4110,10 +4155,10 @@
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/sony-linkbuds-fit-wf-ls910n-active-noise-cancelling-wireless-bluetooth-earbuds-comfortable-fit-with-new-supporters-high-call-quality-with-ai-touchless-operation-green-m92mpv-9052547",
           "listed_price": 14990,
-          "mrp": 18990,
+          "mrp": 24990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:30:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Green"
         },
@@ -4140,6 +4185,11 @@
           "date": "2026-12-27",
           "price": 14990,
           "store": "Croma"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 14990,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4166,11 +4216,11 @@
           "store": "Croma",
           "seller": "Infiniti Retail Ltd. (Croma)",
           "url": "https://www.croma.com/sony-ult-wear-wh-ult900n-bluetooth-headset-with-mic-40-mm-neodymium-drivers-over-ear-forest-grey-/p/307143",
-          "listed_price": 16990,
+          "listed_price": 14990,
           "mrp": 24990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Headphones • Forest Grey"
         },
@@ -4202,6 +4252,11 @@
           "date": "2026-12-29",
           "price": 14990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 14990,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -4233,6 +4288,11 @@
           "date": "2026-12-29",
           "price": 14990,
           "store": "Flipkart"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 12990,
+          "store": "Reliance Digital"
         }
       ],
       "id": "sony-wf-1000xm5",
@@ -4246,11 +4306,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/sony-wf1000xm5-tws-earbuds-with-up-to-36-hours-battery-life-and-quick-charge-active-noise-cancellation-black-ln0fcs-7534140",
-          "listed_price": 24990,
+          "listed_price": 12990,
           "mrp": 24990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:31:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Black"
         },
@@ -4470,11 +4530,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/sony-wh-1000xm6-the-best-wireless-noise-canceling-headphones-hd-nc-processor-qn3-12-microphones-adaptive-nc-optimizer-mastered-by-engineers-studio-quality-platinum-silver-mg0trt-9489469",
-          "listed_price": 36990,
-          "mrp": 39990,
+          "listed_price": 35999,
+          "mrp": 49990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:31:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Headphones • Platinum Silver"
         },
@@ -4506,6 +4566,11 @@
           "date": "2026-12-29",
           "price": 36990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 35999,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4647,10 +4712,10 @@
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/boat-airdopes-141-anc-tws-in-ear-earbuds-with-32-db-anc-42-hrs-playback-50-ms-low-latency-beast-mode-iwp-tech-quad-mics-with-enx-asap-charge-usb-type-c-port-and-ipx5-green-lzizis-8111860",
           "listed_price": 1599,
-          "mrp": 1599,
+          "mrp": 5990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:29:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Green"
         },
@@ -4682,6 +4747,11 @@
           "date": "2026-12-29",
           "price": 1499,
           "store": "boAt Official Store"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 1599,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4806,10 +4876,10 @@
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/boat-nirvana-ivy-pro-tws-earbuds-with-dolby-atmos-head-tracking-52-db-hybrid-adaptive-anc-hi-res-ldac-titanium-dual-drivers-purple-haze-mfwhig-9483492",
           "listed_price": 5899,
-          "mrp": 5899,
+          "mrp": 17990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:31:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Purple Haze"
         },
@@ -4836,6 +4906,11 @@
           "date": "2026-12-27",
           "price": 5549,
           "store": "boAt Official Store"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 5899,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4919,11 +4994,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/boat-rockerz-551-anc-pro-bluetooth-headphone-with-42-db-adaptive-anc-72-hours-plackback-40-mm-drivers-enx-tech-beast-mode-bt-v54-foldable-cups-hazel-beige-m6gevl-8856060",
-          "listed_price": 3999,
-          "mrp": 3999,
+          "listed_price": 3299,
+          "mrp": 8990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2026-12-30T13:31:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Headphones • Hazel Beige"
         },
@@ -4955,6 +5030,11 @@
           "date": "2026-12-29",
           "price": 3499,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 3299,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -6901,7 +6981,7 @@
           "mrp": 67999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "8GB RAM • 128GB • Deep Titanium"
         },
@@ -6933,6 +7013,11 @@
           "date": "2026-12-29",
           "price": 42999,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 42999,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -10184,7 +10269,7 @@
           "mrp": 72999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "8GB RAM • 128GB • White"
         }
@@ -10192,6 +10277,11 @@
       "history": [
         {
           "date": "2026-12-26",
+          "price": 72999,
+          "store": "Croma"
+        },
+        {
+          "date": "2026-12-30",
           "price": 72999,
           "store": "Croma"
         }
@@ -11500,7 +11590,7 @@
           "mrp": 76999,
           "stock": "Out of stock",
           "warranty": "1 year manufacturer warranty for device, 6 months for in-box accessories",
-          "verified_at": "2026-12-27T10:45:00+05:30",
+          "verified_at": "2026-12-30T13:50:00+05:30",
           "offer_notes": "Second-store comparison. Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "12GB RAM • 256GB • Legend"
         }
@@ -11520,6 +11610,11 @@
           "date": "2026-12-29",
           "price": 85999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 68988,
+          "store": "Flipkart"
         }
       ],
       "notes": [
@@ -12055,11 +12150,11 @@
           "store": "Croma",
           "seller": "Infiniti Retail Ltd. (Croma)",
           "url": "https://www.croma.com/apple-watch-ultra-4-gps+cellular-with-desert-alpine-loop-m-49mm-retina-ltpo3-oled-display-natural-titanium-case-/p/325974",
-          "listed_price": 106990,
+          "listed_price": 102290,
           "mrp": 109900,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "GPS + Cellular • 49mm • Natural Titanium • Desert Alpine Loop M"
         },
@@ -12091,6 +12186,11 @@
           "date": "2026-12-29",
           "price": 101790,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 102290,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -12245,7 +12345,7 @@
           "mrp": 7999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "49.7mm AMOLED • Dual Band GPS • Black Strap"
         },
@@ -12272,6 +12372,11 @@
           "date": "2026-12-27",
           "price": 5499,
           "store": "Tata Neu"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 5499,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -13168,11 +13273,11 @@
           "store": "Croma",
           "seller": "Infiniti Retail Ltd. (Croma)",
           "url": "https://www.croma.com/samsung-galaxy-watch8-wi-fi+bt+gps+lte-wear-os-smartwatch-44mm-super-amoled-display-3nm-processor-fall-detection-sport-strap-/p/316939",
-          "listed_price": 33999,
+          "listed_price": 35599,
           "mrp": 45999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2026-12-30T13:45:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "GPS + LTE • 44mm • Sport Strap"
         },
@@ -13204,6 +13309,11 @@
           "date": "2026-12-29",
           "price": 33999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2026-12-30",
+          "price": 35599,
+          "store": "Croma"
         }
       ],
       "notes": [
