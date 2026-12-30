@@ -25,7 +25,7 @@ allowed_hosts = {
     "realme.com", "store.google.com", "apple.com", "bose.in", "boseindia.com", "gonoise.com",
     "amazfit.com", "in.amazfit.com", "buy.realme.com", "motorola.in",
     "ambraneindia.com", "portronics.com", "fastrack.in", "titan.co.in", "in.jbl.com",
-    "urbnworld.com",
+    "urbnworld.com", "cheapestinindia.com", "mcp.cheapestinindia.com",
 }
 
 payload = json.loads(DATA.read_text(encoding="utf-8"))
@@ -46,8 +46,16 @@ for product in products:
         verified += 1
         assert product["status"] == "Verified", f"{product['id']} has offers but is not Verified"
     for offer in product["offers"]:
-        for field in ("store", "seller", "url", "listed_price", "stock", "verified_at", "warranty", "mrp"):
+        for field in ("store", "url", "listed_price", "stock", "verified_at", "warranty", "mrp"):
             assert offer.get(field), f"Offer for {product['id']} missing {field}"
+        # Seller name is optional only on marketplaces (owner decision
+        # 2026-12-30): the visitor sees the seller on the store product
+        # page after redirect. Every other store must name its seller.
+        if offer["store"] not in ("Amazon.in", "Flipkart"):
+            assert offer.get("seller"), f"Offer for {product['id']} missing seller"
+        if offer.get("source") == "CheapestInIndia":
+            assert "via CheapestInIndia" in offer.get("offer_notes", ""), \
+                f"CheapestInIndia-sourced offer for {product['id']} must be labelled as such"
         assert offer["store"] in allowed_stores, f"Store not allowlisted for {product['id']}: {offer['store']}"
         host = urlparse(offer["url"]).netloc.lower().removeprefix("www.")
         assert host in allowed_hosts, f"URL host not allowlisted for {product['id']}: {host}"
