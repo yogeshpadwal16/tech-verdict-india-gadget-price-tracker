@@ -55,8 +55,32 @@ let compareSet = new Set();
 const money = (value) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(value);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
-const imgSrc = (product) => (window.__IMAGES__ && window.__IMAGES__[product.id]) || product.image;
-const inStock = (offer) => !/out of stock|sold out/i.test(offer.stock);
+// Runtime URL safety: data is contributor-editable, so never render an
+// unsafe scheme (javascript:, data:text/html, http:, protocol-relative)
+// as a clickable store link or image source.
+const safeStoreUrl = (value) => {
+  try {
+    const url = new URL(String(value || ''));
+    return url.protocol === 'https:' && url.hostname ? url.href : null;
+  } catch { return null; }
+};
+const safeImageSrc = (value) => {
+  const src = String(value || '');
+  if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(src)) return src;
+  if (/^assets\/[\w./-]+$/i.test(src) && !src.includes('..')) return src;
+  return safeStoreUrl(src);
+};
+const imgSrc = (product) => safeImageSrc((window.__IMAGES__ && window.__IMAGES__[product.id]) || product.image);
+// Stock is 'in' ONLY on explicit in-stock evidence. Unknown, merely
+// 'Listed', check-pincode and delivery-not-available are 'check' (never
+// counted as buyable); out/sold/unavailable are 'out'.
+const stockState = (offer) => {
+  const stock = String(offer?.stock || '');
+  if (/out of stock|sold out|currently unavailable|notify me/i.test(stock)) return 'out';
+  if (/check pincode|delivery not available|not available|unknown|not confirmed|confirm.*(?:pincode|delivery|stock)/i.test(stock)) return 'check';
+  if (/\bin\s*stock\b|available to order|standard delivery available/i.test(stock)) return 'in';
+  return 'check';
+};
 // Best = cheapest confirmed in-stock offer first; "check pincode" and
 // out-of-stock offers rank below it (same order the verdict engine uses,
 // so the card, detail view and verdict reasons always name the same store).
@@ -65,7 +89,7 @@ const bestOffer = (product) => product.offers.length
       ({ in: 0, check: 1, out: 2 }[stockState(a)] - { in: 0, check: 1, out: 2 }[stockState(b)])
       || (a.listed_price - b.listed_price))[0]
   : null;
-const discountPct = (offer) => (offer && offer.mrp > offer.listed_price)
+const discountPct = (offer) => (offer && Number.isFinite(offer.mrp) && offer.mrp > offer.listed_price)
   ? Math.round((1 - offer.listed_price / offer.mrp) * 100)
   : 0;
 const fmtDate = (iso) => {
@@ -111,8 +135,6 @@ function bestInStockOffer(product) {
 // History rules activate once multi-date history exists.
 const BIG_STORES = new Set(['Reliance Digital', 'Vijay Sales', 'Croma', 'Tata Neu']);
 const KNOWN_SELLERS = new Set(['RetailNet', 'SVPeripherals', 'Truenet Commerce', 'Truenet', 'SuperComNet', 'MPDSLERetail', 'BTPLD']);
-const stockState = (offer) => /out of stock|sold out/i.test(offer.stock) ? 'out'
-  : /check pincode/i.test(offer.stock) ? 'check' : 'in';
 const trustTier = (offer) => (BIG_STORES.has(offer.store) || /Official Store/.test(offer.store)) ? 'trusted'
   : KNOWN_SELLERS.has(offer.seller) ? 'known-marketplace' : 'marketplace';
 
@@ -122,12 +144,13 @@ function verdictFor(product) {
   const offers = [...product.offers].sort((a, b) =>
     ({ in: 0, check: 1, out: 2 }[stockState(a)] - { in: 0, check: 1, out: 2 }[stockState(b)])
     || (a.listed_price - b.listed_price));
-  const best = offers[0];
+  const inStockOffers = offers.filter((offer) => stockState(offer) === 'in');
+  const best = inStockOffers[0] || offers[0];
   const ageDays = Math.floor((Date.now() - new Date(best.verified_at)) / 86400000);
-  if (stockState(best) === 'out') {
+  if (!inStockOffers.length && stockState(best) === 'out') {
     return { verdict: 'SKIP', score: 5, reasons: ['No in-stock offer at any tracked store right now.'] };
   }
-  if (stockState(best) === 'check') {
+  if (!inStockOffers.length) {
     return { verdict: 'WAIT', score: 35, reasons: [`Best price ${money(best.listed_price)} at ${best.store}, but stock is not confirmed for your pincode.`] };
   }
   if (ageDays > 7) {
@@ -143,17 +166,18 @@ function verdictFor(product) {
       return { verdict: 'WAIT', score: 40, reasons: [`${money(best.listed_price)} is over 10% above its tracked low of ${money(low)}.`] };
     } else historyNote = `Tracked low is ${money(low)} across ${dates.length} dates.`;
   }
-  if (offers.length < 2) {
-    return { verdict: 'WAIT', score: 45, reasons: [`Only one trusted store tracked so far (${best.store}).`, historyNote] };
+  if (inStockOffers.length < 2) {
+    return { verdict: 'WAIT', score: 45, reasons: [`Only one in-stock trusted store tracked so far (${best.store}); out-of-stock or unconfirmed offers do not count in the comparison.`, historyNote] };
   }
-  const next = Math.min(...offers.slice(1).map((o) => o.listed_price));
+  // Comparison is in-stock only: an out-of-stock or unconfirmed cheaper
+  // price must never create (or destroy) a BUY margin.
+  const next = inStockOffers[1].listed_price;
   const save = next - best.listed_price;
   const pct = next ? (save / next) * 100 : 0;
   const warrantyKnown = !/confirm/i.test(best.warranty);
   const tier = trustTier(best);
   if (pct >= 5 && save >= 500) reasons.push(`${pct.toFixed(1)}% (${money(save)}) below the next store.`);
   else if (save > 0) reasons.push(`Only ${money(save)} below the next store — no real advantage yet.`);
-  else if (save < 0) reasons.push(`A cheaper ${money(next)} price exists but is out of stock or unconfirmed.`);
   else reasons.push('Tracked stores agree on price — no advantage yet.');
   reasons.push(best.seller ? (tier === 'trusted' ? `Seller: ${best.seller} (${best.store}).`
     : `Marketplace seller: ${best.seller} — verify warranty and GST invoice before paying.`)
@@ -554,7 +578,7 @@ function openDetail(id, pushHash = true) {
         </div>
         <p class="detail-meta">${esc(item.offer_notes)}</p>
         <div class="detail-actions">
-          <a class="button primary small" href="${esc(item.url)}" target="_blank" rel="noopener">Open this product at ${esc(item.store)} ↗</a>
+          ${safeStoreUrl(item.url) ? `<a class="button primary small" href="${esc(safeStoreUrl(item.url))}" target="_blank" rel="noopener noreferrer">Open this product at ${esc(item.store)} ↗</a>` : '<span class="detail-meta">Store link unavailable (unsafe or missing URL rejected).</span>'}
         </div>
       </div>`).join('') : '<p class="detail-meta">No verified price yet. We do not show a price until the exact variant, store, stock, direct/redirect link and date are verified.</p>'}
     <div class="watch-note target-box">
@@ -678,7 +702,7 @@ function openCompare() {
   const selected = [...compareSet].map((id) => products.find((item) => item.id === id)).filter(Boolean);
   if (selected.length < 2) return;
   const row = (label, value) => `<tr><th scope="row">${esc(label)}</th>${selected.map((product) => `<td>${value(product)}</td>`).join('')}</tr>`;
-  const prices = selected.map((p) => bestOffer(p)?.listed_price).filter(Number.isFinite);
+  const prices = selected.map((p) => bestInStockOffer(p)?.listed_price).filter(Number.isFinite);
   const lowest = prices.length ? Math.min(...prices) : null;
   // Score bars (step 8): price bar is relative to the cheapest here (lower
   // price = fuller bar), discount bar is % off MRP, verdict bar is the
@@ -694,19 +718,20 @@ function openCompare() {
       ${row('Verdict score', (p) => { const v = verdictFor(p); return bar(v.score, `${v.score}/100`, `verdict-${v.verdict.toLowerCase()}`); })}
       ${row('Variant', (p) => esc(p.variant))}
       ${row('Category', (p) => esc(p.category))}
-      ${row('Best price', (p) => bestOffer(p) ? `<span class="compare-price">${money(bestOffer(p).listed_price)}</span>${bestOffer(p).listed_price === lowest && selected.length > 1 ? ' <span class="best-pill">Lowest here</span>' : ''}` : 'Pending')}
+      ${row('Best price', (p) => bestOffer(p) ? `<span class="compare-price">${money(bestOffer(p).listed_price)}</span>${stockState(bestOffer(p)) === 'in' && bestOffer(p).listed_price === lowest && selected.length > 1 ? ' <span class="best-pill">Lowest in-stock here</span>' : stockState(bestOffer(p)) !== 'in' ? ' <span class="best-pill">Not confirmed in stock</span>' : ''}` : 'Pending')}
       ${row('Price vs lowest here', (p) => {
-        const offer = bestOffer(p);
-        if (!offer || !lowest) return '—';
+        const offer = bestInStockOffer(p);
+        if (!offer || !lowest) return '— (no in-stock offer)';
         const extra = offer.listed_price - lowest;
         return bar((lowest / offer.listed_price) * 100,
-          extra === 0 ? 'Lowest price here' : `${money(extra)} more than the lowest here`, 'price-bar');
+          extra === 0 ? 'Lowest in-stock price here' : `${money(extra)} more than the lowest in-stock here`, 'price-bar');
       })}
-      ${row('MRP', (p) => bestOffer(p) ? money(bestOffer(p).mrp) : '—')}
+      ${row('MRP', (p) => bestOffer(p) && Number.isFinite(bestOffer(p).mrp) ? money(bestOffer(p).mrp) : 'MRP not shown')}
       ${row('Off MRP', (p) => {
         const offer = bestOffer(p);
         if (!offer) return '—';
         const pct = discountPct(offer);
+        if (!Number.isFinite(offer.mrp)) return 'MRP not shown — no discount claimed';
         return pct ? bar(pct, `${pct}% off MRP`, 'discount-bar') : 'No MRP discount';
       })}
       ${row('Store', (p) => bestOffer(p) ? esc(bestOffer(p).store) : '—')}
