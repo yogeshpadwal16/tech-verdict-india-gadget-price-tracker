@@ -140,7 +140,7 @@
       <div class="hero-copy">
       <p class="eyebrow">Gadget Price Tracker · India</p>
       <h1>Gadget prices,<br><span>decoded.</span></h1>
-      <p class="lead">Not the cheapest price — the <b>real effective price</b>. Bank offers, exchange, EMI, seller, warranty and price history, everything separate and verified — one clear <b>BUY / WAIT / SKIP</b> verdict.</p>
+      <p class="lead">Not the cheapest price — the <b>real effective price</b>. Current price vs other stores, price history and whether it is higher or lower than before — everything separate and dated — one clear <b>BUY / WAIT / SKIP</b> verdict.</p>
       <div class="hero-search-wrap">
         <label class="hero-search">
           <span class="sr-only">Search products</span>
@@ -151,7 +151,7 @@
       </div>
       <ul class="hero-trust">
         <li>Big stores &amp; official brand stores only</li>
-        <li>Seller named on every price</li>
+        <li>Price history on every product</li>
         <li>Verification date on every price</li>
       </ul>
       <div id="category-chips" class="chips" aria-label="Product categories"></div>
@@ -162,6 +162,10 @@
         <figure class="stage-card stage-watch"><img src="assets/products/amazfit-balance-2.webp" alt=""><figcaption>Smartwatches</figcaption></figure>
         <figure class="stage-card stage-buds"><img src="assets/products/apple-airpods-4-anc.webp" alt=""><figcaption>Earbuds</figcaption></figure>
         <div class="stage-verdict"><span>One clear verdict</span><strong>BUY · WAIT · SKIP</strong></div>
+      </div>
+      <div class="hero-ticker" aria-label="Latest recorded price drops">
+        <span class="ticker-label">Latest drops</span>
+        <div class="ticker-viewport"><div class="ticker-track" id="hero-ticker-track"></div></div>
       </div>
     </section>
 
@@ -329,12 +333,12 @@
           <p class="eyebrow">Trust first</p>
           <h2>Our rules</h2>
         </div>
-        <p id="trust-summary">Prices come only from big stores and official brand stores, with the actual seller named on marketplaces.</p>
+        <p id="trust-summary">Prices come only from big stores and official brand stores. On Amazon/Flipkart the seller is shown on the product page you open — we track the price, verdict and history here.</p>
       </div>
       <div class="rules">
         <article><span class="rule-num" aria-hidden="true">01</span><h3>Exact variant</h3><p>If RAM, storage, colour, size or connectivity differs, there is no comparison.</p></article>
         <article><span class="rule-num" aria-hidden="true">02</span><h3>Offer breakup</h3><p>Bank, coupon, exchange, EMI and delivery are shown separately. No single “after offers” number.</p></article>
-        <article><span class="rule-num" aria-hidden="true">03</span><h3>Seller + warranty</h3><p>No BUY verdict without an authorized seller, India warranty and GST invoice check.</p></article>
+        <article><span class="rule-num" aria-hidden="true">03</span><h3>Check before paying</h3><p>Marketplace seller, India warranty and GST invoice are shown on the store product page — check them there before paying.</p></article>
         <article><span class="rule-num" aria-hidden="true">04</span><h3>Honest stale date</h3><p>An old price is never shown as today's. If it is not re-verified, its date stays visible.</p></article>
       </div>
       <div class="store-coverage" id="store-coverage">
@@ -350,11 +354,11 @@
           <p class="eyebrow">About</p>
           <h2 id="about-title">About Tech Verdict India</h2>
         </div>
-        <p>Tech Verdict India helps people in India buy gadgets with confidence: real effective prices from big stores and official brand stores only, every price with its store, seller and verification date, and one clear BUY / WAIT / SKIP verdict.</p>
+        <p>Tech Verdict India helps people in India buy gadgets with confidence: real effective prices from big stores and official brand stores only, every price with its store and verification date, and one clear BUY / WAIT / SKIP verdict.</p>
       </div>
       <div class="rules about-rules">
         <article><span class="rule-num" aria-hidden="true">01</span><h3>Who we are</h3><p>An independent Indian tech publication. No store pays for placement, and no verdict is for sale.</p></article>
-        <article id="how-we-verify"><span class="rule-num" aria-hidden="true">02</span><h3>How we verify prices</h3><p>Exact variant, named seller, India warranty and GST invoice are checked before a price is published. A price that is not re-verified keeps its old date — it is never dressed up as today's.</p></article>
+        <article id="how-we-verify"><span class="rule-num" aria-hidden="true">02</span><h3>How we verify prices</h3><p>Exact variant, stock, link and date are checked before a price is published. Marketplace seller and warranty are checked on the store page after redirect. A price that is not re-verified keeps its old date — it is never dressed up as today's.</p></article>
         <article><span class="rule-num" aria-hidden="true">03</span><h3>Sister PC tracker</h3><p>Building a PC instead? Our <a href="https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/" target="_blank" rel="noopener">PC Price Tracker</a> covers parts from audited Indian stores with the same rules.</p></article>
         <article id="about-socials"><span class="rule-num" aria-hidden="true">04</span><h3>Follow us</h3><p>Daily tech launches, leaks and India pricing with a clear verdict on <a href="https://x.com/TechVerdictIN" target="_blank" rel="noopener">X</a>, <a href="https://www.instagram.com/techverdict.india/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.threads.com/@techverdict.india" target="_blank" rel="noopener">Threads</a> and <a href="https://www.youtube.com/@TechVerdictIndia" target="_blank" rel="noopener">YouTube</a>.</p></article>
       </div>

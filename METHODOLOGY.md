@@ -5,7 +5,7 @@
 Every published offer must record:
 
 - Product ID and exact variant
-- Store and seller
+- Store (seller name optional on Amazon/Flipkart — shown on the store product page after redirect)
 - Direct product URL
 - Listed price
 - Bank/card discount and its conditions
@@ -35,12 +35,12 @@ The price without exchange must also be shown because exchange value depends on 
 
 ## Verdict rules
 
-- **BUY:** verified price is genuinely good against price history and alternatives, seller/warranty checks pass, and no clearly better imminent option is known.
+- **BUY:** current price is genuinely lower than other tracked stores / tracked history, in stock and fresh. Marketplace seller/warranty/GST are checked by the visitor on the store page before paying.
 - **WAIT:** price is unverified, offer terms are unclear, a launch/sale is expected to change value, or the current price is not compelling.
-- **SKIP:** poor value, unsafe seller/warranty position, misleading offer, obsolete product at an unjustified price, or a clearly better alternative exists.
+- **SKIP:** poor value, misleading offer, obsolete product at an unjustified price, or a clearly better alternative exists.
 
 No verdict may be decided by affiliate commission.
 
 ## Store allowlist
 
-Big stores only: Amazon.in, Flipkart, Reliance Digital, Croma, Vijay Sales, Tata Neu and official brand stores. Small or unknown stores are excluded. On Amazon/Flipkart the actual seller must be named and trust-checked; a big marketplace name alone does not make a small seller trusted.
+Big stores only: Amazon.in, Flipkart, Reliance Digital, Croma, Vijay Sales, Tata Neu and official brand stores. Small or unknown stores are excluded. On Amazon/Flipkart the seller name is not required in the tracker (owner decision 2026-12-30): the visitor sees the seller on the product page after redirect. Exact variant/colour/storage, stock, date and a direct/redirect link are still required; out-of-stock never wins best price. Amazon prices sourced via CheapestInIndia are labelled as such.

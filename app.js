@@ -104,8 +104,10 @@ function bestInStockOffer(product) {
 
 // Verdict engine v1 (2026-12-27). Rules are deliberately strict:
 // BUY needs an in-stock best price that beats the next store by a real margin
-// at a trusted store (or a known marketplace seller with a bigger margin),
-// stated warranty, and a fresh verification. MRP discount never counts.
+// and a fresh verification. Seller name is not required on Amazon/Flipkart
+// (owner decision 2026-12-30): the visitor sees the seller on the store
+// product page after redirect and checks warranty/GST there. The verdict is
+// about price level (higher/lower) and price history. MRP discount never counts.
 // History rules activate once multi-date history exists.
 const BIG_STORES = new Set(['Reliance Digital', 'Vijay Sales', 'Croma', 'Tata Neu']);
 const KNOWN_SELLERS = new Set(['RetailNet', 'SVPeripherals', 'Truenet Commerce', 'Truenet', 'SuperComNet', 'MPDSLERetail', 'BTPLD']);
@@ -153,15 +155,14 @@ function verdictFor(product) {
   else if (save > 0) reasons.push(`Only ${money(save)} below the next store — no real advantage yet.`);
   else if (save < 0) reasons.push(`A cheaper ${money(next)} price exists but is out of stock or unconfirmed.`);
   else reasons.push('Tracked stores agree on price — no advantage yet.');
-  reasons.push(tier === 'trusted' ? `Seller: ${best.seller} (${best.store}).`
-    : tier === 'known-marketplace' ? `Known marketplace seller: ${best.seller} — verify GST invoice before paying.`
-    : `Marketplace seller ${best.seller} is not yet trust-checked — verify seller, warranty and GST invoice first.`);
+  reasons.push(best.seller ? (tier === 'trusted' ? `Seller: ${best.seller} (${best.store}).`
+    : `Marketplace seller: ${best.seller} — verify warranty and GST invoice before paying.`)
+    : `Seller is shown on the ${best.store} product page — check seller, warranty and GST invoice there before paying.`);
   reasons.push(warrantyKnown ? `Warranty: ${best.warranty}.` : 'Warranty duration not confirmed on the store page.');
   reasons.push(historyNote);
-  let score = 50 + Math.min(30, Math.max(-20, pct * 1.5)) + (tier === 'trusted' ? 10 : tier === 'known-marketplace' ? 0 : -15) + (warrantyKnown ? 5 : -10);
+  let score = 50 + Math.min(30, Math.max(-20, pct * 1.5)) + (tier === 'trusted' ? 10 : best.seller ? 0 : -5) + (warrantyKnown ? 5 : -5);
   score = Math.max(0, Math.min(100, Math.round(score)));
-  const buy = warrantyKnown && ((tier === 'trusted' && pct >= 5 && save >= 500)
-    || (tier === 'known-marketplace' && pct >= 10 && save >= 1000));
+  const buy = pct >= 5 && save >= 500;
   return { verdict: buy ? 'BUY' : 'WAIT', score, reasons };
 }
 
@@ -409,7 +410,7 @@ function bestTimeSection(product) {
   const consistency = verdict.verdict === 'BUY'
     ? 'This agrees with the BUY verdict above.'
     : cls === 'good'
-      ? `History alone looks favourable, but the overall verdict stays ${verdict.verdict} for the reasons above (store comparison, seller, stock and freshness still count).`
+      ? `History alone looks favourable, but the overall verdict stays ${verdict.verdict} for the reasons above (store comparison, stock and freshness still count).`
       : `This agrees with the ${verdict.verdict} verdict above.`;
   return `<div class="best-time ${cls}">
     <h4>Best time to buy <span class="best-time-label">${esc(label)}</span></h4>
@@ -546,7 +547,7 @@ function openDetail(id, pushHash = true) {
         </div>
         <div class="offer-grid">
           <span>Store: <b>${esc(item.store)}</b></span>
-          <span>Seller: <b>${esc(item.seller)}</b></span>
+          <span>Seller: <b>${esc(item.seller || `Shown on ${item.store} product page`)}</b></span>
           <span>Stock: <b>${esc(item.stock)}</b></span>
           <span>Warranty: <b>${esc(item.warranty)}</b></span>
           <span class="fresh-pill ${freshness(item).cls}">${esc(freshness(item).label)}</span>
@@ -555,7 +556,7 @@ function openDetail(id, pushHash = true) {
         <div class="detail-actions">
           <a class="button primary small" href="${esc(item.url)}" target="_blank" rel="noopener">Open this product at ${esc(item.store)} ↗</a>
         </div>
-      </div>`).join('') : '<p class="detail-meta">No verified price yet. We do not show a price until the exact variant, store, seller, stock, direct link, offer terms and date are verified.</p>'}
+      </div>`).join('') : '<p class="detail-meta">No verified price yet. We do not show a price until the exact variant, store, stock, direct/redirect link and date are verified.</p>'}
     <div class="watch-note target-box">
       <p class="detail-meta">${watched
         ? `★ On your watchlist${watchlist.get(product.id)?.price ? ` — saved at ${money(watchlist.get(product.id).price)}${watchlist.get(product.id).savedAt ? ` on ${esc(fmtDate(watchlist.get(product.id).savedAt))}` : ''}` : ''}. Drops below the saved price${watchlist.get(product.id)?.target ? `, and hits at or below your ${money(watchlist.get(product.id).target)} target,` : ''} are flagged in Price drops when you visit this device again.`
@@ -709,12 +710,12 @@ function openCompare() {
         return pct ? bar(pct, `${pct}% off MRP`, 'discount-bar') : 'No MRP discount';
       })}
       ${row('Store', (p) => bestOffer(p) ? esc(bestOffer(p).store) : '—')}
-      ${row('Seller', (p) => bestOffer(p) ? esc(bestOffer(p).seller) : '—')}
+      ${row('Seller', (p) => bestOffer(p) ? esc(bestOffer(p).seller || `Shown on ${bestOffer(p).store} page`) : '—')}
       ${row('Warranty', (p) => bestOffer(p) ? esc(bestOffer(p).warranty) : '—')}
       ${row('Verified', (p) => bestOffer(p) ? `<span class="fresh-pill ${freshness(bestOffer(p)).cls}">${esc(freshness(bestOffer(p)).label)}</span>` : '—')}
       ${row('Stores tracked', (p) => `${p.offers.length}`)}
     </table></div>
-    <p class="detail-meta">Bars: price bar is fuller when the price is closer to the lowest here (lower is better); discount bar is % off MRP; verdict bar is the verdict score out of 100. MRP discount alone never decides the verdict. Compare the exact variant, seller, warranty and effective price after offers.</p>`;
+    <p class="detail-meta">Bars: price bar is fuller when the price is closer to the lowest here (lower is better); discount bar is % off MRP; verdict bar is the verdict score out of 100. MRP discount alone never decides the verdict. Compare the exact variant and effective price after offers; check marketplace seller and warranty on the store page.</p>`;
   if (!compareDialog.open) compareDialog.showModal();
 }
 function toggleWatch(id) {
@@ -1184,7 +1185,7 @@ async function renderPoster() {
   ctx.fillText(`${verified.length} verified products · ${offerCount} offers · ${storeCount} trusted stores`, 64, footY);
   ctx.font = '500 22px Inter, sans-serif';
   ctx.fillStyle = '#cfc2a6';
-  ctx.fillText('Exact variant, named seller, verification date. Prices exclude bank, coupon & exchange offers.', 64, footY + 32);
+  ctx.fillText('Exact variant, verification date, price history. Prices exclude bank, coupon & exchange offers.', 64, footY + 32);
   ctx.fillText('“Other store” = a lower price found elsewhere — not proof the first store cut its price.', 64, footY + 62);
   ctx.fillText('yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker', 64, footY + 92);
   canvas.dataset.ready = 'true';
@@ -1237,6 +1238,19 @@ function initPosterButtons() {
   });
 }
 
+function renderHeroTicker() {
+  const track = document.querySelector('#hero-ticker-track');
+  if (!track) return;
+  const drops = products
+    .map((product) => ({ product, drop: recentDrop(product) }))
+    .filter((item) => item.drop)
+    .sort((a, b) => b.drop.pct - a.drop.pct)
+    .slice(0, 10);
+  if (!drops.length) { track.closest('.hero-ticker').hidden = true; return; }
+  const item = ({ product, drop }) => `<span class="ticker-item"><b>${esc(product.name)}</b> ${money(drop.prev.price)} → <strong>${money(drop.latest.price)}</strong> <em>−${drop.pct.toFixed(1)}%</em> · ${esc(drop.latest.store)} · ${esc(fmtDate(drop.latest.date))}</span>`;
+  const html = drops.map(item).join('<span class="ticker-dot" aria-hidden="true">◆</span>');
+  track.innerHTML = `<div class="ticker-set">${html}</div><div class="ticker-set" aria-hidden="true">${html}</div>`;
+}
 function renderSummary(data) {
   const verified = products.filter((product) => product.offers.length);
   const allOffers = verified.flatMap((product) => product.offers);
@@ -1348,6 +1362,7 @@ const SKELETON_MIN_MS = 420;
     });
     saveWatchlist();
     renderSummary(data);
+    renderHeroTicker();
     render(true);
     renderDrops();
     initPosterButtons();

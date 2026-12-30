@@ -7,8 +7,8 @@
 ### Not the cheapest price. The real effective price.
 
 Trusted India prices for smartphones, TVs, tablets, audio, smartwatches,
-speakers, chargers/power banks and gadgets — exact variant, named seller,
-stock and verification date on every price, and one clear
+speakers, chargers/power banks and gadgets — exact variant, stock
+and verification date on every price, and one clear
 **BUY / WAIT / SKIP** verdict. No affiliate links. No paid placements.
 
 [![Live site](https://img.shields.io/badge/Live%20site-Open%20tracker-b07d2b?style=flat-square)](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
@@ -48,25 +48,24 @@ stock and verification date on every price, and one clear
 
 ## Honest counts (30 Dec 2026)
 
-- **253 verified products · 466 verified price offers · 22 trusted stores**
+- **253 verified products · 470 verified price offers · 22 trusted stores**
 - Smartphones 100 · Earbuds & Headphones 50 · Smartwatches 32 ·
   Chargers & Power Banks 32 · TVs 14 · Tablets 10 · Speakers 9 ·
   Gadgets & Accessories 6
-- **213 products have a second trusted-store price; 40 remain honestly
+- **217 products have a second-store price; 36 remain honestly
   single-store** where no exact-variant second-store price could be
   page-verified (some colours/variants are single-store only; prices that
   could not be read on the store product page were dropped, not guessed)
-- 365 offers verified on 29 Dec 2026 and 22 on 30 Dec 2026; anything not
+- 365 offers verified on 29 Dec 2026 and 26 on 30 Dec 2026; anything not
   re-verified keeps its honest older date and is flagged — never dressed
   up as today's
-- Every product has an exact-variant image; every price has store, seller,
-  direct link, stock and verification date
+- Every product has an exact-variant image; every price has store, direct/redirect link, stock and verification date (marketplace seller is shown on the store product page after redirect)
 
 ## Features
 
 | Feature | What it does |
 |---|---|
-| **BUY / WAIT / SKIP verdict** | Computed live from store comparison, seller trust, warranty, stock and freshness, with score + plain reasons. MRP discount never decides |
+| **BUY / WAIT / SKIP verdict** | Computed live from current price vs other stores, price history, stock and freshness, with score + plain reasons. MRP discount never decides |
 | **Exact-variant comparison** | Model, RAM/storage, size and colour must match before any comparison — colour mismatches are rejected, not mixed |
 | **Effective-price calculator** | Bank, coupon, exchange, EMI and delivery shown separately — no single "after offers" number |
 | **Price history + drops** | Range graph (7/14/30 days/all tracked) with real check/day counts, lowest/highest/latest and a best-time-to-buy percentile once ≥3 checks across ≥3 days exist; only real verified records, and a lower price at another store is labelled as such, never claimed as a store price cut |
@@ -81,9 +80,8 @@ stock and verification date on every price, and one clear
 1. **Exact variant first** — model, RAM/storage, size and colour must match.
 2. **Big stores and official brand stores only:** Amazon.in, Flipkart,
    Reliance Digital, Croma, Vijay Sales, Tata Neu and official brand
-   stores. On marketplaces the actual seller is named and trust-checked.
-3. Price and stock are checked on the **store's own product page**, never
-   copied from aggregators or search snippets.
+   stores. On Amazon/Flipkart the seller name is not required here — it is shown on the store product page after redirect; check seller, warranty and GST invoice there before paying.
+3. Price and stock are checked on the **store's own product page** where possible. Amazon.in prices that cannot be page-read are taken via CheapestInIndia and labelled "Amazon.in via CheapestInIndia" — never presented as direct page verification.
 4. Listed price **excludes** bank, coupon, exchange and multi-buy discounts;
    the effective-price calculator shows those separately.
 5. **No fake or carried-forward prices.** A price that cannot be
@@ -103,7 +101,7 @@ day. See `scripts/README.md` and `METHODOLOGY.md`.
 2. Exact variant before comparison.
 3. Listed price and effective price are always separate.
 4. Bank, coupon, exchange, EMI and delivery terms shown separately.
-5. Authorised seller, India warranty and GST invoice checks for BUY.
+5. Marketplace seller, India warranty and GST invoice are checked by the visitor on the store product page before paying; the tracker verdict is about price level and history.
 6. Stale prices keep their honest verification date.
 7. No affiliate links currently. If ever added, they will be labelled and
    must never decide the verdict.
@@ -124,7 +122,7 @@ rebuilds it.
 
 ## Roadmap
 
-- [x] 253 verified products, exact-variant images, second-store prices for 213
+- [x] 253 verified products, exact-variant images, second-store prices for 217
 - [x] Verdict engine, price history, drops, watchlist, compare, dark mode
 - [x] Daily refresh (Actions + manual verification), data + functional tests
 - [ ] Second-store coverage for the remaining 40 single-store products
