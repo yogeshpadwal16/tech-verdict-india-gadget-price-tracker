@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -60,17 +60,43 @@ for product in products:
         host = urlparse(offer["url"]).netloc.lower().removeprefix("www.")
         assert host in allowed_hosts, f"URL host not allowlisted for {product['id']}: {host}"
         assert offer["url"].startswith("https://"), f"Offer URL must be https for {product['id']}"
-        assert isinstance(offer["listed_price"], (int, float)) and offer["listed_price"] > 0
+        assert offer.get("variant") == product["variant"], \
+            f"Offer variant does not match exact product variant for {product['id']}: {offer.get('variant')!r} != {product['variant']!r}"
+        assert isinstance(offer["listed_price"], (int, float)) and not isinstance(offer["listed_price"], bool) and offer["listed_price"] > 0
+        assert offer.get("mrp") is None or (isinstance(offer["mrp"], (int, float)) and not isinstance(offer["mrp"], bool))
         # MRP may be honestly unknown (null) when the store page does not
         # show it; never substitute listed price as MRP.
         assert offer.get("mrp") is None or offer["mrp"] >= offer["listed_price"], f"MRP below listed price for {product['id']}"
         if "MRP not shown" in offer.get("offer_notes", ""):
             assert offer.get("mrp") is None, f"Substituted MRP for {product['id']}: notes say MRP not shown but mrp={offer.get('mrp')}"
-        datetime.fromisoformat(offer["verified_at"])
+        verified_at = datetime.fromisoformat(offer["verified_at"])
+        # One day of timezone slack; a genuinely future verification is fake freshness.
+        assert verified_at.date() <= date.today() + timedelta(days=1), \
+            f"Future verified_at for {product['id']}: {offer['verified_at']}"
         offer_urls.append(offer["url"])
+    history_keys = []
+    history_dates = []
     for point in product["history"]:
         assert point.get("date") and point.get("price") and point.get("store"), \
             f"History point incomplete for {product['id']}"
+        point_date = date.fromisoformat(str(point["date"])[:10])
+        assert point_date <= date.today() + timedelta(days=1), \
+            f"Future history date for {product['id']}: {point['date']}"
+        assert isinstance(point["price"], (int, float)) and not isinstance(point["price"], bool) and point["price"] > 0, \
+            f"Invalid history price for {product['id']}: {point['price']}"
+        assert point["store"] in allowed_stores, \
+            f"History store not allowlisted for {product['id']}: {point['store']}"
+        history_keys.append((point["date"], point["store"], point["price"]))
+        history_dates.append(point["date"])
+    assert len(history_keys) == len(set(history_keys)), f"Duplicate history record for {product['id']}"
+    assert history_dates == sorted(history_dates), f"History not chronological for {product['id']}"
+    if product["history"] and product["offers"]:
+        latest_date = max(history_dates)
+        latest_points = [point for point in product["history"] if point["date"] == latest_date]
+        assert any(
+            offer["store"] == point["store"] and offer["listed_price"] == point["price"]
+            for point in latest_points for offer in product["offers"]
+        ), f"Latest history record matches no current offer for {product['id']}"
 
 assert len(offer_urls) == len(set(offer_urls)), "Duplicate offer URLs found"
 # Binary images are not in the public repo (text-only publish): locally the
@@ -90,4 +116,18 @@ for product in products:
             f"Image missing (no file, not inlined) for {product['id']}"
         assert product.get("image_source", {}).get("source_page_url"), f"Image source missing for {product['id']}"
         imaged += 1
+# Generated-output drift gate: the published standalone must carry the
+# current data and source, not a stale build. (Daily refresh rebuilds it
+# after data changes; validate runs before rebuild there, so only enforce
+# when the embedded payload is present and parseable.)
+if published.exists():
+    text = published.read_text(encoding="utf-8")
+    m = re.search(r"window\.__PRODUCTS__=(\{.*?\});window\.__IMAGES__=", text, re.S)
+    if m:
+        embedded_data = json.loads(m.group(1))
+        assert embedded_data == payload, "Standalone index.html data drift: rebuild with scripts/build_standalone.py"
+    for source_name in ("app.js", "styles.css"):
+        source = (ROOT / source_name).read_text(encoding="utf-8")
+        probe = source.strip().splitlines()[-1].strip()
+        assert probe and probe in text, f"Standalone index.html drift: {source_name} tail not embedded; rebuild"
 print(f"OK: {len(products)} products, {verified} verified, {imaged} with exact-variant images, unique IDs/URLs, allowlisted stores, valid verdicts and offer schema")
