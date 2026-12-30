@@ -875,20 +875,31 @@ function renderDrops() {
     observeReveals(document.querySelectorAll('#watchlist-drops .drop-row'));
     return;
   }
-  recentBox.innerHTML = `<ul class="drops-rows">${recent.slice(0, 6).map(({ product, drop }) => `
-    <li class="drop-row">
-      ${product.image ? `<img class="drop-thumb" src="${esc(imgSrc(product))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-      <div class="drop-main">
-        <button type="button" class="drop-name" data-product="${esc(product.id)}" aria-label="Open details: ${esc(product.name)}">${esc(product.name)} <span class="drop-open" aria-hidden="true">Details →</span></button>
-        <span class="drop-meta">${money(drop.prev.price)} at ${esc(drop.prev.store)} (${esc(fmtDate(drop.prev.date))}) → <b>${money(drop.latest.price)}</b> at ${esc(drop.latest.store)} (${esc(fmtDate(drop.latest.date))})${drop.sameStore ? '' : ' • lower price found at another store'}</span>
+  recentBox.innerHTML = `<ul class="drops-grid">${recent.slice(0, 6).map(({ product, drop }) => `
+    <li class="drop-card">
+      <div class="drop-card-media">
+        ${product.image ? `<img src="${esc(imgSrc(product))}" alt="" loading="lazy" onerror="this.remove()">` : `<div class="initials" aria-hidden="true">${esc(initials(product.brand))}</div>`}
+        <span class="drop-card-pill"><span aria-hidden="true">−</span>${drop.pct.toFixed(1)}%<span class="sr-only"> lower than the previous record</span></span>
       </div>
-      <span class="drop-saving">−${money(drop.amount)} (${drop.pct.toFixed(1)}%)</span>
+      <div class="drop-card-body">
+        <h3 class="drop-card-name">${esc(product.name)}</h3>
+        <p class="drop-card-prices"><s>${money(drop.prev.price)}</s><span class="drop-card-arrow" aria-hidden="true">→</span><strong>${money(drop.latest.price)}</strong></p>
+        <div class="drop-card-meta">
+          <p><span class="drop-card-label">Was</span><span><b>${esc(drop.prev.store)}</b> <span class="drop-card-date">· ${esc(fmtDate(drop.prev.date))}</span></span></p>
+          <p><span class="drop-card-label">Now</span><span><b>${esc(drop.latest.store)}</b> <span class="drop-card-date">· ${esc(fmtDate(drop.latest.date))}</span></span></p>
+        </div>
+        <p class="drop-card-note">${drop.sameStore ? 'Same store as previous record' : 'Lower price found at another store'}</p>
+        <div class="drop-card-foot">
+          <span class="drop-card-save">Save ${money(drop.amount)}</span>
+          <button type="button" class="details-button drop-card-details" data-product="${esc(product.id)}" aria-label="Open details: ${esc(product.name)}"><span>Details</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
+        </div>
+      </div>
     </li>`).join('')}</ul>`;
   if (viewAll) {
     viewAll.hidden = recent.length <= 6;
     viewAll.textContent = `View all ${recent.length} recent drops`;
   }
-  observeReveals(document.querySelectorAll('#recent-drops .drop-row, #watchlist-drops .drop-row'));
+  observeReveals(document.querySelectorAll('#recent-drops .drop-card, #watchlist-drops .drop-row'));
 }
 
 function toggleCompare(id) {

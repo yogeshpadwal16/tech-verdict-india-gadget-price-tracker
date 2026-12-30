@@ -4,7 +4,7 @@
 
 ### 👉 [yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
 
-[![Open the live Gadget Price Tracker](https://img.shields.io/badge/▶%20OPEN%20THE%20LIVE%20TRACKER-253%20products%20·%20470%20offers-b07d2b?style=for-the-badge)](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
+[![Open the live Gadget Price Tracker](https://img.shields.io/badge/▶%20OPEN%20THE%20LIVE%20TRACKER-427%20products%20·%20694%20offers-b07d2b?style=for-the-badge)](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
 
 <img src="assets/logo-round.png" width="120" alt="Tech Verdict India logo"/>
 
@@ -63,7 +63,7 @@ geometry and typography were screenshot-verified on desktop and mobile.
 
 ## Honest counts (30 Dec 2026)
 
-- **253 verified products · 470 verified price offers · 22 trusted stores**
+- **427 verified products · 694 verified price offers · 23 trusted stores**
 - Smartphones 100 · Earbuds & Headphones 50 · Smartwatches 32 ·
   Chargers & Power Banks 32 · TVs 14 · Tablets 10 · Speakers 9 ·
   Gadgets & Accessories 6
@@ -137,7 +137,7 @@ rebuilds it.
 
 ## Roadmap
 
-- [x] 253 verified products, exact-variant images, second-store prices for 217
+- [x] 427 verified products, exact-variant images, second-store prices for 267
 - [x] Verdict engine, price history, drops, watchlist, compare, dark mode
 - [x] Daily refresh (Actions + manual verification), data + functional tests
 - [ ] Second-store coverage for the remaining 36 single-store products

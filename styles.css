@@ -2535,3 +2535,135 @@ footer{display:block;padding:0;border:1px solid rgba(243,217,139,.2);border-radi
 .visit-count{display:flex;align-items:baseline;gap:10px;margin:2px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ae9f73}
 .visit-count[hidden]{display:none}
 .visit-count strong{font-size:.95rem;font-weight:700;letter-spacing:.04em;color:#f3d98b;font-variant-numeric:tabular-nums}
+
+/* ===== Recent drops: compact premium cards (2026-12-30) =====
+   Replaces the full-width drop rows with a card grid: 3 across on
+   desktop (the 6 shown drops form two exact rows), 2 on tablet,
+   1 readable column on phones. Horizontal card geometry — media
+   well left, name / old→new price / Was-Now store+date / note /
+   save+Details stacked right — keeps each card short while both
+   stores and both dates stay visible (honesty wording unchanged).
+   Name and note reserve fixed lines and the footer is pushed to
+   the card foot, so prices, meta and actions align across a row. */
+.drops-grid{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;align-items:stretch;
+}
+.drop-card{
+  display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;
+  height:100%;padding:12px;border-radius:20px;
+  border:1px solid var(--hairline,var(--line));
+  background:linear-gradient(175deg,var(--surface),var(--surface-2));
+  box-shadow:var(--lux-shadow,var(--shadow-card));
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.drop-card:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--gold) 55%,var(--line));
+  box-shadow:0 20px 40px -18px rgba(62,46,18,.30);
+}
+html[data-theme="dark"] .drop-card:hover{box-shadow:0 20px 40px -14px rgba(0,0,0,.65)}
+.drop-card-media{
+  position:relative;overflow:hidden;border-radius:14px;min-height:132px;
+  border:1px solid #e4d8bc;
+  background:radial-gradient(300px 200px at 50% 0%,#fffdf6 0%,#faf0d8 58%,#f0e1bc 100%);
+}
+html[data-theme="dark"] .drop-card-media{
+  background:radial-gradient(300px 200px at 50% 0%,#f8f1de 0%,#eee0bd 58%,#e2d0a4 100%);
+}
+.drop-card-media img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;padding:9px;mix-blend-mode:multiply;
+}
+.drop-card-media .initials{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:1.6rem;font-weight:800;letter-spacing:.04em;
+  background:transparent;color:var(--gold-strong);
+}
+.drop-card-pill{
+  position:absolute;top:8px;left:8px;z-index:1;
+  padding:4px 9px;border-radius:999px;
+  background:var(--anchor);color:var(--gold-light,#e0c070);
+  border:1px solid rgba(224,192,112,.45);
+  font-size:.74rem;font-weight:850;letter-spacing:.01em;line-height:1.25;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(26,20,10,.28);
+}
+.drop-card-body{display:flex;flex-direction:column;min-width:0}
+.drop-card-name{
+  margin:1px 0 4px;min-height:2.64em;
+  font-size:.98rem;font-weight:720;line-height:1.32;letter-spacing:-.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.drop-card-prices{
+  display:flex;align-items:baseline;gap:7px;margin:0 0 6px;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.drop-card-prices s{color:var(--muted);font-size:.88rem;font-weight:600}
+.drop-card-arrow{color:var(--gold-strong);font-weight:800;font-size:.9rem}
+.drop-card-prices strong{font-size:1.3rem;font-weight:820;letter-spacing:-.02em;line-height:1.1}
+.drop-card-meta{display:grid;gap:2px}
+.drop-card-meta p{
+  display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;margin:0;
+  font-size:.78rem;line-height:1.4;color:var(--muted);
+}
+.drop-card-meta b{color:var(--ink);font-weight:650}
+.drop-card-label{
+  padding-top:2px;font-size:.62rem;font-weight:850;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gold-strong);
+}
+.drop-card-date{white-space:nowrap}
+.drop-card-note{
+  margin:5px 0 8px;min-height:1.35em;
+  font-size:.74rem;line-height:1.35;font-style:italic;color:var(--gold-strong);
+}
+.drop-card-foot{
+  margin-top:auto;padding-top:9px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--hairline,var(--line));
+}
+.drop-card-save{
+  color:var(--green);font-size:.84rem;font-weight:800;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.drop-card-details{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  min-height:44px;padding:0 8px 0 16px;border-radius:999px;
+  font-size:.86rem;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.drop-card-details .btn-arrow{
+  display:inline-grid;place-items:center;flex:none;width:28px;height:28px;
+  border-radius:50%;background:rgba(224,192,112,.16);color:#e0c070;
+  border:1px solid rgba(224,192,112,.35);
+  transition:transform .18s ease,background .18s ease,color .18s ease;
+}
+.drop-card-details .btn-arrow svg{width:14px;height:14px;display:block}
+.drop-card-details:hover .btn-arrow{background:#e0c070;color:#1a140a;transform:translateX(2px)}
+html[data-theme="dark"] .drop-card-details .btn-arrow{
+  background:rgba(36,28,17,.14);border-color:rgba(36,28,17,.28);color:#241c11;
+}
+html[data-theme="dark"] .drop-card-details:hover .btn-arrow{background:#241c11;color:#e0c070}
+/* Tablet: 2 across (also narrow desktop, where 3 would squeeze
+   the Was/Now store+date lines). */
+@media(max-width:1179px){
+  .drops-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .drop-card{grid-template-columns:104px minmax(0,1fr)}
+}
+/* Phone: 1 readable column — 2 would crush store names, dates
+   and the old→new price pair. Tighter media well, same rhythm. */
+@media(max-width:699px){
+  .drops-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .drop-card{grid-template-columns:86px minmax(0,1fr);gap:11px;padding:11px;border-radius:18px}
+  .drop-card-media{min-height:118px;border-radius:12px}
+  .drop-card-media img{padding:9px}
+  .drop-card-pill{top:6px;left:6px;padding:3px 8px;font-size:.7rem}
+  .drop-card-name{font-size:.94rem;min-height:0}
+  .drop-card-note{min-height:0}
+  .drop-card-prices strong{font-size:1.2rem}
+  .drop-card-meta p{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .drop-card,.drop-card:hover{transform:none;transition:none}
+  .drop-card-details .btn-arrow{transition:none}
+}
