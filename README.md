@@ -1,5 +1,11 @@
 <div align="center">
 
+## 🌐 Live site — open it now
+
+### 👉 [yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
+
+[![Open the live Gadget Price Tracker](https://img.shields.io/badge/▶%20OPEN%20THE%20LIVE%20TRACKER-253%20products%20·%20470%20offers-b07d2b?style=for-the-badge)](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)
+
 <img src="assets/logo-round.png" width="120" alt="Tech Verdict India logo"/>
 
 # Tech Verdict India — Gadget Price Tracker
@@ -20,7 +26,7 @@ and verification date on every price, and one clear
 
 **[Open the live tracker →](https://yogeshpadwal16.github.io/tech-verdict-india-gadget-price-tracker/)**
 
-<img src="docs/screenshots/carousel.gif" width="960" alt="Gadget Price Tracker tour: home, products, price drops, detail, compare, dark mode"/>
+<img src="docs/screenshot.png" width="960" alt="Tech Verdict India Gadget Price Tracker — ultra-premium editorial design, live drops ticker, BUY WAIT SKIP verdicts"/>
 
 </div>
 
@@ -45,6 +51,15 @@ and verification date on every price, and one clear
 </details>
 
 ---
+
+## Design (30 Dec 2026)
+
+Ultra-premium editorial redesign: Fraunces display serif + Inter UI type
+system, espresso/cream/gold colour grading, pill menubar with submenus,
+dark hero with product stage and a real-data **latest-drops running ticker**,
+compact cards (price, verdict, history signal — details in the detail view),
+editorial multi-column footer, and premium light + dark modes. Alignment,
+geometry and typography were screenshot-verified on desktop and mobile.
 
 ## Honest counts (30 Dec 2026)
 
@@ -125,15 +140,16 @@ rebuilds it.
 - [x] 253 verified products, exact-variant images, second-store prices for 217
 - [x] Verdict engine, price history, drops, watchlist, compare, dark mode
 - [x] Daily refresh (Actions + manual verification), data + functional tests
-- [ ] Second-store coverage for the remaining 40 single-store products
+- [ ] Second-store coverage for the remaining 36 single-store products
 - [~] Multi-date history depth: tracking since 26 Dec 2026 (4–5 days); range graph + best-time percentile live, depth builds daily
 - [ ] Email/background-push price-drop alerts (needs a backend; on-device target alerts + browser notification on visit live)
-- [ ] Amazon.in offers (blocked during checks so far — honestly zero today)
+- [x] Amazon.in offers: 6 live (4 via CheapestInIndia, labelled; direct Amazon automation returns 503, so exact-variant gate stays strict)
+- [ ] Broader Amazon.in coverage for phones/tablets/audio where exact variant can be proven
 
 ## Sister project
 
-🖥️ **[Tech Verdict India — PC Price Tracker](https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/)**
-— 1,287 PC parts, 40 audited Indian stores, free Open Price API.
+🖥️ **[Tech Verdict India — PC Price Tracker →](https://yogeshpadwal16.github.io/tech-verdict-india-pc-price-tracker/)**
+— 1,380 PC parts, 40 audited Indian stores, free Open Price API.
 
 ## Contributing
 
