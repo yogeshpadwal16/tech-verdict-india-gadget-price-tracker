@@ -15,6 +15,24 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def data_uri(path: pathlib.Path) -> str:
+    # Product photos are inlined, so cap them at 720px WebP q80 in the
+    # standalone build only (source assets keep full quality). This cuts
+    # roughly 2 MB of base64 from the single file; cards render ~300px
+    # and details ~600px, so 720px stays sharp. Falls back to the
+    # original bytes when Pillow is unavailable.
+    if "products" in path.parts:
+        try:
+            import io
+            from PIL import Image
+            with Image.open(path) as img:
+                img = img.convert("RGBA" if img.mode in ("RGBA", "LA", "P") else "RGB")
+                if max(img.size) > 720:
+                    img.thumbnail((720, 720))
+                buf = io.BytesIO()
+                img.save(buf, "WEBP", quality=80, method=4)
+            return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+        except Exception:
+            pass
     mime = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg"}[path.suffix]
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
@@ -49,6 +67,17 @@ def main() -> None:
                         "<style>\n" + css + "\n</style>")
     html = html.replace('href="assets/logo-web.png"', f'href="{logo}"')
     html = html.replace('src="assets/logo-web.png"', f'src="{logo}"')
+    # Favicon + apple-touch icon inline too, so the single file keeps its
+    # icons anywhere. The web manifest stays a relative repo file (a data:
+    # URI manifest is not installable); it resolves on the published site.
+    for icon in ("assets/favicon-32.png", "assets/apple-touch-icon.png"):
+        icon_file = ROOT / icon
+        if icon_file.exists():
+            html = html.replace(f'href="{icon}"', f'href="{data_uri(icon_file)}"')
+    for m in set(re.findall(r'src="(assets/products/[^"]+)"', html)):
+        f = ROOT / m
+        if f.exists():
+            html = html.replace(f'src="{m}"', f'src="{data_uri(f)}"')
     payload = ("<script>window.__PRODUCTS__="
                + json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
                + ";window.__IMAGES__="
