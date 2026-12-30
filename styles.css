@@ -2530,3 +2530,8 @@ footer{display:block;padding:0;border:1px solid rgba(243,217,139,.2);border-radi
 .social-row{display:flex;gap:10px}
 @media(max-width:1020px){.toolbar{grid-template-columns:1fr 1fr}.toolbar label:first-child{grid-column:1/-1}.footer-top{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.section{padding:52px 0}.toolbar{grid-template-columns:1fr;padding:18px}.footer-top{grid-template-columns:1fr;gap:28px;padding:34px 24px}.footer-bottom{flex-direction:column;padding:20px 24px}.footer-credit{white-space:normal}}
+/* Visitor counter (GoatCounter, gadget path only) — mono micro-label,
+   revealed only when a real count loads; removed if blocked. */
+.visit-count{display:flex;align-items:baseline;gap:10px;margin:2px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ae9f73}
+.visit-count[hidden]{display:none}
+.visit-count strong{font-size:.95rem;font-weight:700;letter-spacing:.04em;color:#f3d98b;font-variant-numeric:tabular-nums}

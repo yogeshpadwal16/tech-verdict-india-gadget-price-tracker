@@ -390,6 +390,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.6a3 3 0 0 0-2.1-2.2C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.6 31.3 31.3 0 0 0 .6 12 31.3 31.3 0 0 0 1 16.4a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2A31.3 31.3 0 0 0 23.4 12 31.3 31.3 0 0 0 23 7.6zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
         </a>
       </span>
+        <p class="visit-count" id="visitCount" hidden><span>Visitors</span><strong id="visitNum"></strong></p>
       </div>
       <nav class="footer-col" aria-label="Explore">
         <h3>Explore</h3>
@@ -455,6 +456,31 @@
     <div id="compare-body"></div>
   </dialog>
 
+  <script>
+    // Gadget-only visitor count from the shared Tech Verdict India
+    // GoatCounter account: the fixed gadget path keeps this separate
+    // from the PC tracker's count (never the combined TOTAL).
+    (function () {
+      var el = document.getElementById('visitCount');
+      var num = document.getElementById('visitNum');
+      if (!el || !num || !window.fetch) { if (el) el.remove(); return; }
+      var path = '/tech-verdict-india-gadget-price-tracker/';
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+      fetch('https://techverdictindia.goatcounter.com/counter/' + encodeURIComponent(path) + '.json',
+            ctrl ? { signal: ctrl.signal } : undefined)
+        .then(function (r) { if (!r.ok) throw new Error('counter unavailable'); return r.json(); })
+        .then(function (d) {
+          var n = parseInt(String((d && (d.count_unique || d.count)) || '').replace(/[^0-9]/g, ''), 10);
+          if (isNaN(n)) throw new Error('counter unreadable');
+          num.textContent = n.toLocaleString('en-IN');
+          el.hidden = false;
+        })
+        .catch(function () { el.remove(); }) // ad-blocked/offline: no broken counter
+        .finally(function () { if (timer) clearTimeout(timer); });
+    })();
+  </script>
+  <script data-goatcounter="https://techverdictindia.goatcounter.com/count" data-goatcounter-settings='{"path":"/tech-verdict-india-gadget-price-tracker/"}' async src="//gc.zgo.at/count.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
