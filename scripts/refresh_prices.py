@@ -6,6 +6,12 @@ Trust rules (absolute):
     page's structured data (JSON-LD ``offers`` price, or a clear meta price)
     with currency INR, AND it sits within a sane band (0.5x-1.5x) of the
     recorded price.
+  * A price alone never refreshes ``verified_at``: structured stock
+    (availability) AND exact-variant identity (product name/model/capacity
+    in JSON-LD name/SKU) must also match. Price-only pages are reported
+    and left untouched, so stock freshness is never faked.
+  * Redirects must stay on the same registrable host domain; a cross-host
+    redirect is rejected even if it carries a plausible price.
   * On ANY doubt -- bot block, timeout, ambiguous/multiple prices, missing
     or non-INR currency, out-of-band price, redirect to a homepage -- the
     offer is left completely untouched. Its old ``verified_at`` stays, so
@@ -253,6 +259,112 @@ def extract_price(page_html: str) -> dict:
     return {"price": None, "method": None, "reason": "no_confident_price"}
 
 
+
+# --------------------------------------------------------------------------
+# Stock + variant evidence (price alone is not verification)
+# --------------------------------------------------------------------------
+
+_AVAILABILITY_MAP = {
+    "instock": "In stock",
+    "limitedavailability": "In stock",
+    "outofstock": "Out of stock",
+    "soldout": "Out of stock",
+    "preorder": "Check pincode availability",
+    "presale": "Check pincode availability",
+    "backorder": "Check pincode availability",
+    "discontinued": "Out of stock",
+}
+
+
+def _tokens(text) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", str(text or "").lower()))
+
+
+def _jsonld_products(page_html: str) -> list[dict]:
+    products = []
+    for block in _LD_JSON_RE.findall(page_html):
+        text = html_lib.unescape(block).strip()
+        if not text:
+            continue
+        try:
+            parsed = json.loads(text)
+        except (ValueError, RecursionError):
+            continue
+        for node in _walk(parsed):
+            if node.get("offers") is None:
+                continue
+            products.append(node)
+    return products
+
+
+def extract_stock_variant_evidence(page_html: str, product: dict,
+                                   offer: dict) -> dict:
+    """Require structured availability + exact-variant identity.
+
+    Returns {"ok": bool, "stock": str|None, "reason": str}. Meta-price-only
+    pages carry neither, so they can never refresh verified_at.
+    """
+    nodes = _jsonld_products(page_html)
+    if not nodes:
+        return {"ok": False, "stock": None,
+                "reason": "price_only_no_stock_variant:no_jsonld_product"}
+    stocks = set()
+    identity_texts = []
+    for node in nodes:
+        identity_texts.append(" ".join(str(node.get(k) or "") for k in
+                                       ("name", "sku", "mpn", "gtin", "gtin13", "model")))
+        offers = node.get("offers")
+        if isinstance(offers, dict):
+            offers = [offers]
+        for item in offers or []:
+            if not isinstance(item, dict):
+                continue
+            avail = str(item.get("availability") or "").rstrip("/").split("/")[-1]
+            mapped = _AVAILABILITY_MAP.get(re.sub(r"[^a-z]", "", avail.lower()))
+            if mapped:
+                stocks.add(mapped)
+            identity_texts.append(str(item.get("sku") or ""))
+    if len(stocks) != 1:
+        return {"ok": False, "stock": None,
+                "reason": f"price_only_no_stock_variant:availability_{sorted(stocks) or 'missing'}"}
+    identity = _tokens(" ".join(identity_texts))
+    url_tokens = _tokens(urlparse(str(offer.get("url") or "")).path)
+    haystack = identity | url_tokens
+    name_tokens = {t for t in _tokens(product.get("name")) if len(t) >= 2}
+    model_tokens = {t for t in name_tokens if any(c.isdigit() for c in t)}
+    if not name_tokens or not model_tokens.issubset(haystack):
+        return {"ok": False, "stock": None,
+                "reason": "price_only_no_stock_variant:model_mismatch"}
+    if len(name_tokens & haystack) / len(name_tokens) < 0.7:
+        return {"ok": False, "stock": None,
+                "reason": "price_only_no_stock_variant:name_mismatch"}
+    # Capacity tokens in the recorded variant (8GB/256GB/1TB) must appear
+    # in structured identity or the recorded product URL slug.
+    variant_caps = set(re.findall(r"(\d+)\s*(gb|tb)\b",
+                                  str(product.get("variant") or "").lower()))
+    for amount, unit in variant_caps:
+        if f"{amount}{unit}" not in haystack and amount not in identity:
+            return {"ok": False, "stock": None,
+                    "reason": f"price_only_no_stock_variant:capacity_{amount}{unit}_unconfirmed"}
+    return {"ok": True, "stock": stocks.pop(), "reason": "ok"}
+
+
+def _registrable_domain(host: str) -> str:
+    labels = [x for x in str(host or "").lower().strip(".").split(".") if x]
+    if len(labels) <= 2:
+        return ".".join(labels)
+    if labels[-2] in {"co", "com", "net", "org", "ac", "gov"} and len(labels[-1]) == 2:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
+
+
+def redirect_host_allowed(original_url: str, final_url: str) -> bool:
+    original, final = urlparse(str(original_url or "")), urlparse(str(final_url or ""))
+    if final.scheme != "https" or not final.hostname or not original.hostname:
+        return False
+    return _registrable_domain(original.hostname) == _registrable_domain(final.hostname)
+
+
 # --------------------------------------------------------------------------
 # Fetching
 # --------------------------------------------------------------------------
@@ -295,6 +407,8 @@ def fetch_url(url: str, timeout: float = 15.0) -> tuple[int, str, str]:
         ) else "network_error"
         raise FetchError(reason, str(exc)) from exc
 
+    if not redirect_host_allowed(url, final_url):
+        raise FetchError("redirect_cross_host", final_url)
     if urlparse(final_url).path in ("", "/"):
         raise FetchError("redirected_to_homepage", final_url)
     page_html = raw[:MAX_PAGE_BYTES].decode(charset, errors="ignore")
@@ -371,7 +485,7 @@ def refresh(data: dict, fetcher, *, today: str, now_iso: str,
             }
             outcomes.append(outcome)
             try:
-                _status, _final_url, page_html = fetcher(offer.get("url") or "")
+                _status, final_url, page_html = fetcher(offer.get("url") or "")
             except FetchError as exc:
                 outcome["reason"] = exc.reason
                 continue
@@ -379,6 +493,9 @@ def refresh(data: dict, fetcher, *, today: str, now_iso: str,
                 outcome["reason"] = f"fetch_exception:{type(exc).__name__}"
                 continue
 
+            if not redirect_host_allowed(offer.get("url") or "", final_url):
+                outcome["reason"] = "redirect_cross_host"
+                continue
             extracted = extract_price(page_html)
             outcome["method"] = extracted["method"]
             if extracted["price"] is None:
@@ -394,9 +511,16 @@ def refresh(data: dict, fetcher, *, today: str, now_iso: str,
                 )
                 continue
 
+            evidence = extract_stock_variant_evidence(page_html, product, offer)
+            if not evidence["ok"]:
+                # Price seen, but stock/variant not verified: do not touch
+                # price, stock, verified_at or history.
+                outcome["reason"] = evidence["reason"]
+                continue
             # Confident match: this is the only path that mutates an offer.
             changed = float(price) != float(recorded)
             offer["listed_price"] = price
+            offer["stock"] = evidence["stock"]
             offer["verified_at"] = now_iso
             outcome["new_verified_at"] = now_iso
             outcome["history_action"] = append_history(
