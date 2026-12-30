@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: >
+  Be direct and evidence-based. Prioritize data integrity, correctness,
+  security, accessibility, and visual alignment over style. Give exact fixes.
+early_access: false
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!**/*.bak*"
+    - "!assets/**/*"
+    - "!dist/**/*"
+    - "!docs/screenshots*/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.webp"
+  path_instructions:
+    - path: "data/**/*"
+      instructions: |
+        Data integrity is the top priority for this gadget price tracker.
+        - Never accept invented, estimated, carried-forward, or stale
+          prices presented as current. Every offer needs a real big store
+          (Amazon.in, Flipkart, Reliance Digital, Croma, Vijay Sales,
+          Tata Neu, official brand stores) and the date actually checked.
+        - Exact variant only: model, storage/RAM, colour, and size must
+          match. Colour or variant mismatch must be rejected, never mixed.
+        - Seller name is NOT required on Amazon/Flipkart (visitor sees it
+          on the product page); do not flag missing seller there. Exact
+          variant, stock, date, and a working product link still are.
+        - Prices exclude bank offers, coupons, exchange, and multi-buy
+          discounts unless shown separately as effective price.
+        - Out-of-stock offers must never win as best price. Flag absurd
+          outliers, duplicate product+store+date history records, and
+          aggregator-sourced prices not labelled with their source.
+        - A verified check updates the checked date even if price is
+          unchanged; an unchecked offer must never get a fresh date.
+    - path: "index.src.html"
+      instructions: |
+        Source template for the standalone build. Review thoroughly:
+        - Accessibility: WCAG 2.2 AA, focus states, aria labels,
+          keyboard nav, contrast in light AND dark themes, reduced motion
+          (ticker must pause/stop).
+        - Premium UI/alignment: hero geometry, header/content alignment,
+          compact cards (never enlarge cards without need), equal button
+          heights/alignment, no overlap/clipping/overflow at 320-1920px,
+          pill menubar/submenus, mobile bottom nav.
+        - No seller-name copy or rows on cards; cards show price,
+          higher/lower, BUY/WAIT/SKIP, and history signal only.
+    - path: "app.js"
+      instructions: |
+        - Verdict logic honesty: BUY only when in stock, fresh, and
+          beating the next store by the defined margin; SKIP when nothing
+          in stock; WAIT otherwise with plain reasons. MRP discount never
+          counts. Best-time/history claims must withhold on thin history
+          and never contradict the verdict.
+        - Security/XSS: escape all data-derived strings before HTML
+          rendering; flag innerHTML with unescaped product/store names,
+          unsafe URLs, and unvalidated search/hash input.
+        - Price history must use real recorded dates only, no
+          interpolation or invented points; freshness by calendar day.
+        - Alerts are visit/app-open only; never claim background push.
+        - Performance: avoid layout thrash and blocking load work;
+          product images exact-model, white backgrounds blended, never
+          cropped or wrong-colour.
+    - path: "styles.css"
+      instructions: |
+        Premium visual review: colour grading (deep anchor, warm
+        neutrals, one gold accent) in light AND dark, button hierarchy/
+        hover/press/focus states, alignment and spacing rhythm, compact
+        cards, no horizontal overflow, touch targets at least 44px,
+        reduced-motion support for ticker and card motion.
+    - path: "index.html"
+      instructions: |
+        Generated standalone build (images embedded as data URIs).
+        Verify it is rebuilt from index.src.html + app.js + styles.css +
+        data/products.json via scripts/build_standalone.py and is in sync
+        with them; flag hand-edits or stale embedded data/images. Do not
+        review embedded base64 image content line by line.
+    - path: "scripts/**/*"
+      instructions: |
+        Build/refresh scripts: validate data before writing, atomic
+        outputs, never fabricate or carry forward prices, honest
+        skipped/blocked reporting, no secrets in code or logs.
+    - path: "tests/**/*"
+      instructions: |
+        Tests must assert real behaviour (verdict rules, exact-variant
+        and data validation, seller-optional marketplace rule), not
+        tautologies. Flag tests that would pass with fake/stale data.
+    - path: "**/*.md"
+      instructions: |
+        Docs must match live reality: product/offer/store counts, dates,
+        and feature claims must not be stale or exaggerated. Seller
+        policy copy must say seller is seen on the store product page.
+chat:
+  auto_reply: true
