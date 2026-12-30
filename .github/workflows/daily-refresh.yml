@@ -51,9 +51,6 @@ jobs:
           if [ -n "$ONLY_STORE" ]; then args+=(--only-store "$ONLY_STORE"); fi
           python3 scripts/refresh_prices.py "${args[@]}"
 
-      - name: Validate data after refresh
-        run: python3 tests/validate_data.py
-
       - name: Staleness report
         run: python3 scripts/stale_report.py
 
@@ -68,8 +65,14 @@ jobs:
 
       - name: Rebuild standalone site
         run: |
+          pip install --quiet pillow
           python3 scripts/build_standalone.py
           cp dist/index.html index.html
+
+      # Validate after rebuild: the validator includes a standalone
+      # drift gate, so index.html must be rebuilt first.
+      - name: Validate data and standalone after refresh
+        run: python3 tests/validate_data.py
 
       - name: Commit only if data changed
         run: |
