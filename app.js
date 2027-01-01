@@ -92,6 +92,9 @@ const bestOffer = (product) => product.offers.length
 const discountPct = (offer) => (offer && Number.isFinite(offer.mrp) && offer.mrp > offer.listed_price)
   ? Math.round((1 - offer.listed_price / offer.mrp) * 100)
   : 0;
+// Discount ranking uses the buyable price only: an unavailable offer's
+// "% off MRP" must not float a product up the discount sort.
+const headlineDiscountPct = (product) => discountPct(bestInStockOffer(product));
 const fmtDate = (iso) => {
   if (!iso) return '';
   const date = new Date(`${String(iso).slice(0, 10)}T00:00:00`);
@@ -109,6 +112,14 @@ const sortedHistory = (product) => [...(product.history || [])]
 // previous verified record for the same product. Records can come from
 // different stores, so callers must name both stores/dates and must not
 // present a different-store record as a price cut at the first store.
+// The latest record must also be buyable: history carries no stock field,
+// so it is matched back to the current offer (same store + price) and
+// only a confirmed in-stock offer counts. An unavailable / check-pincode
+// headline price (e.g. Nothing Phone 3a Pro at Tata Neu, 2027-01-01:
+// Rs 14,344 listed but not available at the checked pincode, Add to cart
+// disabled, vs Rs 29,999 in stock at Flipkart) is real data for the
+// detail view, but it must never become a price-drop card, ticker item,
+// poster entry or drops-filter hit.
 function recentDrop(product) {
   const points = sortedHistory(product);
   if (points.length < 2) return null;
@@ -117,6 +128,9 @@ function recentDrop(product) {
   // Same-date records have no known time order in the data: a cheaper
   // second-store record found the same day is not a chronological drop.
   if (latest.date <= prev.date || latest.price >= prev.price) return null;
+  const latestOffer = product.offers.find((offer) => offer.store === latest.store
+    && offer.listed_price === latest.price);
+  if (!latestOffer || stockState(latestOffer) !== 'in') return null;
   const amount = prev.price - latest.price;
   return { prev, latest, amount, pct: (amount / prev.price) * 100, sameStore: prev.store === latest.store };
 }
@@ -153,7 +167,7 @@ function verdictFor(product) {
     return { verdict: 'SKIP', score: 5, reasons: ['No in-stock offer at any tracked store right now.'] };
   }
   if (!inStockOffers.length) {
-    return { verdict: 'WAIT', score: 35, reasons: [`Best price ${money(best.listed_price)} at ${best.store}, but stock is not confirmed for your pincode.`] };
+    return { verdict: 'WAIT', score: 35, reasons: [`Listed at ${money(best.listed_price)} at ${best.store}, but no offer is confirmed in stock for your pincode, so there is no buyable best price yet.`] };
   }
   if (!Number.isFinite(ageDays) || ageDays < 0) {
     return { verdict: 'WAIT', score: 25, reasons: ['Best price has an invalid or future verification date — recheck before buying.'] };
@@ -255,7 +269,7 @@ function filteredProducts() {
   const by = {
     'price-asc': (a, b) => (bestOffer(a)?.listed_price ?? Infinity) - (bestOffer(b)?.listed_price ?? Infinity),
     'price-desc': (a, b) => (bestOffer(b)?.listed_price ?? -1) - (bestOffer(a)?.listed_price ?? -1),
-    discount: (a, b) => discountPct(bestOffer(b)) - discountPct(bestOffer(a)),
+    discount: (a, b) => headlineDiscountPct(b) - headlineDiscountPct(a),
     newest: (a, b) => new Date(bestOffer(b)?.verified_at || 0) - new Date(bestOffer(a)?.verified_at || 0),
     name: (a, b) => a.name.localeCompare(b.name),
     verdict: (a, b) => verdictFor(b).score - verdictFor(a).score,
@@ -265,7 +279,7 @@ function filteredProducts() {
       if (Boolean(aOffer) !== Boolean(bOffer)) return aOffer ? -1 : 1;
       const dateDiff = new Date(bOffer?.verified_at || 0) - new Date(aOffer?.verified_at || 0);
       if (dateDiff) return dateDiff;
-      return discountPct(bOffer) - discountPct(aOffer);
+      return headlineDiscountPct(b) - headlineDiscountPct(a);
     },
   };
   return list.sort(by[sortSelect.value] || by.featured);
@@ -300,7 +314,11 @@ function shortStock(offer) {
 function cardHtml(product) {
   const offer = bestOffer(product);
   const fresh = freshness(offer);
-  const off = discountPct(offer);
+  // Only a confirmed in-stock offer may carry deal framing ("% off",
+  // "Best at"). When no offer is in stock the cheapest listed price is
+  // still shown for reference, labelled as listed/not available.
+  const offerInStock = offer && stockState(offer) === 'in';
+  const off = offerInStock ? discountPct(offer) : 0;
   const watched = watchlist.has(product.id);
   const target = watchlist.get(product.id)?.target;
   const targetHit = Number.isFinite(target) && bestInStockOffer(product)
@@ -324,7 +342,7 @@ function cardHtml(product) {
             ${off ? `<span class="mrp">${money(offer.mrp)}</span><span class="off">${off}% off</span>` : ''}
           </div>
           <div class="price-sub">
-            <span class="store-line"><span class="stock-dot ${stockCls}" aria-hidden="true"></span>Best at <b>${esc(offer.store)}</b> · ${esc(shortStock(offer))}</span>
+            <span class="store-line"><span class="stock-dot ${stockCls}" aria-hidden="true"></span>${offerInStock ? 'Best at' : 'Listed at'} <b>${esc(offer.store)}</b> · ${esc(shortStock(offer))}${offerInStock ? '' : ' · no in-stock offer'}</span>
             <span class="fresh-pill ${fresh.cls}">${esc(fresh.label)}</span>
             ${targetHit ? `<span class="target-hit-pill">Target hit · your ${money(target)}</span>` : ''}
           </div>
@@ -572,9 +590,9 @@ function openDetail(id, pushHash = true) {
     </div>
     <h3>Store prices (${product.offers.length})</h3>
     ${product.offers.length ? sortedOffers.map((item, index) => `
-      <div class="offer-card${index === 0 ? ' best' : ''}">
+      <div class="offer-card${index === 0 && stockState(item) === 'in' ? ' best' : ''}">
         <div class="price-row">
-          <span class="price">${money(item.listed_price)}</span>${index === 0 ? '<span class="best-pill">Best price</span>' : ''}
+          <span class="price">${money(item.listed_price)}</span>${index === 0 && stockState(item) === 'in' ? '<span class="best-pill">Best in-stock price</span>' : stockState(item) !== 'in' ? `<span class="best-pill">${esc(shortStock(item))} — not a buyable best price</span>` : ''}
           ${discountPct(item) ? `<span class="mrp">${money(item.mrp)}</span><span class="off">${discountPct(item)}% off MRP</span>` : ''}
         </div>
         <div class="offer-grid">
@@ -726,7 +744,7 @@ function openCompare() {
       ${row('Verdict score', (p) => { const v = verdictFor(p); return bar(v.score, `${v.score}/100`, `verdict-${v.verdict.toLowerCase()}`); })}
       ${row('Variant', (p) => esc(p.variant))}
       ${row('Category', (p) => esc(p.category))}
-      ${row('Best price', (p) => bestOffer(p) ? `<span class="compare-price">${money(bestOffer(p).listed_price)}</span>${stockState(bestOffer(p)) === 'in' && bestOffer(p).listed_price === lowest && selected.length > 1 ? ' <span class="best-pill">Lowest in-stock here</span>' : stockState(bestOffer(p)) !== 'in' ? ' <span class="best-pill">Not confirmed in stock</span>' : ''}` : 'Pending')}
+      ${row('Best in-stock price', (p) => { const o = bestInStockOffer(p); return o ? `<span class="compare-price">${money(o.listed_price)}</span>${o.listed_price === lowest && selected.length > 1 ? ' <span class="best-pill">Lowest in-stock here</span>' : ''}` : bestOffer(p) ? `— no in-stock offer <span class="best-pill">Listed ${money(bestOffer(p).listed_price)} at ${esc(bestOffer(p).store)}, ${esc(shortStock(bestOffer(p)).toLowerCase())}</span>` : 'Pending'; })}
       ${row('Price vs lowest here', (p) => {
         const offer = bestInStockOffer(p);
         if (!offer || !lowest) return '— (no in-stock offer)';
