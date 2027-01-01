@@ -29,6 +29,33 @@ allowed_hosts = {
     "urbnworld.com", "cheapestinindia.com", "mcp.cheapestinindia.com", "ugreenindia.com",
 }
 
+def stock_state(offer):
+    """Mirror app.js stockState: 'in' only on explicit in-stock evidence."""
+    stock = str(offer.get("stock") or "")
+    if re.search(r"out of stock|sold out|currently unavailable|notify me", stock, re.I):
+        return "out"
+    if re.search(r"check pincode|delivery not available|not available|unknown|not confirmed"
+                 r"|confirm.*(?:pincode|delivery|stock)", stock, re.I):
+        return "check"
+    if re.search(r"\bin\s*stock\b|\binstock\b|available to order|standard delivery available",
+                 stock, re.I):
+        return "in"
+    return "check"
+
+
+# Non-fatal plausibility warnings (printed at the end). A very low price
+# on a not-in-stock offer is NOT automatically bad data: inflated-MRP
+# accessories (boAt/Noise/Fire-Boltt) routinely sit under 40% of MRP, and
+# the 2027-01-01 Nothing Phone 3a Pro Tata Neu Rs 14,344 headline price
+# (MRP Rs 33,999, Flipkart in-stock Rs 29,999) was live-verified as the
+# plain listed price -- but not available at the checked pincode, Add to
+# cart disabled. So the record stays, labelled unavailable; the bug class
+# is presentation. app.js must never make such an offer the headline best
+# price or a price-drop card (recentDrop/bestOffer stock guards, covered
+# by tests/test_unavailable_offers.py). These warnings exist so a refresh
+# operator re-checks the stock label whenever the pattern appears.
+plausibility_warnings = []
+
 payload = json.loads(DATA.read_text(encoding="utf-8"))
 products = payload["products"]
 ids = [product["id"] for product in products]
@@ -112,6 +139,39 @@ for product in products:
         history_dates.append(point["date"])
     assert len(history_keys) == len(set(history_keys)), f"Duplicate history record for {product['id']}"
     assert history_dates == sorted(history_dates), f"History not chronological for {product['id']}"
+    # Unavailable-price warnings (2027-01-01 audit): flag every pattern
+    # where a not-in-stock offer could be mistaken for a buyable deal.
+    # The data may be perfectly real (see plausibility_warnings note);
+    # what must hold is that app.js suppresses it from headline/drop
+    # surfaces -- asserted in tests/test_unavailable_offers.py.
+    in_stock_prices = [o["listed_price"] for o in product["offers"] if stock_state(o) == "in"]
+    for offer in product["offers"]:
+        if stock_state(offer) == "in":
+            continue
+        if isinstance(offer.get("mrp"), (int, float)) and offer["listed_price"] < 0.4 * offer["mrp"]:
+            plausibility_warnings.append(
+                f"{product['id']} @{offer['store']}: Rs {offer['listed_price']} is "
+                f"{offer['listed_price'] / offer['mrp'] * 100:.0f}% of MRP Rs {offer['mrp']} "
+                f"and stock is not confirmed ({offer['stock']!r}) -- re-check stock label")
+        if in_stock_prices and offer["listed_price"] < 0.6 * min(in_stock_prices):
+            plausibility_warnings.append(
+                f"{product['id']} @{offer['store']}: unavailable Rs {offer['listed_price']} "
+                f"({offer['stock']!r}) is over 40% below cheapest in-stock "
+                f"Rs {min(in_stock_prices)} -- must stay out of headline/drop surfaces")
+    if len(product["history"]) >= 2:
+        prev_point, latest_point = product["history"][-2], product["history"][-1]
+        if (latest_point["date"] > prev_point["date"]
+                and latest_point["price"] < prev_point["price"]):
+            matching = [o for o in product["offers"]
+                        if o["store"] == latest_point["store"]
+                        and o["listed_price"] == latest_point["price"]]
+            if not matching or stock_state(matching[0]) != "in":
+                drop_pct = (prev_point["price"] - latest_point["price"]) / prev_point["price"] * 100
+                plausibility_warnings.append(
+                    f"{product['id']}: latest record Rs {latest_point['price']} "
+                    f"({latest_point['store']} {latest_point['date']}) is {drop_pct:.1f}% below "
+                    f"previous Rs {prev_point['price']} but is not confirmed in stock -- "
+                    f"must not appear as a price drop")
     if product["history"] and product["offers"]:
         latest_date = max(history_dates)
         latest_points = [point for point in product["history"] if point["date"] == latest_date]
@@ -152,4 +212,6 @@ if published.exists():
         source = (ROOT / source_name).read_text(encoding="utf-8")
         probe = source.strip().splitlines()[-1].strip()
         assert probe and probe in text, f"Standalone index.html drift: {source_name} tail not embedded; rebuild"
+for warning in plausibility_warnings:
+    print(f"WARNING (plausibility, not fatal): {warning}")
 print(f"OK: {len(products)} products, {verified} verified, {imaged} with exact-variant images, unique IDs/URLs, allowlisted stores, valid verdicts and offer schema")
