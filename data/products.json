@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:39:00+05:30",
+  "generated_at": "2027-01-01T13:42:00+05:30",
   "products": [
     {
       "id": "ambrane-charge-70",
@@ -3083,11 +3083,11 @@
           "store": "Tata Neu",
           "seller": "Tata Neu (Croma feed — confirm seller on product page)",
           "url": "https://www.tataneu.com/electronics/electronics/nothing-ear-a-tws-earbuds-with-active-noise-cancellation-ip54-water-dust-resistant-clear-voice-technology-yellow-/p/306404",
-          "listed_price": 4999,
+          "listed_price": 7999,
           "mrp": 9999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Yellow"
         },
@@ -3119,6 +3119,11 @@
           "date": "2026-12-29",
           "price": 7999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 7999,
+          "store": "Tata Neu"
         }
       ],
       "notes": [
@@ -3206,11 +3211,11 @@
           "store": "Tata Neu",
           "seller": "Tata Neu (Croma feed — confirm seller on product page)",
           "url": "https://www.tataneu.com/electronics/electronics/oneplus-buds-pro-3-tws-earbuds-with-adaptive-noise-cancellation-ip55-dust-resistant-43-hours-playback-lunar-radiance-/p/310643",
-          "listed_price": 9999,
+          "listed_price": 7984,
           "mrp": 13999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:36:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Lunar Radiance"
         },
@@ -3242,6 +3247,11 @@
           "date": "2026-12-29",
           "price": 12999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 7984,
+          "store": "Tata Neu"
         }
       ],
       "notes": [
@@ -3726,7 +3736,7 @@
           "mrp": 3999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Vibrant Black"
         },
@@ -3753,6 +3763,11 @@
           "date": "2026-12-29",
           "price": 2399,
           "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 2399,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4359,7 +4374,7 @@
           "mrp": 8990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Blue"
         },
@@ -4386,6 +4401,11 @@
           "date": "2026-12-29",
           "price": 4490,
           "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 4490,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4479,11 +4499,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Digital",
           "url": "https://www.reliancedigital.in/product/sony-wh-1000xm5-bluetooth-headphone-with-30-hours-battery-life-black-l88xiz",
-          "listed_price": 25990,
+          "listed_price": 22490,
           "mrp": null,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:04:02+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Black variant. Page JSON-LD price 25990 INR, InStock, crawled 2026-12-27. MRP/warranty not shown in fetched page text. MRP not shown on store page; no discount claimed.",
           "variant": "Black"
         },
@@ -4515,6 +4535,11 @@
           "date": "2026-12-29",
           "price": 22990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 22490,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4607,11 +4632,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/sony-wh-ch720n-over-the-ear-bluetooth-headphone-with-active-noise-cancellation-black-lglsog",
-          "listed_price": 8490,
+          "listed_price": 7890,
           "mrp": 14990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Headphones • Black"
         },
@@ -4638,6 +4663,11 @@
           "date": "2026-12-29",
           "price": 7990,
           "store": "Vijay Sales"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 7890,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4668,7 +4698,7 @@
           "mrp": 4990,
           "stock": "In stock",
           "warranty": "1 Year",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Classic Black"
         },
@@ -4695,6 +4725,11 @@
           "date": "2026-12-29",
           "price": 1899,
           "store": "boAt Official Store"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 1499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -4792,7 +4827,7 @@
           "mrp": 5990,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T13:10:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Earbuds • Active Black"
         }
@@ -4800,6 +4835,11 @@
       "history": [
         {
           "date": "2026-12-27",
+          "price": 999,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
           "price": 999,
           "store": "Reliance Digital"
         }
@@ -5080,7 +5120,7 @@
           "mrp": 5499,
           "stock": "In stock",
           "warranty": "1 year limited warranty (Amazon India)",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Black • Alexa • Motion + temperature sensor"
         },
@@ -5107,6 +5147,11 @@
           "date": "2026-12-29",
           "price": 5499,
           "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 5499,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -5134,11 +5179,11 @@
           "store": "Reliance Digital",
           "seller": "Reliance Retail Ltd.",
           "url": "https://www.reliancedigital.in/product/amazon-fire-tv-stick-4k-streaming-device-mal2mq-9202059",
-          "listed_price": 6499,
+          "listed_price": 5489,
           "mrp": 6999,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Black • M3N6RA • Dolby Vision/Atmos • Alexa Voice Remote"
         },
@@ -5165,6 +5210,11 @@
           "date": "2026-12-30",
           "price": 5999,
           "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 5489,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -5195,7 +5245,7 @@
           "mrp": 44999,
           "stock": "In stock",
           "warranty": "1 Year (page: In The Box & Warranty - Warranty 1 Year)",
-          "verified_at": "2026-12-27T13:04:02+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Standard Combo, Black. Seller named Reliance Retail Ltd.; importer/marketed by Thakral Innovations Pvt Ltd per page. Price Rs 24,990 within Yogesh Rs 25,000 budget; MRP Rs 44,999. GST invoice not explicitly stated on fetched page - confirm GST invoice at checkout/store before purchase; authorised-seller status not explicitly worded on page.",
           "variant": "Standard Combo • Black"
         },
@@ -5222,6 +5272,11 @@
           "date": "2026-12-29",
           "price": 24990,
           "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 24990,
+          "store": "Reliance Digital"
         }
       ],
       "notes": [
@@ -5375,7 +5430,7 @@
           "mrp": 6390,
           "stock": "In stock",
           "warranty": "1 year",
-          "verified_at": "2026-12-27T13:05:00+05:30",
+          "verified_at": "2027-01-01T13:29:00+05:30",
           "offer_notes": "Big-store / official brand-store listing only. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "Midnight Black • PS5 / PC / mobile"
         }
@@ -5383,6 +5438,11 @@
       "history": [
         {
           "date": "2026-12-27",
+          "price": 4390,
+          "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
           "price": 4390,
           "store": "Reliance Digital"
         }
@@ -6289,9 +6349,9 @@
           "url": "https://www.tataneu.com/electronics/electronics/nothing-cmf-phone-2-pro-5g-8gb-ram-128gb-black-/p/315645",
           "listed_price": 18999,
           "mrp": 19999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "8GB RAM • 128GB • Black"
         }
@@ -6299,6 +6359,11 @@
       "history": [
         {
           "date": "2026-12-26",
+          "price": 18999,
+          "store": "Tata Neu"
+        },
+        {
+          "date": "2027-01-01",
           "price": 18999,
           "store": "Tata Neu"
         }
@@ -6538,11 +6603,11 @@
           "store": "Tata Neu",
           "seller": "Tata Neu (Croma feed — confirm seller on product page)",
           "url": "https://www.tataneu.com/electronics/electronics/nothing-phone-3a-pro-5g-8gb-ram-128gb-black-/p/314527",
-          "listed_price": 29999,
+          "listed_price": 14344,
           "mrp": 33999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "8GB RAM • 128GB • Black"
         },
@@ -6569,6 +6634,11 @@
           "date": "2026-12-29",
           "price": 29999,
           "store": "Flipkart"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 14344,
+          "store": "Tata Neu"
         }
       ],
       "notes": [
@@ -7700,11 +7770,11 @@
           "store": "Tata Neu",
           "seller": "Tata Neu (Croma feed — confirm seller on product page)",
           "url": "https://www.tataneu.com/electronics/electronics/oneplus-12-5g-12gb-ram-256gb-glacial-white-/p/306961",
-          "listed_price": 51999,
+          "listed_price": 55994,
           "mrp": 64999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T17:35:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "12GB RAM • 256GB • Glacial White"
         },
@@ -7736,6 +7806,11 @@
           "date": "2026-12-29",
           "price": 47262,
           "store": "Flipkart"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 55994,
+          "store": "Tata Neu"
         }
       ],
       "notes": [
@@ -8608,7 +8683,7 @@
           "mrp": 35999,
           "stock": "Out of stock",
           "warranty": "1 year / 6 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. Silk Purple 8GB/128GB (tracker colour Purple), live page verified, out of stock. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "8GB RAM • 128GB • Purple"
         }
@@ -8628,6 +8703,11 @@
           "date": "2026-12-29",
           "price": 31999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 33999,
+          "store": "Flipkart"
         }
       ],
       "notes": [
@@ -9542,11 +9622,11 @@
           "store": "Flipkart",
           "seller": "MightyDeal",
           "url": "https://www.flipkart.com/redmi-a7-pro-5g-mist-blue-128-gb/p/itm88c66032a6b5e",
-          "listed_price": 15870,
+          "listed_price": 15939,
           "mrp": 27999,
           "stock": "In stock",
           "warranty": "1 year / 6 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. Mist Blue 4GB/128GB (tracker colour Blue), live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "4GB RAM • 128GB • Blue"
         }
@@ -9566,6 +9646,11 @@
           "date": "2026-12-29",
           "price": 18999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 15939,
+          "store": "Flipkart"
         }
       ],
       "notes": [
@@ -11196,9 +11281,9 @@
           "url": "https://www.croma.com/vivo-t5x-5g-8gb-ram-128gb-cyber-green-/p/322101",
           "listed_price": 30999,
           "mrp": null,
-          "stock": "Check pincode availability",
+          "stock": "In stock",
           "warranty": "12 months device, 6 months accessories",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. Exact 8GB/128GB Cyber Green, live page verified; MRP not shown on store page; recorded as unknown (null), no discount claimed. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "8GB RAM • 128GB • Cyber Green"
         }
@@ -11218,6 +11303,11 @@
           "date": "2026-12-29",
           "price": 30999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 30999,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -11397,9 +11487,9 @@
           "url": "https://www.croma.com/vivo-x500-pro-max-5g-12gb-ram-256gb-apex-orange-/p/327834",
           "listed_price": 164999,
           "mrp": 214999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "12 months device, 12 months accessories",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. 12GB/256GB Apex Orange (tracker colour Orange), live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "12GB RAM • 256GB • Orange"
         }
@@ -11419,6 +11509,11 @@
           "date": "2026-12-29",
           "price": 164999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 164999,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -12199,7 +12294,7 @@
           "mrp": 89900,
           "stock": "Check pincode availability",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. GPS+Cellular 49mm Black Titanium Black Ocean Band, live page verified; not available at pincode 400001. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "GPS + Cellular • 49mm • Black Titanium • Black Ocean Band"
         }
@@ -12219,6 +12314,11 @@
           "date": "2026-12-29",
           "price": 81799,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 83190,
+          "store": "Tata Neu"
         }
       ],
       "notes": [
@@ -12328,7 +12428,7 @@
           "mrp": 10999,
           "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. Orange strap, live page verified; not available at pincode 400001. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Orange"
         }
@@ -12348,6 +12448,11 @@
           "date": "2026-12-29",
           "price": 8499,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 8499,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -12388,9 +12493,9 @@
           "url": "https://www.croma.com/nothing-watch-pro-2-smartwatch-with-bluetooth-calling-33-52mm-amoled-display-ip68-water-resistant-blue-strap-/p/308381",
           "listed_price": 5499,
           "mrp": 6499,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. Blue strap, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Blue"
         }
@@ -12410,6 +12515,11 @@
           "date": "2026-12-29",
           "price": 5499,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 5499,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -12452,7 +12562,7 @@
           "mrp": 7999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. 49.7mm AMOLED Dual Band GPS Black Strap, live page verified; Tata Neu electronics fulfilled by Croma. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "49.7mm AMOLED • Dual Band GPS • Black Strap"
         }
@@ -12472,6 +12582,11 @@
           "date": "2026-12-30",
           "price": 5499,
           "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 5499,
+          "store": "Tata Neu"
         }
       ],
       "notes": [
@@ -12742,9 +12857,9 @@
           "url": "https://www.croma.com/google-pixel-watch-4-wi-fi+bluetooth-wear-os-6-0-smartwatch-45mm-amoled-ltpo-display-qualcomm-snapdragon-w5-gen-2-cortex-m55-health-tracking-insights-porcelain-active-strap-/p/319510",
           "listed_price": 43900,
           "mrp": null,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. 45mm Porcelain Active strap, live page verified; MRP not shown on store page; recorded as unknown (null), no discount claimed. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "45mm • Porcelain Active Band"
         }
@@ -12764,6 +12879,11 @@
           "date": "2026-12-29",
           "price": 39510,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 43900,
+          "store": "Croma"
         }
       ],
       "notes": [
@@ -13311,11 +13431,11 @@
           "store": "Tata Neu",
           "seller": "Tata Neu (Croma feed — confirm seller on product page)",
           "url": "https://www.tataneu.com/electronics/electronics/samsung-galaxy-watch-ultra-2025-gps+bt+wi-fi+lte-wear-os-smartwatch-47mm-super-amoled-display-3nm-processor-fall-detection-marine-strap-/p/316946",
-          "listed_price": 49999,
+          "listed_price": 59999,
           "mrp": 59999,
           "stock": "In stock",
           "warranty": "Brand warranty — confirm duration on store page",
-          "verified_at": "2026-12-26T18:07:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Big-store listing only. Listed price excludes bank, coupon and exchange discounts. MRP discount alone is not treated as a genuine price drop.",
           "variant": "GPS + LTE • 47mm • Marine Strap"
         },
@@ -13323,11 +13443,11 @@
           "store": "Croma",
           "seller": "Croma (Infiniti Retail)",
           "url": "https://www.croma.com/samsung-galaxy-watch-ultra-2025-gps+bt+wi-fi+lte-wear-os-smartwatch-47mm-super-amoled-display-3nm-processor-fall-detection-marine-strap-/p/316946",
-          "listed_price": 49999,
+          "listed_price": 59999,
           "mrp": 59999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. GPS+LTE 47mm Marine strap, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "GPS + LTE • 47mm • Marine Strap"
         }
@@ -13341,6 +13461,16 @@
         {
           "date": "2026-12-27",
           "price": 49999,
+          "store": "Croma"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 59999,
+          "store": "Tata Neu"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 59999,
           "store": "Croma"
         }
       ],
@@ -13447,11 +13577,11 @@
           "store": "Croma",
           "seller": "Croma (Infiniti Retail)",
           "url": "https://www.croma.com/samsung-galaxy-watch8-classic-gps+wi-fi+bt-wear-os-smartwatch-46mm-super-amoled-display-3nm-processor-fall-detection-hybrid-strap-/p/316913",
-          "listed_price": 41599,
+          "listed_price": 46999,
           "mrp": 54999,
-          "stock": "In stock",
+          "stock": "Check pincode availability",
           "warranty": "12 months",
-          "verified_at": "2026-12-27T11:00:00+05:30",
+          "verified_at": "2027-01-01T13:40:00+05:30",
           "offer_notes": "Second-store comparison. Bluetooth 46mm Black, live page verified. Listed price checked on the store product page on 27 Dec 2026 and excludes bank, coupon, exchange and multi-buy discounts.",
           "variant": "Bluetooth • 46mm • Black"
         }
@@ -13471,6 +13601,11 @@
           "date": "2026-12-29",
           "price": 39999,
           "store": "Reliance Digital"
+        },
+        {
+          "date": "2027-01-01",
+          "price": 46999,
+          "store": "Croma"
         }
       ],
       "notes": [
